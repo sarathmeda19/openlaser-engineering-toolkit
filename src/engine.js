@@ -3,13 +3,15 @@
 const Laser = (() => {
   const inputs = ['run','power_W','speed_mm_s','diameter_mm','length_mm','feed_g_min','resistance_ohm'];
   const outputs = ['line_J_mm','area_J_mm2','time_s','energy_J','feed_mg_mm','feed_mg','feed_mg_mm2'];
-  const columns = [...inputs,...outputs];
+  const uncertaintyInputs = ['u_power_W','u_speed_mm_s','u_diameter_mm'];
+  const uncertaintyOutputs = ['u_line_J_mm','u_area_J_mm2'];
+  const columns = [...inputs,...outputs,...uncertaintyInputs,...uncertaintyOutputs];
   const MAX_RUNS = 1000;
   function analyze(raw) {
     const row = {run:String(raw.run ?? '').trim()};
     if (!/^[\p{L}\p{N}][\p{L}\p{N} ._()-]{0,39}$/u.test(row.run))
       throw Error('Run ID must start with a letter or digit. Use up to 40 letters, digits, spaces or . _ ( ) -');
-    for (const [i,key] of inputs.entries()) {
+    for (const [i,key] of [...inputs,...uncertaintyInputs].entries()) {
       if (!i) continue;
       const str = String(raw[key] ?? '').trim();
       if (i>=5 && str==='') { row[key]=null; continue; }
@@ -27,6 +29,15 @@ const Laser = (() => {
       const n=row[key];
       if(n!==null && (!Number.isFinite(n) || (n===0 && !(key.startsWith('feed_') && f===0))))
         throw Error('Result outside numeric range. Check units.');
+    }
+    // First-order propagation for independent standard uncertainties.
+    // Unknown inputs stay unknown, even when the remaining terms are zero.
+    const {u_power_W:up,u_speed_mm_s:uv,u_diameter_mm:ud}=row;
+    const relative=up==null||uv==null?null:Math.hypot(up/p,uv/v);
+    row.u_line_J_mm=relative==null?null:line*relative;
+    row.u_area_J_mm2=relative==null||ud==null?null:row.area_J_mm2*Math.hypot(relative,ud/d);
+    for(const key of uncertaintyOutputs) {
+      if(row[key]!=null && !Number.isFinite(row[key])) throw Error('Uncertainty outside numeric range.');
     }
     return row;
   }
@@ -74,6 +85,40 @@ const Laser = (() => {
     if(!obs.length) return {n:0,mean:null,min:null,max:null};
     return {n:obs.length,mean:obs.reduce((m,x,i)=>m+(x-m)/(i+1),0),min:Math.min(...obs),max:Math.max(...obs)};
   }
-  return {inputs,outputs,columns,analyze,readCSV,csv,fmt,stats,MAX_RUNS};
+  function resistanceStats(rows) {
+    const s=stats(rows);
+    // Rescale before squaring to avoid overflow on large, finite readings.
+    let sd=null;
+    if(s.n>1) {
+      const differences=rows.filter(r=>r.resistance_ohm!=null).map(r=>r.resistance_ohm-s.mean);
+      sd=Math.hypot(...differences.map(x=>x/Math.sqrt(s.n-1)));
+    }
+    return {...s,sd};
+  }
+  function compare(a,b,key) {
+    const left=a[key], right=b[key];
+    const delta=left==null||right==null?null:right-left;
+    return {left,right,delta,percent:delta==null||left===0?null:100*(delta/left)};
+  }
+  // Aggregate only observed pairs. No fitted surface or synthetic fill.
+  function heatmap(rows) {
+    const groups=new Map();
+    const sorted=key=>[...new Set(rows.map(r=>r[key]))].sort((a,b)=>a-b);
+    for(const r of rows) {
+      const key=r.power_W+'|'+r.speed_mm_s;
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(r);
+    }
+    const cells=new Map();
+    for(const [key,group] of groups) {
+      const first=group[0];
+      const mixed=group.some(r=>['diameter_mm','length_mm','feed_g_min'].some(k=>r[k]!==first[k]));
+      cells.set(key,{...resistanceStats(group),mixed,line:first.line_J_mm,count:group.length,
+        ids:group.map(r=>r.run),power:first.power_W,speed:first.speed_mm_s});
+    }
+    return {powers:sorted('power_W'),speeds:sorted('speed_mm_s'),cells};
+  }
+  return {inputs,outputs,columns,analyze,readCSV,csv,fmt,stats,MAX_RUNS,
+    uncertaintyInputs,uncertaintyOutputs,resistanceStats,compare,heatmap};
 })();
 if(typeof module!=='undefined') module.exports=Laser;
