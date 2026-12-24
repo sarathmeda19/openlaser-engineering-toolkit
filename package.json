@@ -1,7 +1,7 @@
 {
   "name": "openlaser-engineering-toolkit",
-  "version": "0.3.0",
-  "description": "Local analysis of single-track laser deposition experiments",
+  "version": "0.4.0",
+  "description": "OpenEngineering Toolkit for laser deposition, mechanics, tolerances and heat transfer",
   "license": "MIT",
   "private": true,
   "main": "src/engine.js",

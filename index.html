@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenEngineering Toolkit</title>
+<meta name="description" content="Compare laser deposition experiments, calculate beam deflection, check shaft fits and tolerance stacks, or model heat flow. Four open-source engineering tools in English and German.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--surface:#fff;--ink:#112b40;--muted:#476076;--line:#cfdde5;--bg:#f4f7f9;--a:#006e63;--b:#ae421d;--wash:#e7f6f2;font:16px/1.53 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#152a3a;--ink:#f2f7fa;--muted:#bdd0db;--line:#354d5d;--bg:#0e1e2c;--a:#66e2ce;--b:#ffac83;--wash:#183d42}}
+body,h1,h2,p{margin:0}a{color:inherit;text-underline-offset:4px}header{background:#10283c;color:#fff}
+.wrap{width:min(1110px,91%);margin:auto}.row,.brand,nav,footer{display:flex;align-items:center;gap:14px}.row,footer{justify-content:space-between;flex-wrap:wrap}
+.row{padding:16px 0}.brand{gap:10px;font-weight:720;letter-spacing:-.4px;font-size:19px}
+button{color:inherit;font:inherit;border:1px solid #6c8495;border-radius:7px;background:transparent;padding:9px 14px;cursor:pointer}
+nav{font-size:14px;font-weight:600;gap:22px}nav a{text-decoration:none}nav a:hover,button:hover{color:#8bf7de}
+.intro{padding:34px 0 26px}.eyebrow,.tag{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.07em;color:var(--a)}
+h1{font-size:clamp(28px,4.6vw,48px);letter-spacing:-.05em;line-height:1.13;margin:8px 0 12px}
+p,footer{color:var(--muted)}.intro p{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:14px;background:var(--surface);text-decoration:none;padding:24px;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px #10283c06}
+.card:hover{border-color:var(--a);box-shadow:0 6px 20px #10283c10}.card:hover .arrow{transform:translateX(4px)}
+h2{font-size:clamp(22px,2.4vw,27px);line-height:1.2;letter-spacing:-.045em;margin:8px 0}.card p{font-size:15px;max-width:38ch}
+.plot{width:100%;height:auto;fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;background:var(--wash);border-radius:12px}
+.line{stroke:var(--muted);stroke-width:1.6}.alt{stroke:var(--b)}.arrow{display:inline-block;margin-left:7px;transition:transform .15s}
+.go{display:inline-block;font-size:15px;color:var(--a);font-weight:680;margin-top:16px}
+:focus-visible{outline:3px solid #229cca;outline-offset:4px}
+footer{font-size:14px;border-top:1px solid var(--line);padding:19px 0;margin-top:28px}footer a{color:var(--a);font-weight:600}
+@media(max-width:930px){.card{padding:18px;gap:10px;grid-template-columns:minmax(0,1fr) 26%}.grid{gap:12px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{max-width:580px}.intro{padding:24px 0 20px}.card{grid-template-columns:minmax(0,1fr) 27%}.intro p{font-size:16px}.row{padding:12px 0}.brand{font-size:17px}nav{gap:14px}.go{margin-top:10px}}
+@media(max-width:400px){.card{padding:14px;grid-template-columns:minmax(0,1fr) 22%}.card p{font-size:14px}.row{gap:10px}nav{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10 16 3 30 10 16 17Z M2 16 16 23 30 16 M2 22 16 29 30 22" fill="none" stroke="#64e3c9" stroke-width="2.4" stroke-linejoin="round"/></svg>OpenEngineering</div>
+<nav><a href="https://github.com/sarathmeda19/openlaser-engineering-toolkit">GitHub ↗</a><button type="button" id="lang" lang="de">Deutsch</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<span class="eyebrow">MIT · v0.4.0</span>
+<h1>OpenEngineering Toolkit</h1>
+<p data-de="Wähle ein Modul und probiere die Beispielwerte aus. Alle Berechnungen laufen direkt im Browser.">Choose a module and try the example values. All calculations run in your browser.</p>
+</div>
+<div class="grid">
+<a class="card" href="OpenLaser.html">
+<div><span class="tag" data-de="01 / LASERAUFTRAG">01 / LASER DEPOSITION</span>
+<h2>OpenLaser</h2>
+<p data-de="Vergleiche Streckenenergie und gemessenen Widerstand. Untersuche das Gaußprofil des Strahls.">Compare energy per millimetre with measured resistance and explore a Gaussian beam profile.</p>
+<span class="go"><span data-de="Versuche vergleichen">Compare runs</span><span class="arrow" aria-hidden="true">→</span></span></div>
+<svg class="plot" viewBox="0 0 150 140" aria-hidden="true"><path class="line" d="M16 111h118M75 26v85" stroke-dasharray="4 5"/><path d="M16 109C57 109 51 31 75 31S93 109 134 109"/><path class="alt" d="M40 77h70M40 72v10m70-10v10"/><circle cx="75" cy="31" r="4" fill="var(--a)"/></svg>
+</a>
+<a class="card" href="Engineering.html#mechanics">
+<div><span class="tag" data-de="02 / MECHANIK">02 / MECHANICS</span>
+<h2>OpenMechanics</h2>
+<p data-de="Berechne Biegespannung, Steifigkeit und Durchbiegung eines Rechteckbalkens mit zwei Lagerungsarten.">Check bending stress, stiffness and deflection for a rectangular beam with two support options.</p>
+<span class="go"><span data-de="Balken berechnen">Analyze a beam</span><span class="arrow" aria-hidden="true">→</span></span></div>
+<svg class="plot" viewBox="0 0 150 140" aria-hidden="true"><path class="line" d="M28 34v68M28 38l-10 10m10 4L18 62m10 4L18 76m10 4L18 90m10 4-10 10"/><path class="line" d="M28 62h99" stroke-dasharray="5 5"/><path d="M28 62Q78 62 126 100" stroke-width="6"/><path class="alt" d="M124 23v30m-7-8 7 8 7-8"/></svg>
+</a>
+<a class="card" href="Engineering.html#tolerance">
+<div><span class="tag" data-de="03 / TOLERANZEN">03 / TOLERANCES</span>
+<h2>OpenTolerance</h2>
+<p data-de="Prüfe Spiel und Übermaß aus Zeichnungsmaßen oder berechne die Grenzen einer dreiteiligen Maßkette.">Check a hole and shaft fit from drawing limits or find the smallest possible gap in a three-part stack.</p>
+<span class="go"><span data-de="Grenzmaße prüfen">Check limits</span><span class="arrow" aria-hidden="true">→</span></span></div>
+<svg class="plot" viewBox="0 0 150 140" aria-hidden="true"><circle cx="75" cy="70" r="47"/><circle class="alt" cx="75" cy="70" r="32"/><path class="line" stroke-dasharray="6 4" d="M15 70h120M75 12v116"/><path class="line" d="M42 103l66-66m-11 0h11v11M42 92v11h11"/></svg>
+</a>
+<a class="card" href="Engineering.html#thermal">
+<div><span class="tag" data-de="04 / WÄRMETRANSPORT">04 / HEAT TRANSFER</span>
+<h2>OpenThermal</h2>
+<p data-de="Ermittle Wärmestrom, Wärmewiderstand und Grenzflächentemperatur einer ein- oder zweischichtigen Wand.">Trace heat flow, thermal resistance and surface temperatures through a one- or two-layer wall.</p>
+<span class="go"><span data-de="Wärmestrom berechnen">Model heat flow</span><span class="arrow" aria-hidden="true">→</span></span></div>
+<svg class="plot" viewBox="0 0 150 140" aria-hidden="true"><path class="line" d="M34 22v96M70 22v96M115 22v96"/><path d="M12 30L34 44 70 55 115 99 138 110"/><path class="alt" d="M12 30L34 44 70 55"/><g fill="var(--surface)"><circle class="alt" cx="34" cy="44" r="4"/><circle cx="70" cy="55" r="4"/><circle cx="115" cy="99" r="4"/></g></svg>
+</a>
+</div>
+</main>
+<footer class="wrap"><span data-de="Für Lernzwecke und erste Abschätzungen. Ergebnisse vor der Fertigung unabhängig prüfen.">For learning and preliminary estimates. Verify results independently before manufacture.</span>
+<a href="https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/latest" data-de="Offline-Versionen ↗">Offline downloads ↗</a></footer>
+<script>
+const languageButton=document.getElementById('lang');
+const labels=Array.from(document.querySelectorAll('[data-de]'),el=>[el,el.textContent]);
+const routes=Array.from(document.querySelectorAll('.card'),el=>[el,el.getAttribute('href')]);
+function setLanguage(de){
+  document.documentElement.lang=de?'de':'en';
+  languageButton.lang=de?'en':'de';
+  languageButton.textContent=de?'English':'Deutsch';
+  for(const [el,en] of labels)el.textContent=de?el.dataset.de:en;
+  for(const [el,url] of routes)el.href=de?url.replace('.html','.html?lang=de'):url;
+}
+languageButton.onclick=()=>setLanguage(document.documentElement.lang!=='de');
+setLanguage(new URLSearchParams(location.search).get('lang')==='de');
+</script>
+</body></html>
