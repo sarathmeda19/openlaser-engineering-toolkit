@@ -118,7 +118,18 @@ const Laser = (() => {
     }
     return {powers:sorted('power_W'),speeds:sorted('speed_mm_s'),cells};
   }
-  return {inputs,outputs,columns,analyze,readCSV,csv,fmt,stats,MAX_RUNS,
+  // Circular TEM00 profile at a single plane. Diameter is full 1/e² width.
+  function gaussian(power,diameter,offset=0) {
+    if(![power,diameter,offset].every(Number.isFinite)||power<=0||diameter<=0)
+      throw RangeError('Check beam inputs.');
+    const radius=diameter/2;
+    const peak=(power/radius)*(2/Math.PI)/radius;
+    const exponent=-2*(offset/radius)**2;
+    if(!Number.isFinite(peak)||peak<=0||radius===0) throw RangeError('Check beam scale.');
+    const relative=Math.exp(exponent);
+    return {radius,peak,relative,local:peak*relative,contained:-Math.expm1(exponent)};
+  }
+  return {gaussian,inputs,outputs,columns,analyze,readCSV,csv,fmt,stats,MAX_RUNS,
     uncertaintyInputs,uncertaintyOutputs,resistanceStats,compare,heatmap};
 })();
 if(typeof module!=='undefined') module.exports=Laser;

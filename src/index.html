@@ -16,7 +16,8 @@
 </defs></svg>
 <header><div class="wrap bar">
 <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#00867a" stroke-width="3.2" stroke-linecap="round"><path d="M18 3v17M6 9l7 10M30 9l-7 10M3 24l15 7 15-7"/></g><circle cx="18" cy="24" r="2.6" fill="#ec6b36"/></svg>OpenLaser</div>
-<span class="tagline">Engineering toolkit</span><a class="jump" href="#analysis">Analyze runs</a><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
+<span class="tagline">Engineering toolkit</span><div class="shortcuts"><a class="jump" href="#beam">Beam profile</a><a class="jump" href="#analysis">Analyze runs</a></div>
+<button id="lang" lang="de" class="mode">Deutsch</button><button id="theme" class="mode" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
 </div></header>
 <main class="wrap">
 <div class="intro"><div><h1>Deposition workbench</h1><div class="meta"><span id="dataset"></span><span id="count"></span><button class="link" id="newTop">New dataset</button></div></div>
@@ -37,7 +38,7 @@
 <defs>
 <linearGradient id="plate" x2="0.4" y2="1"><stop stop-color="#285469"/><stop offset="1" stop-color="#11364b"/></linearGradient>
 <linearGradient id="metal"><stop stop-color="#2e5265"/><stop offset=".18" stop-color="#91b3c2"/><stop offset=".33" stop-color="#d5e8eb"/><stop offset=".55" stop-color="#7894a3"/><stop offset=".72" stop-color="#426477"/><stop offset="1" stop-color="#163144"/></linearGradient>
-<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ff7c42" stop-opacity=".16"/><stop offset="1" stop-color="#ffa15b"/></linearGradient>
+<linearGradient id="beamFill" x2="0" y2="1"><stop stop-color="#ff7c42" stop-opacity=".16"/><stop offset="1" stop-color="#ffa15b"/></linearGradient>
 <radialGradient id="flare"><stop stop-color="white"/><stop offset=".12" stop-color="#ffca7b"/><stop offset=".35" stop-color="#ff6426" stop-opacity=".8"/><stop offset="1" stop-color="#ff6239" stop-opacity="0"/></radialGradient>
 <linearGradient id="trail"><stop stop-color="#ff9d59" stop-opacity="0"/><stop offset="1" stop-color="#ff8941"/></linearGradient>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.38 1 .38 0 0)"><path d="M32 0H0V32" fill="none" stroke="#7ab4c8" stroke-opacity=".45" stroke-width="1"/></pattern>
@@ -56,7 +57,7 @@
 </g>
 <g transform="translate(129 89) rotate(-54)" fill="url(#metal)" stroke="#8aabba"><path d="M-13-86H13V-14L6 0H-6L-13-14Z"/><path d="M-14-26H14V-16H-14Z"/></g>
 <g id="particles" fill="#fac78c"></g>
-<path d="M196 76h26l-10 70h-6Z" fill="url(#beam)"/><path d="M209 77v69" stroke="#ff8d43" stroke-width="5"/><path d="M209 77v69" stroke="#fff4c9" stroke-width="1.7"/>
+<path d="M196 76h26l-10 70h-6Z" fill="url(#beamFill)"/><path d="M209 77v69" stroke="#ff8d43" stroke-width="5"/><path d="M209 77v69" stroke="#fff4c9" stroke-width="1.7"/>
 <circle cx="209" cy="146" r="41" fill="url(#flare)"/><ellipse cx="209" cy="146" rx="13" ry="4" fill="#fff5c3"/>
 <g stroke="#bce3ea" fill="none" stroke-width=".8"><path d="M216 109 267 65h36M208 155 252 192h49"/></g>
 <g fill="#e1f4f6" font-family="monospace" font-size="13"><text x="269" y="58" id="svgPower"></text><text x="253" y="210" id="svgSpeed"></text></g></svg>
@@ -66,6 +67,19 @@
 <select id="plotType" aria-label="Chart variables"><option>Resistance vs. line energy</option><option>Power vs. scan speed</option><option>Powder vs. line energy</option></select></div>
 <div id="graph"></div><div id="caption"></div></section>
 </div></div>
+<section id="beam" class="panel">
+<div class="row"><h2><svg><use href="#chart"/></svg>Gaussian beam profile</h2><span class="model">Ideal TEM₀₀</span></div>
+<p class="hint">Uses the live power and spot diameter. The diameter must be the full 1/e² width at the sample plane.</p>
+<div id="beamBody">
+<div id="beamGraph"></div>
+<div class="beamData">
+<div class="beamResults"><div><span>Peak irradiance</span><strong id="peakI"></strong> W/mm²</div><div><span>At cursor</span><strong id="localI"></strong> W/mm²</div></div>
+<label for="offset">Distance from center</label><output id="distance" for="offset"></output>
+<input id="offset" type="range" min="0" max="200" value="100" step="1">
+<div class="ticks"><button data-offset="0">0</button><button data-offset="100">w</button><button data-offset="200">2w</button></div>
+<p id="fraction" class="hint"></p>
+</div></div>
+<p id="beamError" class="hint"></p></section>
 <div id="analysis" class="analysis">
 <section class="panel compareBox">
 <div class="row"><h2>Compare two runs</h2><button id="swap" class="link">Swap</button></div>
@@ -81,7 +95,7 @@
 </div>
 <section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
 <p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer>OpenLaser v0.2.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+<footer>OpenLaser v0.3.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
