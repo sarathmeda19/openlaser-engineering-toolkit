@@ -6,6 +6,14 @@
 
 Compare single-track laser deposition experiments in a browser or from the command line. Explore how power and speed change the energy per millimetre, then plot your measured track resistance against it. No installation or sign-in is needed to use the browser app.
 
+## Explore the beam
+
+Select **Beam profile**. With the default 12 W and 0.8 mm full 1/e² diameter, the ideal circular Gaussian has peak irradiance 47.746 W/mm². Move the slider to **w**. Only 13.53% of peak irradiance remains at that radius, while 86.47% of the power falls inside the circle. This model describes one plane and is separate from energy per length.
+
+Use **Deutsch** or **English** to switch languages, including the HTML report. The moon button toggles dark mode. Existing run IDs, entered values and CSV column names stay unchanged. German decimal commas are accepted in the form and in semicolon-separated CSVs.
+
+**Deutsch** · Unter **Strahlprofil** zeigt der Regler die Bestrahlungsstärke in einem frei wählbaren Abstand von der Mitte. Der eingegebene Spotdurchmesser ist die volle 1/e²-Breite. Über **Auswertung** lassen sich zwei Versuche vergleichen. Vor dem Schließen als CSV exportieren.
+
 ## Try a 30-second experiment
 
 Open the [demo](https://sarathmeda19.github.io/openlaser-engineering-toolkit/OpenLaser.html) and leave laser power at **12 W**. Change **Scan speed** from **25** to **20 mm/s**. Watch the live preview for a 100 mm track with a constant 0.3 g/min powder feed.
@@ -36,7 +44,7 @@ Select **Reset** to return to the initial values. Try the **Power vs. scan speed
 
 Which signal or file format would make this useful in your lab? [Share your experience on GitHub](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new?title=First-use%20feedback%3A%20&body=I%20tried%20the%20example%20%2F%20a%20CSV%20import%20%2F%20the%20CLI%20%28choose%20one%29.%0A%0AWhat%20worked%3A%0A%0AWhere%20I%20got%20stuck%3A%0A%0AOne%20measurement%2C%20unit%20or%20file%20format%20that%20would%20make%20this%20more%20useful%3A%0A%0APlease%20remove%20private%20identifiers%2C%20proprietary%20measurements%20and%20unpublished%20data%20before%20posting.) or [report a reproducible bug](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new). Public feedback is visible to everyone. Use synthetic values and omit any confidential data.
 
-**Version 0.2.0** · [MIT license](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE) · [Calculation notes](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md) · [Example CSV](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/examples/synthetic.csv)
+**Version 0.3.0** · [MIT license](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE) · [Calculation notes](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md) · [Example CSV](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/examples/synthetic.csv)
 
 ## Work with your own data
 
@@ -103,7 +111,7 @@ console.log(result.line_J_mm, result.feed_mg) // 0.6 25
 
 ## Cite this software
 
-Meda, Sarath Chandra (2026). *OpenLaser Engineering Toolkit* (v0.2.0) [Computer software]. [GitHub release](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/tag/v0.2.0).
+Meda, Sarath Chandra (2026). *OpenLaser Engineering Toolkit* (v0.3.0) [Computer software]. [GitHub release](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/tag/v0.3.0).
 
 Use [CITATION.cff](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/CITATION.cff) for machine-readable metadata. Record the version and your measurement protocol with your results. The synthetic example is for software testing.
 

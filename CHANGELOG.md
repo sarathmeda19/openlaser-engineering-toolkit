@@ -1,5 +1,11 @@
 # Release history
 
+## 0.3.0 · 24 December 2026
+
+- Inspect the normalized spot and radial cross-section of an ideal circular Gaussian. Move the radius to compare local irradiance and enclosed power.
+- Switch between English and German without losing an unfinished run. The report follows the selected language. CSV headers and command-line output remain stable.
+- Added a dark appearance, mobile navigation, responsive controls and six regression tests.
+
 ## 0.2.0 · 24 December 2026
 
 - Compare two saved runs with absolute and percentage differences. Swap the baseline without changing either record.
