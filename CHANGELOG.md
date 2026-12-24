@@ -1,5 +1,12 @@
 # Release history
 
+## 0.5.0 · 24 December 2026
+
+- Added an English and German OpenMechanics lab with a separate Quick check, shareable topic links and a narrow-screen topic selector.
+- Combined three support conditions with point, uniform and triangular loads, five sections and interactive shear, moment and deflection plots.
+- Added four synthetic tensile curves, axial loading, shaft torsion, elastic buckling, an in-plane Mohr’s circle and ten practice questions with worked feedback.
+- Kept the shared offline Engineering.html file and existing links for all four tools.
+
 ## 0.4.0 · 24 December 2026
 
 - OpenEngineering Toolkit brings OpenLaser, OpenMechanics, OpenTolerance and OpenThermal together with one bilingual home page. Existing OpenLaser links continue to work.
