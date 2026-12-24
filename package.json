@@ -1,6 +1,6 @@
 {
   "name": "openlaser-engineering-toolkit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "OpenEngineering Toolkit for laser deposition, mechanics, tolerances and heat transfer",
   "license": "MIT",
   "private": true,

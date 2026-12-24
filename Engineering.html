@@ -45,6 +45,85 @@ code{display:block;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;fon
 footer{padding:22px 0 40px;font-size:13px}a{color:var(--accent)}
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:14px}.panel{padding:16px}.tools{gap:6px}.lead{margin:18px 0 14px}.fields,dl{gap:12px}.bar{gap:8px}nav{display:grid;grid-template-columns:1fr 1fr}nav a{text-align:center;font-size:14px;padding:9px 3px}.brand{font-size:16px}.tools button{padding:7px 9px}dd{font-size:16px}.wrap{max-width:620px}}
 @media print{header,button,.save,footer a,details{display:none!important}:root,:root.dark{color-scheme:light;--bg:white;--card:white;--ink:#111;--sub:#222;--accent:#006253;--soft:#eee;--line:#ccc;--warn:#922;--alt:#932}.layout{grid-template-columns:40% 58%;gap:2%}.wrap{width:100%}.panel{padding:10px}.fields{gap:9px}input,select{font-size:13px;padding:2px;min-height:24px;appearance:none}dd{font-size:14px}figure{break-inside:avoid}.note,dt,label,figcaption{font-size:12px}}
+:root{--muted:var(--sub);--teal:var(--accent);--wash:var(--soft);--hot:var(--alt);--cool:#355ba6;--pale:#fff0dd;--grid:#dae4eb}
+:root.dark{--cool:#9abfff;--pale:#442e24;--grid:#324c5e}
+[hidden]{display:none!important}
+.wrap{width:min(1190px,94%)}
+#nav{display:flex;gap:5px;flex-wrap:wrap;margin:15px 0}
+#nav button{flex:1;padding:8px 10px;white-space:nowrap;line-height:1.3}
+#nav button[aria-current],.quizmap button[aria-current]{background:var(--teal);color:var(--card);border-color:var(--teal)}
+.lead{margin:18px 0}
+.lead p{max-width:670px}
+#lab .layout{grid-template-columns:minmax(330px,.86fr) minmax(0,1.58fr);gap:18px}
+#lab .panel{padding:18px}
+#lab .panel+.panel{margin-top:14px}
+#lab h3{margin:0;font-size:15px}
+#lab p,#lab .hint{font-size:14px;color:var(--muted)}
+#lab button{line-height:1.28}
+#lab button[aria-pressed=true]{border-color:var(--teal);background:var(--wash);color:var(--teal)}
+#lab button:disabled{opacity:1}
+#lab input[type=range]{padding:0;min-height:32px;accent-color:var(--teal);margin:0;cursor:pointer}
+#lab output{color:var(--teal);font-weight:690}
+#lab .split{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.inputs,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inputs,.gap,#lab h3.line{margin-top:14px}
+#lab .hint{background:var(--wash);color:var(--ink);border-left:3px solid var(--teal);border-radius:5px;padding:12px 14px;overflow-wrap:anywhere}
+#lab .hint b{color:var(--teal)}
+#lab .warn{background:var(--pale);border-color:var(--hot);font-weight:500}
+#lab .warn b{color:var(--hot)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{flex:1 1 auto;padding:7px 10px}
+.line{border-top:1px solid var(--line);margin:17px 0 0;padding-top:15px}
+.metric{padding:12px 14px;background:var(--wash);border-radius:9px;min-width:0}
+.metric strong{display:block;color:var(--teal);font-size:clamp(20px,2.2vw,27px);line-height:1.3;letter-spacing:-.6px;overflow-wrap:anywhere}
+.metric span{font-size:13px;color:var(--muted);font-weight:580}
+.metric small{display:block;color:var(--muted);margin-top:4px}
+#lab svg{overflow:visible}
+#lab figure{margin-top:12px}
+#lab figcaption{font-size:13px;text-align:center;padding:5px 0}
+.figure{background:var(--bg);border-radius:10px;padding:8px}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;font-size:13px}
+.legend b{color:var(--teal)}.legend .compare{color:var(--hot)}
+#lab dt{font-size:13px}#lab dd{font-size:17px}
+#lab summary{font-weight:620;font-size:15px}
+#lab details p{margin-top:8px}
+#lab code{padding:10px;background:var(--bg);border-radius:8px}
+#readout{min-width:0}
+#live{display:none}
+.sectionView{display:flex;align-items:center;gap:16px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
+.sectionView svg{max-width:155px;width:40%;flex:none}
+.quizmap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.quizmap button{padding:6px 3px}
+#lab progress{width:100%;accent-color:var(--teal);margin:12px 0 6px}
+.answers{display:grid;gap:10px}
+.answers button{text-align:left;padding:14px}
+.answers .right{border:2px solid var(--teal);color:var(--teal);background:var(--wash)}
+.answers .wrong{border-color:var(--hot);color:var(--hot);background:var(--pale)}
+#chooseTopic{display:none}
+@media(min-width:1000px){#readout{position:sticky;top:10px;align-self:start}}
+@media(max-width:980px){
+  #nav{display:none}#chooseTopic:not([hidden]){display:flex;align-items:center;flex-direction:row;margin:12px 0;gap:10px}
+  #chooseTopic span{white-space:nowrap}
+}
+@media(max-width:850px){
+  #lab .layout{grid-template-columns:1fr;gap:12px}#lab .panel{padding:14px}
+  #lab .inputs{gap:10px}.figure{padding:4px}.metric{padding:10px}.duo{gap:8px}
+  #live:not([hidden]){display:flex;gap:9px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;background:var(--card);box-shadow:0 2px 6px #112c4215}
+  #live strong{display:block;color:var(--teal);font-size:15px;overflow-wrap:anywhere}
+  #live span{display:block;font-size:12px;color:var(--muted)}
+  #live button{font-size:13px;font-weight:650;flex-shrink:0}
+  #readout,#controls,#prompt{scroll-margin-top:94px}
+  .lead .tools{gap:8px}.lead .tools button,.lead .tools .save{font-size:13px;padding:6px;min-height:39px}
+}
+@media(max-width:480px){.metric small,.metric span{font-size:12px}#lab .panel{padding:12px}.actions button{font-size:13px}#lab dd{font-size:15px}.lead{margin:12px 0}h1{font-size:25px}#lab label{font-size:13px}.quizmap{gap:4px}}
+@media print{
+  #nav,#live,#chooseTopic,.actions,input[type=range]{display:none!important}
+  #lab .layout{grid-template-columns:36% 62%;gap:2%}#lab .panel{padding:9px;box-shadow:none}.lead{margin:8px 0}
+  #lab .hint{padding:6px}#lab .inputs,#lab dl,.duo{gap:6px}
+  #lab label,#lab dt,#lab p,#lab .hint,#lab figcaption{font-size:11px}#lab input,#lab select{font-size:12px;min-height:18px;padding:2px;appearance:none}figure,.metric,dl{break-inside:avoid}#readout{position:static}
+  #lab .answers button{display:block!important;padding:5px}
+  #lab{--teal:#006052;--cool:#22529d;--hot:#97390f;--wash:#eee;--pale:#eee}
+}
 </style>
 </head>
 <body>
@@ -54,25 +133,145 @@ footer{padding:22px 0 40px;font-size:13px}a{color:var(--accent)}
 <nav><a href="#mechanics">OpenMechanics</a><a href="#tolerance">OpenTolerance</a><a href="#thermal">OpenThermal</a><a id="laser" href="./OpenLaser.html" target="_blank" rel="noopener">OpenLaser ↗</a></nav>
 </div></header>
 <main class="wrap">
-<div class="lead"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="tools"><a class="save" id="save" href="./Engineering.html" download="Engineering.html">Download all three</a><button id="reset"></button><button id="print" class="primary"></button></div></div>
+<div id="nav" role="group" aria-label="OpenMechanics"></div>
+<label id="chooseTopic"><span>OpenMechanics</span><select id="topic"></select></label>
+<div class="lead"><div><h1 id="title" tabindex="-1"></h1><p id="subtitle"></p></div><div class="tools"><a class="save" id="save" href="./Engineering.html" download="Engineering.html">Download all three</a><button id="reset"></button><button id="print" class="primary"></button></div></div>
+<div id="lab" hidden>
+<div id="live"></div>
+<div class="layout">
+<section class="panel" id="controls"></section>
+<div id="readout" tabindex="-1"></div>
+</div>
+<section class="panel gap" id="learn"></section>
+</div>
+<div id="basic">
 <div class="layout">
 <section class="panel"><h2 id="inputs"></h2><div class="fields" id="fields"></div><p class="note" id="hint"></p></section>
 <section class="panel" aria-live="polite" aria-atomic="true" id="results"></section>
 </div>
 <details id="math"><summary id="mathTitle"></summary><code id="formula"></code><p id="model"></p></details>
-<footer><span>OpenEngineering Toolkit · v0.4.0</span><span id="scope"></span><a href="https://github.com/sarathmeda19/openlaser-engineering-toolkit">GitHub ↗</a></footer>
+</div>
+<footer><span>OpenEngineering Toolkit · v0.5.0</span><span id="scope"></span><a href="https://github.com/sarathmeda19/openlaser-engineering-toolkit">GitHub ↗</a></footer>
 <noscript>Enable JavaScript to calculate results. Bitte JavaScript aktivieren.</noscript>
 </main>
 <script id="calculations">
 'use strict';
+// Centroidal properties in mm, mm² and mm⁴. h is the full vertical depth.
+function quizProgress(answers,questions){
+  const count=answers.filter(Number.isInteger).length;
+  const score=answers.filter((v,i)=>v===questions[i][3]).length;
+  return {count,score};
+}
+function section({shape='rect',b,h,w,tf,tw,D,di}){
+  const positive=(...v)=>v.every(n=>Number.isFinite(n)&&n>0);
+  if(shape==='round'||shape==='tube'){
+    const d=shape==='tube'?di:0;
+    if(!positive(D)||shape==='tube'&&(!positive(d)||d>=D))throw RangeError('diameters');
+    const I=Math.PI*(D**4-d**4)/64;
+    return {A:Math.PI*(D**2-d**2)/4,I,Iy:I,H:D,W:D,J:2*I};
+  }
+  if(!positive(b,h))throw RangeError('size');
+  if(shape==='box'){
+    if(!positive(w)||2*w>=Math.min(b,h))throw RangeError('wall');
+    const B=b-2*w,H=h-2*w;
+    return {A:b*h-B*H,I:(b*h**3-B*H**3)/12,Iy:(h*b**3-H*B**3)/12,H:h,W:b};
+  }
+  if(shape==='ibeam'){
+    if(!positive(tw,tf)||tw>=b||2*tf>=h)throw RangeError('flange');
+    const web=h-2*tf;
+    return {A:2*tf*b+web*tw,I:(b*h**3-(b-tw)*web**3)/12,Iy:(2*tf*b**3+web*tw**3)/12,H:h,W:b};
+  }
+  if(shape!=='rect')throw RangeError('shape');
+  return {A:b*h,I:b*h**3/12,Iy:h*b**3/12,H:h,W:b};
+}
+function axial({F,E,L},sec){
+  const stress=F/sec.A,strain=stress/(1000*E);
+  return {stress,strain,extension:L*strain,k:1000*E*sec.A/L};
+}
+function shaft({T,L,G},sec){
+  if(!sec.J)throw RangeError('round only');
+  const tau=Math.abs(T)*1000*sec.H/(2*sec.J);
+  const twist=T*1000*L/(sec.J*G*1000);
+  return {tau,twist,deg:twist*180/Math.PI};
+}
+const factors={pinned:1,clamped:0.5,mixed:Math.PI/4.493409457909064,free:2};
+function column({ends,L,E},sec){
+  if(!Object.hasOwn(factors,ends))throw RangeError('ends');
+  const K=factors[ends],I=Math.min(sec.I,sec.Iy),rg=Math.sqrt(I/sec.A);
+  const critical=Math.PI**2*E*1000*I/(K*L)**2;
+  return {critical,K,I,rg,slender:K*L/rg,stress:critical/sec.A};
+}
+function plane({sx,sy,tau,angle}){
+  const center=(sx+sy)/2,d=(sx-sy)/2,radius=Math.hypot(d,tau);
+  const a=angle*Math.PI/90,c=Math.cos(a),s=Math.sin(a);
+  const tidy=v=>Math.abs(v)<1e-13*Math.max(radius,Math.abs(center))?0:v;
+  return {center,radius,major:center+radius,minor:center-radius,
+    direction:radius===0?null:90*Math.atan2(tau,d)/Math.PI,
+    normal:tidy(center+d*c+tau*s),other:tidy(center-d*c-tau*s),shear:tidy(tau*c-d*s)};
+}
+
+'use strict';
+// Synthetic tensile curves. E in GPa, stresses in MPa, strains in percent.
+const metals=[
+ {name:['Mild steel','Baustahl'],E:200,Y:250,U:420,peak:16,end:25,fracture:310,plateau:1.6},
+ {name:['Aluminium alloy','Aluminiumlegierung'],E:70,Y:180,U:260,peak:9,end:14,fracture:210},
+ {name:['Annealed copper','Weichgeglühtes Kupfer'],E:115,Y:70,U:220,peak:28,end:42,fracture:170},
+ {name:['Titanium alloy','Titanlegierung'],E:110,Y:830,U:930,peak:7,end:12,fracture:790}
+];
+function tensile(m,e){
+  if(e<0 || e>m.end || !Number.isFinite(e))throw RangeError('strain');
+  const ey=m.Y/(10*m.E),start=m.plateau||ey;
+  if(e<=ey)return 10*m.E*e;
+  if(e<start)return m.Y;
+  if(e<=m.peak)return m.Y+(m.U-m.Y)*(1-((m.peak-e)/(m.peak-start))**1.65);
+  return m.U-(m.U-m.fracture)*((e-m.peak)/(m.end-m.peak))**1.5;
+}
+// Downward loads. t = x/L. Integrate M twice, applying the two end conditions at each fixed support.
+function solve(options){
+  const {support,L,E,P,a,q,r}=options;
+  if(!['cant','simple','fixed'].includes(support)||![L,E,P,a,q,r].every(Number.isFinite)||Math.min(L,E)<=0||Math.min(P,q,r,a)<0||a>1)throw RangeError('beam');
+  const {I,H}=section(options),U=q*L/1000,T=r*L/1000,total=P+U+T/2;
+  const f=P*(1-a)**2/2+U/6+T/24,g=P*(1-a)**3/6+U/24+T/120;
+  let R,C,S;
+  if(support==='cant'){R=total;C=-P*a-U/2-T/3;S=0}
+  if(support==='simple'){R=P*(1-a)+U/2+T/6;C=0;S=g-R/6}
+  if(support==='fixed'){R=6*f-12*g;C=f-R/2;S=0}
+  const clean=(n,scale)=>Math.abs(n)<Math.abs(scale)*1e-12?0:n;
+  function at(t,side=t===1?-1:1){
+    const z=Math.max(t-a,0);
+    const V=R-((t>a||t===a&&side>0)?P:0)-U*t-T*t*t/2;
+    const M=C+R*t-P*z-U*t*t/2-T*t**3/6;
+    const slope=S+C*t+R*t*t/2-P*z*z/2-U*t**3/6-T*t**4/24;
+    const y=S*t+C*t*t/2+R*t**3/6-P*z**3/6-U*t**4/24-T*t**5/120;
+    return {t,V:clean(V,total),M:clean(M,total)*L/1000,slope:clean(slope,total),d:-clean(y,total)*L**3/(E*1000*I)};
+  }
+  // Split at each discontinuity, then find zeroes on monotone intervals.
+  function roots(points,key){
+    const result=new Set(points);
+    for(let i=1;i<points.length;i++){
+      let l=points[i-1],h=points[i],v=at(l,1)[key],w=at(h,-1)[key];
+      if(v*w>=0)continue;
+      for(let j=0;j<52;j++){
+        const mid=(l+h)/2,m=at(mid)[key];
+        if(m===0){l=h=mid;break}
+        if(m*v>0)l=mid;else h=mid;
+      }
+      result.add((l+h)/2);
+    }
+    return [...result].sort((a,b)=>a-b);
+  }
+  const limits=[...new Set([0,a,1])],bends=roots(limits,'V'),turns=roots(bends,'M');
+  const candidates=roots(turns,'slope').map(t=>at(t));
+  const peak=k=>candidates.reduce((x,y)=>Math.abs(y[k])>Math.abs(x[k])+1e-13*Math.abs(x[k])?y:x);
+  const moment=peak('M'),displacement=peak('d');
+  return {at,I,total,left:clean(R,total),right:clean(total-R,total),moment,displacement,stress:Math.abs(moment.M)*1000*H/(2*I),candidates};
+}
+
 const engineering = (() => {
   function beam({mode,F,L,b,h,E}) {
     const simple = mode === 'simple';
-    const I = b*h**3/12;
-    const M = F*L/(simple ? 4 : 1);
-    const stress = M*h/(2*I);
-    const displacement = F*L**3/((simple ? 48 : 3)*E*1000*I);
-    return {I, M, stress, displacement, reaction: F/(simple ? 2 : 1), stiffness: (simple ? 48 : 3)*E*1000*I/L**3};
+    const z=solve({support:simple?'simple':'cant',P:F,a:simple ? .5 : 1,q:0,r:0,b,h,L,E});
+    return {I:z.I,M:Math.abs(z.moment.M)*1000,stress:z.stress,displacement:z.displacement.d,reaction:z.left,stiffness:(simple?48:3)*E*1000*z.I/L**3};
   }
   function fit({D,hl,hu,sl,su}) {
     if (hl>hu || sl>su) throw Error('order');
@@ -110,25 +309,18 @@ const engineering = (() => {
 const $=id=>document.getElementById(id);
 let de=new URLSearchParams(location.search).get('lang')==='de', dark=false, page;
 const tr=(en,ger)=>de?ger:en;
-const state={mechanics:{mode:'cantilever'},tolerance:{mode:'fit'},thermal:{}};
+const state={mechanics:{},tolerance:{mode:'fit'},thermal:{}};
 const labels={
   mechanics:['OpenMechanics','Rectangular beam under a point load','Rechteckbalken unter einer Einzellast'],
   tolerance:['OpenTolerance','Shaft fits and worst-case tolerance stacks','Passungen und Maßketten im ungünstigsten Fall'],
   thermal:['OpenThermal','Steady heat flow through a two-layer wall','Stationärer Wärmestrom durch eine zweischichtige Wand']
 };
 const types={
-  mechanics:[['cantilever','Cantilever · tip load','Kragarm · Endlast'],['simple','Simple supports · center load','Zwei Auflager · Mittellast']],
   tolerance:[['fit','Hole and shaft','Bohrung und Welle'],['stack','Three-part stack','Dreiteilige Maßkette']]
 };
 const signs=[['-1','− Subtract','− Abziehen'],['1','+ Add','+ Addieren']];
 function config(){
   const m=state[page].mode;
-  if(page==='mechanics') return {
-    fields:[['F','Force','Kraft','N',100,0],['L','Span','Länge','mm',300],['b','Width b','Breite b','mm',30],['h','Height h','Höhe h','mm',10],['E','Young’s modulus','E-Modul','GPa',200]],
-    hint:tr('Try doubling the height from 10 to 20 mm. Watch how stiffness and peak stress change.','Verdopple die Höhe von 10 auf 20 mm und vergleiche Steifigkeit und maximale Spannung.'),
-    formula:'I = b h³ / 12     σ = M h / (2 I)\n'+(m==='simple'?'M = F L / 4     δ = F L³ / (48 E I)':'M = F L     δ = F L³ / (3 E I)')+'\n1 GPa = 1000 N/mm²',
-    model:tr('Euler–Bernoulli beam, uniform rectangular section, linear elasticity, small deflections and ideal supports. Self-weight, shear deformation, yielding and stress concentrations are excluded. Results are magnitudes.','Euler-Bernoulli-Balken mit konstantem Rechteckquerschnitt, linear elastischem Verhalten, kleiner Durchbiegung und idealen Lagern. Ohne Eigengewicht, Schubverformung, Fließen oder Kerbwirkung. Angezeigt werden Beträge.')
-  };
   if(page==='thermal')return {
     fields:[['t1','Fluid A','Fluid A','°C',80,-273.15],['t2','Fluid B','Fluid B','°C',20,-273.15],['h1','Film h₁','Übergang h₁','W/(m² K)',10],['h2','Film h₂','Übergang h₂','W/(m² K)',20],['d1','Layer 1','Schicht 1','mm',100],['k1','Conductivity k₁','Leitfähigkeit k₁','W/(m K)',0.5],['d2','Layer 2','Schicht 2','mm',20,0],['k2','Conductivity k₂','Leitfähigkeit k₂','W/(m K)',0.04],['A','Area','Fläche','m²',1]],
     hint:tr('Set layer 2 thickness to zero for a single wall. Reverse the two fluid temperatures to reverse the heat flow.','Setze die Dicke der zweiten Schicht für eine einfache Wand auf null. Tausche die Fluidtemperaturen, um den Wärmestrom umzukehren.'),
@@ -149,7 +341,7 @@ function config(){
   };
 }
 function render(){
-  const s=state[page], [title,en,ger]=labels[page],cfg=config();
+  const s=state[page], [title,en,ger]=labels[page];
   document.documentElement.lang=de?'de':'en';
   document.title=title+' · OpenEngineering Toolkit';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -163,6 +355,11 @@ function render(){
   $('save').style.display=location.protocol==='file:'?'none':'';
   $('reset').textContent=tr('Reset example','Beispiel laden');
   $('print').textContent=tr('Print / PDF','Drucken / PDF');
+  const lab=page==='mechanics';
+  $('lab').hidden=$('nav').hidden=$('chooseTopic').hidden=!lab;
+  $('basic').hidden=lab;
+  if(lab){mechanics.show(location.hash.split('/')[1]);return}
+  const cfg=config();
   $('inputs').textContent=tr('Inputs','Eingaben');
   $('mathTitle').textContent=tr('Equations and assumptions','Formeln und Annahmen');
   $('hint').textContent=cfg.hint;
@@ -194,21 +391,7 @@ function graph(x,r){
   const label=(x,y,t,c=C)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="19" font-weight="550">'+t+'</text>';
   const dot=(x,y,c=A)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';
   let drawing='',caption='';
-  if(page==='mechanics'){
-    const simple=x.mode==='simple',at=simple?260:460;
-    drawing=path('M60 76H460',C,2,'6 5');
-    drawing+=simple?path('M45 95L60 76L75 95Z M445 95L460 76L475 95Z M444 102H476'):path('M60 39V119 M60 44L45 59 M60 64L45 79 M60 84L45 99 M60 104L45 119');
-    drawing+=path('M'+at+' 15v55m-8 -11l8 11 8 -11',B,3)+label(at-26,32,'F',B);
-    let curve='';
-    for(let i=0;i<=80;i++){
-      const u=i/80,v=simple?Math.min(u,1-u):u;
-      const shape=simple?v*(3-4*v*v):v*v*(3-v)/2;
-      curve+=(i?'L':'M')+(60+i*5)+' '+(76+(x.F?50*shape:0));
-    }
-    drawing+=path(curve,A,5)+dot(at,x.F?126:76,B);
-    drawing+=path('M60 148H460M60 141v14M460 141v14')+label(260,175,fmt(x.L)+' mm');
-    caption=tr('Deflection shape, exaggerated. Dashed line shows the unloaded beam.','Überhöhte Biegelinie. Gestrichelt ist der unbelastete Balken.');
-  }else if(page==='thermal'){
+  if(page==='thermal'){
     const ts=[x.t1,r.left,r.joint,r.right,x.t2];
     const y=t=>x.t1===x.t2?86:135-95*(t-Math.min(x.t1,x.t2))/Math.abs(x.t1-x.t2);
     const xs=[35,125,260,395,485];
@@ -247,18 +430,7 @@ function update(){
   let r,headline,value,warning='',list='';
   function row(en,ger,n,u=''){list+='<div><dt>'+tr(en,ger)+'</dt><dd>'+(typeof n==='number'?fmt(n):n)+' '+u+'</dd></div>'}
   const range=arr=>arr.map(n=>(Object.is(n,-0)?0:n).toLocaleString(de?'de-DE':'en-US',{maximumFractionDigits:9,useGrouping:false})).join(' … ');
-  if(page==='mechanics'){
-    r=engineering.beam(x);
-    headline=tr('Maximum deflection','Maximale Durchbiegung');
-    value=fmt(r.displacement)+' mm';
-    row('Peak bending stress','Max. Biegespannung',r.stress,'MPa');
-    row('Peak moment','Max. Biegemoment',r.M/1000,'N·m');
-    row('Second moment I','Flächenträgheitsmoment I',r.I,'mm⁴');
-    row('Stiffness','Steifigkeit',r.stiffness,'N/mm');
-    row('Force per support','Kraft je Lager',r.reaction,'N');
-    row('Peak moment location','Ort des größten Moments',!x.F?'—':s.mode==='simple'?tr('Midspan','Feldmitte'):tr('Fixed end','Einspannung'));
-    if(x.L<10*x.h||r.displacement>0.02*x.L)warning=tr('Review the slender-beam and small-deflection assumptions. This screen flags L/h below 10 or δ/L above 2%.','Schlankheit und kleine Durchbiegung prüfen. Hinweis bei L/h unter 10 oder δ/L über 2 %.');
-  }else if(page==='thermal'){
+  if(page==='thermal'){
     r=engineering.thermal(x);
     headline=tr('Heat flow','Wärmestrom')+' · '+(r.Q===0?tr('Equilibrium','Gleichgewicht'):r.Q>0?'A → B':'B → A');
     value=fmt(r.Q)+' W';
@@ -289,15 +461,554 @@ function update(){
   out.innerHTML='<div id="summary"><span>'+headline+'</span><strong>'+value+'</strong></div>'+(warning?'<p class="warn">'+warning+'</p>':'')+graph(x,r)+'<dl>'+list+'</dl>';
   $('print').disabled=false;
 }
+const mechanics=(()=>{
+let mode='beam';
+const shapes=[['rect','Rectangle','Rechteck'],['round','Solid circle','Vollkreis'],['tube','Circular tube','Kreisrohr'],['box','Rectangular tube','Rechteckrohr'],['ibeam','I-section','I-Profil']];
+const restraints=[['pinned','Pinned / pinned','Gelenk / Gelenk'],['clamped','Fixed / fixed','Fest / fest'],['mixed','Fixed / pinned','Fest / Gelenk'],['free','Fixed / free','Fest / frei']];
+const names={
+  axial:['Axial load','Zug und Druck'],
+  shaft:['Torsion','Torsion'],
+  buckling:['Buckling','Knicken'],
+  circle:['Mohr’s circle','Mohrscher Kreis'],
+  practice:['Practice','Übungen']
+};
+const captions={
+  axial:['Pull or compress a straight bar along its centerline.','Ziehe oder drücke einen geraden Stab entlang seiner Achse.'],
+  shaft:['Twist a solid or hollow circular shaft.','Verdrehe eine Vollwelle oder eine Hohlwelle.'],
+  buckling:['Explore how length, restraint and section affect the ideal Euler load.','Untersuche den Einfluss von Länge, Lagerung und Querschnitt auf die Eulerlast.'],
+  circle:['Rotate the axes to see the normal and shear stresses on a new plane.','Drehe die Achsen und beobachte Normal- und Schubspannung auf der neuen Ebene.'],
+  practice:['Predict a result, check the solution and try it in the calculator.','Schätze das Ergebnis, prüfe die Lösung und teste sie im Rechner.']
+};
+const baseShape={shape:'rect',D:20,di:12,w:2,tf:2,tw:3};
+const extraStates={
+ axial:{...baseShape,b:20,h:10,L:500,F:10000,E:200},
+ shaft:{...baseShape,shape:'round',G:80,T:50,L:500},
+ buckling:{...baseShape,ends:'pinned',L:1200,b:30,h:10,E:200,Y:250},
+ circle:{sx:80,sy:20,tau:40,angle:0},
+ practice:{index:0,answers:[]}
+};
+function sectionInputs(s,shaftOnly=false){
+  const mm=(id,t)=>number(id,t,'mm',.001);
+  let inputs=select('shape',tr('Cross-section','Querschnitt'),shaftOnly?shapes.slice(1,3):shapes);
+  if(['round','tube'].includes(s.shape)){
+    inputs+=mm('D',tr('Outer Ø','Außen-Ø'));
+    if(s.shape==='tube')inputs+=mm('di',tr('Inner Ø','Innen-Ø'));
+  }else{
+    inputs+=mm('b',tr('Width b','Breite b'))+mm('h',tr('Height h','Höhe h'));
+    if(s.shape==='box')inputs+=mm('w',tr('Wall t','Wand t'));
+    if(s.shape==='ibeam')inputs+=mm('tf',tr('Flange tᶠ','Flansch tᶠ'))+mm('tw',tr('Web tʷ','Steg tʷ'));
+  }
+  return inputs;
+}
+function extraForm(s){
+  const len=number.bind(null,'L',tr('Length L','Länge L'),'mm',.001);
+  const young=()=>number('E',tr('Modulus E','E-Modul'),'GPa',.001);
+  let inputs='',note='';
+  if(mode==='circle'){
+    inputs=number('sx','σx','MPa',-1e6)+number('sy','σy','MPa',-1e6)+number('tau','τxy','MPa',-1e6)+range('angle',tr('Axis rotation θ','Achsdrehung θ'),180,.5);
+    note=tr('Enter tension as positive. Positive τxy acts upwards on the right face. Turn the axes counterclockwise. The marker turns twice as far clockwise with shear plotted upwards.','Zug positiv eingeben. Positives τxy wirkt auf der rechten Fläche nach oben. Beim Drehen der Achsen gegen den Uhrzeigersinn bewegt sich der Punkt im Kreis um den doppelten Winkel im Uhrzeigersinn.');
+  }else{
+    inputs=sectionInputs(s,mode==='shaft');
+    if(mode==='axial'){
+      inputs+=len()+young()+number('F',tr('Force F','Kraft F'),'N',-1e8,1e8);
+      note=tr('Positive force stretches the bar. Enter a negative value for compression. Change the length while keeping the force and section fixed.','Positive Kraft verlängert den Stab. Für Druck einen negativen Wert eingeben. Ändere nur die Länge und beobachte die Längenänderung.');
+    }else if(mode==='shaft'){
+      inputs+=len()+number('G',tr('Shear modulus G','Schubmodul G'),'GPa',.001)+number('T',tr('Torque T','Drehmoment T'),'N·m',-1e6);
+      note=tr('Reverse the torque to reverse the twist. Compare a solid shaft and a tube with the same outer diameter.','Kehre das Drehmoment um und vergleiche die Verdrehung. Vergleiche Voll- und Hohlwelle bei gleichem Außendurchmesser.');
+    }else{
+      inputs+=select('ends',tr('End restraints','Lagerung der Enden'),restraints)+len()+young()+number('Y',tr('Yield stress','Fließgrenze'),'MPa',.001);
+      note=tr('The column bends about the weaker axis. Both axes have the same end conditions in this model. Change the restraints to see the effect on effective length.','Die Stütze knickt um die schwächere Achse. Für beide Achsen gilt die gleiche Lagerung. Ändere die Lagerung und beobachte die Knicklänge.');
+    }
+  }
+  let form='<h2>'+tr('Inputs','Eingaben')+'</h2><div class="inputs">'+inputs+'</div>'+hint(note);
+  if(mode==='circle')form+='<div class="actions gap">'+button(tr('Pure shear','Reiner Schub'),'plane','shear')+button(tr('Uniaxial','Einachsig'),'plane','uni')+'</div>';
+  return form;
+}
+function sectionDrawing(x,sec){
+  const scale=110/Math.max(sec.W,sec.H);
+  const W=sec.W*scale,H=sec.H*scale,rx=90-W/2,ry=75-H/2;
+  const rect=(w,h)=>'M'+(90-w/2)+' '+(75-h/2)+'h'+w+'v'+h+'h-'+w+'Z';
+  let path=rect(W,H);
+  if(x.shape==='box')path+=rect(W-2*x.w*scale,H-2*x.w*scale);
+  if(x.shape==='ibeam'){
+    const t=x.tf*scale,l=90-x.tw*scale/2,r=180-l,bot=ry+H,right=rx+W;
+    path=coords([[rx,ry],[right,ry],[right,ry+t],[r,ry+t],[r,bot-t],[right,bot-t],[right,bot],[rx,bot],[rx,bot-t],[l,bot-t],[l,ry+t],[rx,ry+t]])+'Z';
+  }
+  const circ=(r,c)=>'<circle cx="90" cy="75" r="'+r+'" fill="'+c+'" stroke="'+teal+'" stroke-width="2"/>';
+  const shape=sec.J?circ(55,'var(--wash)')+(x.shape==='tube'?circ(x.di*scale/2,'var(--card)'):''):'<path d="'+path+'" stroke="'+teal+'" fill="var(--wash)" fill-rule="evenodd" stroke-width="2"/>';
+  return '<div class="sectionView">'+
+    '<svg viewBox="0 0 180 150" aria-hidden="true">'+shape+line('M16 75H155M90 10V142',muted,1,'4 4')+txt(164,79,'x')+txt(99,13,'y')+'</svg>'+
+    '<div><b>'+tr(...shapes.find(t=>t[0]===(x.shape||'rect')).slice(1))+'</b><p>A = '+n(sec.A)+' mm²<br>Iₓ = '+n(sec.I)+' mm⁴<br>Iᵧ = '+n(sec.Iy)+' mm⁴</p></div></div>';
+}
+function arrow(x,y,dx,dy,color){
+  const a=Math.atan2(dy,dx);
+  const tip=(k)=>[x+dx-12*Math.cos(a+k),y+dy-12*Math.sin(a+k)];
+  return line(coords([[x,y],[x+dx,y+dy]]),color,3)+line(coords([tip(.5),[x+dx,y+dy],tip(-.5)]),color,3);
+}
+function axialDrawing(x,z){
+  const sign=Math.sign(x.F),left=134-18*sign,right=600-left;
+  let art='<rect x="134" y="52" width="332" height="66" stroke="'+muted+'" fill="none" stroke-width="2" stroke-dasharray="6 6"/>';
+  art+='<rect x="'+left+'" y="61" width="'+(right-left)+'" height="48" stroke="'+teal+'" stroke-width="2" fill="var(--wash)"/>';
+  if(sign)art+=arrow(sign>0?left-8:left-82,85,-sign*74,0,hot)+arrow(sign>0?right+8:right+82,85,sign*74,0,hot);
+  art+=txt(300,32,'F = '+n(x.F)+' N',hot,'middle',20)+txt(300,92,'σ = '+n(z.stress)+' MPa',teal,'middle',20)+txt(300,151,'ΔL = '+n(z.extension)+' mm',muted,'middle',18);
+  return svg(169,art);
+}
+function torsionDrawing(x,z){
+  const radius=x.shape==='tube'?90*x.di/x.D:0;
+  let art='<circle cx="142" cy="115" r="90" fill="var(--wash)" stroke="'+teal+'" stroke-width="3"/>';
+  if(radius)art+='<circle cx="142" cy="115" r="'+radius+'" fill="var(--bg)" stroke="'+teal+'" stroke-width="2"/>';
+  const a=z.twist;
+  art+=line('M142 115V25',muted,2,'5 4')+line(coords([[142,115],[142+90*Math.sin(a),115-90*Math.cos(a)]]),hot,4)+dot(142,115);
+  art+=line('M304 35V185H555',muted,2)+txt(305,23,'|τ| [MPa]',muted,'start')+txt(555,210,'ρ [mm]',muted,'end');
+  const max=z.tau?120:0,ratio=radius/90;
+  art+=line(coords([[304+235*ratio,185-max*ratio],[539,185-max]]),teal,4)+dot(539,185-max)+txt(532,173-max,n(z.tau),teal,'end');
+  return svg(222,art);
+}
+function bucklingDrawing(x,z){
+  const f=x.ends;
+  const u=4.493409457909064;
+  const def=t=>f==='pinned'?Math.sin(Math.PI*t):f==='clamped'?(1-Math.cos(2*Math.PI*t))/2:f==='free'?1-Math.cos(Math.PI*t/2):1-Math.cos(u*t)+(Math.sin(u*t)-u*t)/u;
+  const dx=Array.from({length:101},(_,i)=>def(i/100));
+  const max=Math.max(...dx);
+  const wall=x=>line('M'+x+' 33v65m0-60l-10 10m10 3-10 10m10 3-10 10m10 3-10 10',muted,2.4);
+  const pin=x=>line('M'+x+' 62l-16 22h32Z',muted,2.5);
+  let art=line('M73 62H527',muted,2,'5 5')+line(coords(dx.map((v,i)=>[73+4.54*i,62+75*v/max])),teal,5);
+  art+=f==='pinned'?pin(73):wall(73);
+  art+=f==='clamped'?wall(527):f==='free'?'':pin(527);
+  art+=arrow(587,62,-52,0,hot)+txt(300,31,'K = '+n(z.K)+'     ·     K L = '+n(z.K*x.L)+' mm',muted,'middle',19);
+  return svg(165,art);
+}
+function circleDrawing(z){
+  const scale=109/(z.radius||1),X=v=>300+scale*(v-z.center),Y=v=>152-scale*v;
+  let g=line('M48 152H552M300 24V280',grid,2)+txt(550,140,'σ',muted,'end',19)+txt(313,24,'τ',muted,'start',19);
+  if(Math.abs(X(0)-300)<246)g+=line('M'+X(0)+' 36V268',muted,1.2,'4 5')+txt(X(0),287,'0');
+  if(z.radius){
+    g+='<circle cx="300" cy="152" r="109" fill="none" stroke="'+teal+'" stroke-width="3"/>';
+    g+=line(coords([[X(z.other),Y(-z.shear)],[X(z.normal),Y(z.shear)]]),hot,3);
+    g+=dot(X(z.normal),Y(z.shear),hot,7)+dot(X(z.other),Y(-z.shear),cool,6);
+    g+=txt(172,144,n(z.minor),teal,'end',17)+txt(428,144,n(z.major),teal,'start',17);
+  }
+  g+=dot(300,152,muted,4)+txt(300,315,'C = '+n(z.center)+' MPa   ·   R = '+n(z.radius)+' MPa',muted,'middle',18);
+  return svg(328,g);
+}
+function drawExtra(x,sec){
+  let summary,rows,visual,caption,why,math,warning='',title;
+  if(mode==='axial'){
+    const z=axial(x,sec);
+    title=tr('Why does length matter?','Warum ist die Länge wichtig?');
+    summary=metric(tr('Normal stress','Normalspannung'),n(z.stress)+' MPa',x.F===0?tr('Unloaded','Unbelastet'):x.F>0?tr('Tension','Zug'):tr('Compression','Druck'))+metric(tr('Length change','Längenänderung'),n(z.extension)+' mm','ΔL');
+    rows=cell(tr('Strain ε','Dehnung ε'),n(100*z.strain)+' %')+cell(tr('Axial stiffness','Axiale Steifigkeit'),n(z.k)+' N/mm');
+    visual=axialDrawing(x,z);
+    caption=tr('Dashed outline marks the original length. Displacement is exaggerated.','Gestrichelt ist die Ausgangslänge. Verschiebung überhöht.');
+    math='σ = F / A = '+n(x.F)+' / '+n(sec.A)+' MPa\nε = σ / E     ΔL = ε L     k = EA / L';
+    why=tr('Double the length at the same force and area. Stress stays the same, while the length change doubles. This assumes a straight uniform bar, a centered load and linear elasticity.','Bei gleicher Kraft und Fläche verdoppelt die doppelte Länge die Längenänderung. Die Spannung bleibt gleich. Das Modell setzt einen geraden, gleichförmigen Stab, zentrische Last und lineare Elastizität voraus.');
+    if(x.F<0)warning=tr('Compression can also cause buckling. Check the Buckling tab separately.','Bei Druck kann der Stab auch knicken. Prüfe den Bereich Knicken separat.');
+    if(Math.abs(z.strain)>.01)warning+=' '+tr('Large strain. Check whether the assumed elastic model still applies.','Große Dehnung. Gültigkeit des elastischen Modells prüfen.');
+  }else if(mode==='shaft'){
+    const z=shaft(x,sec);
+    title=tr('Where is shear largest?','Wo ist die Schubspannung am größten?');
+    summary=metric(tr('Peak shear magnitude','Max. Schubspannung'),n(z.tau)+' MPa','|τ|max')+metric(tr('Angle of twist','Verdrehwinkel'),n(z.deg)+'°',n(z.twist)+' rad');
+    rows=cell(tr('Polar moment J','Polares Flächenträgheitsmoment J'),n(sec.J)+' mm⁴')+cell(tr('Outer shear strain','Schubverzerrung außen'),n(z.tau/(x.G*1000)));
+    visual=torsionDrawing(x,z);
+    caption=tr('Left · end view with positive twist clockwise. Right · shear stress magnitude across the material radius.','Links · Stirnansicht mit positiver Drehung im Uhrzeigersinn. Rechts · Schubspannungsbetrag über dem Materialradius.');
+    math='J = π (D⁴ − d⁴) / 32\n|τ|max = |T| D / (2 J)     φ = T L / (G J)\nT = '+n(1000*x.T)+' N·mm     G = '+n(x.G*1000)+' MPa';
+    why=tr('Shear stress increases linearly from the axis to the outer surface. A tube removes material near the axis. For a solid shaft, doubling the diameter divides peak shear by eight at constant torque. Applies to prismatic circular shafts in elastic torsion, away from load introduction and discontinuities.','Die Schubspannung steigt linear mit dem Radius. Ein Rohr spart Material nahe der Achse. Bei einer Vollwelle sinkt die maximale Schubspannung bei doppeltem Durchmesser und gleichem Drehmoment auf ein Achtel. Nur für gleichförmige runde Wellen unter elastischer Torsion fern von Krafteinleitungen und Kerben.');
+    if(z.tau/(x.G*1000)>.01)warning=tr('Large shear strain. Review linear elasticity.','Große Schubverzerrung. Lineare Elastizität prüfen.');
+  }else if(mode==='buckling'){
+    const z=column(x,sec);
+    title=tr('Why does restraint matter?','Welche Rolle spielt die Lagerung?');
+    summary=metric(tr('Euler load','Eulerlast'),n(z.critical/1000)+' kN','Pcr')+metric(tr('Critical stress','Kritische Spannung'),n(z.stress)+' MPa','Pcr / A');
+    rows=cell(tr('Governing I','Maßgebendes I'),n(z.I)+' mm⁴')+cell(tr('Radius of gyration','Trägheitsradius'),n(z.rg)+' mm')+cell(tr('Slenderness KL / i','Schlankheit KL / i'),n(z.slender))+cell(tr('Effective length','Knicklänge'),n(z.K*x.L)+' mm');
+    visual=bucklingDrawing(x,z);
+    caption=tr('Exaggerated first buckling mode. Its amplitude is arbitrary.','Erste Knickform mit frei gewählter Amplitude.');
+    math='i = √(Imin / A)     λ = KL / i\nPcr = π² E Imin / (KL)²     σcr = π² E / λ²';
+    why=tr('At fixed geometry and material, doubling effective length quarters the ideal load. The model assumes a slender, initially straight, centrally compressed elastic column. Imperfections, residual stress, yielding and local buckling require separate checks. The Euler load is not an allowable load.','Verdoppeln der Knicklänge reduziert die ideale Last auf ein Viertel. Angenommen wird ein schlanker, gerader, zentrisch gedrückter elastischer Stab. Imperfektionen, Eigenspannung, Fließen und lokales Beulen separat prüfen. Die Eulerlast ist keine zulässige Last.');
+    if(z.stress>=x.Y)warning=tr('Euler stress reaches or exceeds the entered yield stress. Elastic buckling theory cannot establish the capacity here.','Die Eulerspannung erreicht oder überschreitet die Fließgrenze. Hier liefert die elastische Theorie keine belastbare Tragfähigkeit.');
+  }else{
+    const z=plane(x);
+    $('angleVal').textContent=n(x.angle)+'°';
+    $('angle').setAttribute('aria-valuetext',n(x.angle)+'°');
+    title=tr('What stays the same as the plane rotates?','Was bleibt beim Drehen gleich?');
+    summary=metric(tr('Major in-plane stress','Größere Hauptspannung der Ebene'),n(z.major)+' MPa','σ₁')+metric(tr('Minor in-plane stress','Kleinere Hauptspannung der Ebene'),n(z.minor)+' MPa','σ₂');
+    rows=cell('σx′',n(z.normal)+' MPa')+cell('τx′y′',n(z.shear)+' MPa')+cell('σy′',n(z.other)+' MPa')+cell(tr('Max. in-plane shear','Max. Schub in der Ebene'),n(z.radius)+' MPa')+cell(tr('Principal axis θ₁','Hauptrichtung θ₁'),z.direction===null?tr('Any angle','Beliebig'):n(z.direction)+'°')+cell(tr('Circle rotation','Drehung im Kreis'),n(-2*x.angle)+'°');
+    visual=circleDrawing(z);
+    caption=z.radius?tr('Orange · x′ face. Blue · perpendicular face. Both axes in MPa.','Orange · x′-Fläche. Blau · senkrechte Fläche. Beide Achsen in MPa.'):tr('All planes have the same normal stress and zero shear. The circle is a point.','Alle Ebenen haben gleiche Normalspannung und keine Schubspannung. Der Kreis ist ein Punkt.');
+    math='C = (σx + σy) / 2     d = (σx − σy) / 2\nR = √(d² + τxy²)     σ₁,₂ = C ± R\nσx′ = C + d cos(2θ) + τxy sin(2θ)\nτx′y′ = τxy cos(2θ) − d sin(2θ)';
+    why=tr('Changing the viewing plane changes the stress components, while the principal stresses stay fixed. A principal plane has zero shear. These results refer to the in-plane circle only. In plane stress the third principal stress is zero and may affect the largest three-dimensional shear.','Beim Drehen ändern sich die Komponenten, die Hauptspannungen bleiben konstant. Auf einer Hauptebene verschwindet die Schubspannung. Dargestellt ist der Kreis in der Ebene. Bei ebenem Spannungszustand ist die dritte Hauptspannung null und kann die maximale räumliche Schubspannung beeinflussen.');
+  }
+  $('readout').innerHTML='<div class="panel"><div class="duo" aria-live="polite">'+summary+'</div>'+(warning?hint(warning,true):'')+'<figure class="figure">'+visual+'<figcaption>'+caption+'</figcaption></figure><dl class="gap">'+rows+'</dl>'+(sec?sectionDrawing(x,sec):'')+'</div>';
+  $('learn').innerHTML='<h2>'+title+'</h2><p class="gap">'+why+'</p><code>'+math+'</code><p>'+tr('Use mm, N and MPa in the equations. 1 GPa = 1000 MPa.','Für die Gleichungen mm, N und MPa verwenden. 1 GPa = 1000 MPa.')+'</p>';
+}
+// Topic, bilingual prompt, bilingual options, correct option and worked explanation.
+const questions=[
+ ['beam',['A cantilever carries 100 N at its free end, 300 mm from the wall. What is the peak moment magnitude?','Ein Kragarm trägt 100 N am freien Ende, 300 mm von der Wand entfernt. Wie groß ist das maximale Moment?'],['0 N·m','30 N·m','300 N·m'],1,['At the clamp, M = F L = 100 × 0.3 = 30 N·m. The free tip has the greatest displacement.','An der Einspannung gilt M = F L = 100 × 0,3 = 30 N·m. Am freien Ende ist die Durchbiegung am größten.']],
+ ['beam',['A 2 m simply supported beam carries 300 N/m over its full span. How much does each support carry?','Ein 2 m langer, einfach gelagerter Balken trägt durchgehend 300 N/m. Welche Kraft nimmt jedes Lager auf?'],['150 N','600 N','300 N'],2,['Total load = 300 × 2 = 600 N. Symmetry gives half to each support.','Gesamtlast = 300 × 2 = 600 N. Wegen der Symmetrie trägt jedes Lager die Hälfte.']],
+ ['beam',['A rectangular beam deflects 1.8 mm. Only its height doubles. What is the new deflection?','Ein Rechteckbalken biegt sich um 1,8 mm durch. Nur die Höhe wird verdoppelt. Wie groß ist die neue Durchbiegung?'],[['0.225 mm','0,225 mm'],['0.45 mm','0,45 mm'],['0.9 mm','0,9 mm']],0,['I grows with h³, so deflection becomes 1.8 / 8 = 0.225 mm.','I wächst mit h³. Die Durchbiegung beträgt 1,8 / 8 = 0,225 mm.']],
+ ['tension',['Which part of a tensile curve gives Young’s modulus?','Welcher Teil der Zugkurve liefert den E-Modul?'],[['Highest point','Höchster Punkt'],['Initial elastic slope','Elastische Anfangssteigung'],['Fracture strain','Bruchdehnung']],1,['E is the initial slope using strain as a ratio. The peak gives ultimate tensile strength.','E ist die Anfangssteigung bei dimensionsloser Dehnung. Das Maximum liefert die Zugfestigkeit.']],
+ ['axial',['A 200 mm² bar carries 10 kN in tension. Find the normal stress.','Ein Stab mit 200 mm² trägt 10 kN Zugkraft. Wie groß ist die Normalspannung?'],['5 MPa','500 MPa','50 MPa'],2,['10 000 N / 200 mm² = 50 N/mm² = 50 MPa.','10 000 N / 200 mm² = 50 N/mm² = 50 MPa.']],
+ ['shaft',['A solid shaft diameter doubles at constant torque. What fraction of the original peak shear remains?','Der Durchmesser einer Vollwelle wird bei konstantem Drehmoment verdoppelt. Welcher Anteil der maximalen Schubspannung bleibt?'],['1/8','1/4','1/16'],0,['τ = T D/(2J). With J proportional to D⁴, the ratio is 2 / 16.','τ = T D/(2J). Da J proportional zu D⁴ ist, ergibt sich 2 / 16.']],
+ ['buckling',['Replace two pinned ends with two ideal clamps. What happens to the Euler load?','Zwei Gelenklager werden durch ideale Einspannungen ersetzt. Was geschieht mit der Eulerlast?'],['× 2','× 4','× 0.5'],1,['K changes from 1 to 0.5. The critical load varies with 1/K².','K sinkt von 1 auf 0,5. Die kritische Last ist proportional zu 1/K².']],
+ ['circle',['For pure shear of 40 MPa, what are the in-plane principal stresses?','Welche Hauptspannungen liegen bei reinem Schub von 40 MPa in der Ebene vor?'],['40 / −40 MPa','40 / 0 MPa','80 / 0 MPa'],0,['The center is zero and the radius is 40 MPa. The two intercepts are +40 and −40 MPa.','Der Mittelpunkt ist null und der Radius 40 MPa. Die Schnittpunkte liegen bei +40 und −40 MPa.']],
+ ['beam',['A simply supported beam has a 100 N force at midspan plus a 200 N total uniform load. Find the left reaction.','Ein einfach gelagerter Balken trägt mittig 100 N und eine Gleichlast von insgesamt 200 N. Wie groß ist die linke Auflagerkraft?'],['100 N','300 N','150 N'],2,['The loading is symmetric. Each support takes (100 + 200) / 2 = 150 N.','Die Last ist symmetrisch. Jedes Lager trägt (100 + 200) / 2 = 150 N.']],
+ ['tension',['Under the same force, an elastic cantilever changes from E = 200 GPa to E = 70 GPa. Which result changes?','Bei gleicher Kraft wechselt ein elastischer Kragarm von E = 200 GPa auf E = 70 GPa. Welcher Wert ändert sich?'],[['Clamp moment','Einspannmoment'],['Tip deflection','Enddurchbiegung'],['Peak bending stress','Maximale Biegespannung']],1,['The tip moves 200 / 70 times as far. The force, lever arm and section are unchanged.','Das Ende bewegt sich um den Faktor 200 / 70 weiter. Kraft, Hebelarm und Querschnitt bleiben gleich.']]
+];
+function practice(s){
+  const [topic,prompt,options,correct,explain]=questions[s.index],choice=s.answers[s.index];
+  const answered=choice!==undefined,{score,count}=quizProgress(s.answers,questions);
+  const local=v=>Array.isArray(v)?tr(...v):v;
+  $('live').hidden=true;$('learn').hidden=true;$('print').disabled=false;
+  $('reset').textContent=tr('Restart quiz','Neu starten');
+  $('controls').innerHTML='<h2>'+tr('Progress','Fortschritt')+'</h2><progress max="'+questions.length+'" value="'+count+'"></progress><p>'+count+' / '+questions.length+' '+tr('answered','beantwortet')+' · '+score+' '+tr('correct','richtig')+'</p><div class="quizmap gap">'+questions.map(([key],i)=>'<button data-command="question" data-value="'+i+'" '+(i===s.index?'aria-current="step"':'')+'>'+(i+1)+(s.answers[i]===undefined?'':s.answers[i]===questions[i][3]?' ✓':' ×')+'</button>').join('')+'</div>'+hint(tr('Each first answer counts once. Review any question or open its calculator without losing progress.','Nur die erste Antwort zählt. Du kannst jede Frage erneut ansehen oder ohne Verlust des Fortschritts zum Rechner wechseln.'));
+  const explanation=answered?hint('<b>'+(choice===correct?tr('Correct.','Richtig.'):tr('Answer','Lösung')+' '+local(options[correct])+'.')+'</b> '+local(explain),choice!==correct):'';
+  const next=questions.findIndex((q,i)=>s.answers[i]===undefined&&i>s.index),pending=next<0?questions.findIndex((q,i)=>s.answers[i]===undefined):next;
+  $('readout').innerHTML='<div class="panel"><p>'+tr('Question','Frage')+' '+(s.index+1)+' · '+local(pages[topic])+'</p><h2 class="gap" id="prompt" tabindex="-1">'+local(prompt)+'</h2><div class="answers gap">'+options.map((v,i)=>'<button data-command="answer" data-value="'+i+'" '+(answered?'disabled':'')+' class="'+(answered&&i===correct?'right':i===choice?'wrong':'')+'">'+String.fromCharCode(i+65)+' · '+local(v)+(answered&&i===correct?' ✓':i===choice?' ×':'')+'</button>').join('')+'</div><div role="status">'+explanation+'</div><div class="actions gap">'+(answered?(pending>=0?button(tr('Next question →','Nächste Frage →'),'question',pending):'<b>'+tr('Final score','Ergebnis')+' · '+score+' / '+questions.length+'</b>'):'')+button(tr('Explore','Öffnen')+' · '+local(pages[topic]),'page',topic)+'</div></div>';
+}
+const n=x=>(Object.is(x,-0)?0:x).toLocaleString(de?'de-DE':'en-US',{maximumSignificantDigits:5,useGrouping:false,...(Math.abs(x)>1e6||Math.abs(x)>0&&Math.abs(x)<.0001?{notation:'scientific'}:{})});
+const initial={...extraStates,
+ quick:{support:'cant',L:300,b:30,h:10,P:100,E:200},
+ beam:{...baseShape,support:'cant',L:300,b:30,h:10,metal:0,P:100,pos:100,q:0,r:0,probe:50,plot:'d'},
+ tension:{metal:0,compare:1,e:.1,zoom:0}
+};
+const states=structuredClone(initial);
+const pages={quick:['Quick check','Schnellrechner'],beam:['Beam explorer','Balkenlabor'],tension:['Stress–strain','Spannung und Dehnung'],...names};
+const supports=[['cant','Cantilever','Kragarm'],['simple','Simply supported','Einfach gelagert'],['fixed','Fixed at both ends','Beidseitig eingespannt']];
+const plots=[['d','Deflection','Durchbiegung'],['V','Shear force','Querkraft'],['M','Moment','Moment']];
+const materialOptions=()=>metals.map((m,i)=>[i,...m.name]);
+const matName=i=>tr(...metals[i].name);
+const button=(txt,key,value,active=false)=>'<button data-command="'+key+'" data-value="'+value+'"'+(active?' aria-pressed="true"':'')+'>'+txt+'</button>';
+const hint=(t,w=false)=>'<div class="hint gap'+(w?' warn':'')+'">'+t+'</div>';
+const metric=(label,v,sub='')=>'<div class="metric"><span>'+label+'</span><strong>'+v+'</strong><small>'+sub+'</small></div>';
+const cell=(k,v)=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>';
+const lesson=(title,body)=>'<details class="line"><summary>'+title+'</summary>'+body+'</details>';
+let fields=[];
+function number(key,title,unit,min=0,max=1e6){
+  fields.push({key,title,min,max});
+  return '<label>'+title+' · '+unit+'<input autocomplete="off" type="text" inputmode="'+(min<0?'text':'decimal')+'" id="'+key+'"></label>';
+}
+function select(key,title,items){
+  return '<label class="full">'+title+'<select id="'+key+'">'+items.map(([v,a,b])=>'<option value="'+v+'">'+tr(a,b)+'</option>').join('')+'</select></label>';
+}
+function range(key,title,max,step=1){
+  return '<label class="full"><span class="split">'+title+'<output id="'+key+'Val"></output></span><input id="'+key+'" aria-label="'+title+'" type="range" min="0" max="'+max+'" step="'+step+'"></label>';
+}
+function supportText(type){
+  if(type==='cant')return tr('<b>Cantilever.</b> One end is fixed against movement and rotation. The free end can move. Think of a shelf bracket anchored to a wall.','<b>Kragarm.</b> Die Einspannung verhindert Verschiebung und Drehung. Das freie Ende kann sich bewegen, wie bei einem Wandhalter.');
+  if(type==='simple')return tr('<b>Simply supported.</b> A pin and a roller hold the ends up but let them rotate. The roller also allows horizontal movement.','<b>Einfach gelagert.</b> Festlager und Loslager stützen den Balken und erlauben Drehung. Das Loslager lässt auch eine horizontale Bewegung zu.');
+  return tr('<b>Fixed at both ends.</b> Neither end can rotate or move. Both clamps can resist bending moments.','<b>Beidseitig eingespannt.</b> Beide Enden verhindern Drehung und Verschiebung. Beide Einspannungen können Biegemomente aufnehmen.');
+}
+function drawForm(){
+  fields=[];
+  const s=states[mode],beam=mode==='beam',tension=mode==='tension';
+  $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<button data-command="page" data-value="'+k+'" '+(k===mode?'aria-current="page"':'')+'>'+tr(...v)+'</button>').join('');
+  $('topic').innerHTML=Object.entries(pages).map(([k,v])=>'<option value="'+k+'">'+tr(...v)+'</option>').join('');
+  $('topic').value=mode;
+  $('title').textContent='OpenMechanics · '+tr(...pages[mode]);
+  document.title=tr(...pages[mode])+' · OpenMechanics · OpenEngineering Toolkit';
+  $('subtitle').textContent=captions[mode]?tr(...captions[mode]):tension?tr('Stretch a virtual test specimen and compare two materials.','Ziehe eine virtuelle Probe und vergleiche zwei Werkstoffe.'):beam?tr('Change one input and watch the beam respond.','Ändere einen Wert und beobachte den Balken.'):tr('Rectangular beam with a single point load.','Rechteckbalken mit einer Einzellast.');
+  $('reset').textContent=tr('Reset example','Beispiel laden');
+  $('print').textContent=tr('Print / PDF','Drucken / PDF');
+  $('scope').textContent=tr('All examples are illustrative. Check loads and material data independently before design use. Your inputs stay on this device.','Alle Beispiele sind illustrativ. Lasten und Werkstoffdaten vor dem Einsatz unabhängig prüfen. Eingaben bleiben auf diesem Gerät.');
+  if(mode==='practice'){practice(s);return}
+  let form='';
+  if(captions[mode])form=extraForm(s);
+  else if(!tension){
+    const choices=beam?supports:[['cant','Cantilever · tip load','Kragarm · Endlast'],['simple','Simple supports · center load','Zwei Auflager · Mittellast']];
+    form='<h2>'+tr('Beam and supports','Balken und Lagerung')+'</h2><div class="inputs">'+select('support',tr('Support type','Lagerung'),choices)+'</div>'+hint(supportText(s.support))+
+    '<div class="inputs">'+number('L',tr('Span L','Länge L'),'mm',.001)+(beam?sectionInputs(s):number('b',tr('Width b','Breite b'),'mm',.001)+number('h',tr('Height h','Höhe h'),'mm',.001))+
+
+    (beam?(s.shape==='rect'?'<div style="align-self:end">'+button(tr('Double h','Höhe × 2'),'double',1)+'</div>':'')+select('metal',tr('Material model','Werkstoffmodell'),materialOptions()):number('E',tr('Modulus E','E-Modul'),'GPa',.001))+'</div>';
+    if(beam)form+='<p class="gap">E = '+metals[s.metal].E+' GPa · '+tr('Model yield','Fließbeginn')+' = '+metals[s.metal].Y+' MPa</p><div class="actions gap">'+button(tr('See stress–strain curve →','Spannungs-Dehnungs-Kurve →'),'transfer',0)+'</div>';
+    form+='<h2 class="line">'+tr('Downward loads','Lasten nach unten')+'</h2>';
+    if(beam)form+='<p class="gap">'+tr('Start with a preset or combine the loads below. A point preset sets the load at the free tip or midspan. Zero removes a load.','Wähle ein Beispiel oder kombiniere die Lasten. Das Punkt-Beispiel setzt die Kraft ans freie Ende oder in die Mitte. Null deaktiviert eine Last.')+'</p><div class="actions gap">'+[['point','Point','Punkt'],['uniform','Uniform','Gleichlast'],['ramp','Triangle','Dreieck'],['mixed','Mixed','Kombiniert']].map(([key,a,b])=>button(tr(a,b),'preset',key)).join('')+'</div>';
+    form+='<div class="inputs"><div class="full">'+number('P',tr('Point load P','Einzellast P'),'N')+'</div>';
+    if(beam)form+=range('pos',tr('Position from left','Position von links'),100)+number('q',tr('Uniform q','Gleichlast q'),'N/m')+number('r',tr('Peak intensity r','Spitzenwert r'),'N/m');
+    form+='</div>';
+    if(beam)form+='<p class="gap">'+tr('q acts over the whole beam. The triangular load rises from zero on the left to r on the right. Both are measured in newtons per metre.','q wirkt über die gesamte Länge. Die Dreieckslast steigt von null links bis r rechts. Beide Angaben in Newton pro Meter.')+'</p>';
+  }else{
+    const m=metals[s.metal];
+    form='<h2>'+tr('Virtual tensile test','Virtueller Zugversuch')+'</h2><div class="inputs">'+select('metal',tr('Test material','Probenwerkstoff'),materialOptions())+select('compare',tr('Compare with','Vergleichen mit'),[[-1,'No comparison','Kein Vergleich'],...materialOptions().filter(([i])=>i!==s.metal)])+'</div>'+
+    hint(tr('<b>Teaching models.</b> These synthetic curves show typical differences. Grades, heat treatment and test conditions change measured values.','<b>Lernmodelle.</b> Die synthetischen Kurven zeigen typische Unterschiede. Sorte, Wärmebehandlung und Prüfbedingungen ändern reale Messwerte.'))+
+    '<h3 class="line">'+tr('Choose a view','Ansicht wählen')+'</h3><div class="actions gap">'+button(tr('Full curve','Gesamte Kurve'),'zoom',0,!s.zoom)+button(tr('First 1%','Erstes Prozent'),'zoom',1,s.zoom)+'</div>'+
+    '<div class="inputs">'+range('e',tr('Engineering strain ε','Technische Dehnung ε'),s.zoom?1:m.end,.001)+'</div>'+
+    '<div class="actions gap">'+[['elastic','Elastic','Elastisch'],['yield','Yield','Fließbeginn'],['peak','UTS','Zugfestigkeit'],['end','Fracture','Bruch']].map(([v,a,b])=>button(tr(a,b),'jump',v)).join('')+'</div>'+
+    '<h3 class="line">'+tr('Use this material','Werkstoff übernehmen')+'</h3><p class="gap">'+tr('Keep the same beam, change its modulus and see what happens to bending stress and deflection.','Ändere nur den E-Modul des Balkens und vergleiche Spannung und Durchbiegung.')+'</p><div class="actions gap">'+button(tr('Apply to beam →','Auf Balken anwenden →'),'transfer',0)+'</div>';
+  }
+  $('controls').innerHTML=form;
+
+  for(const el of $('controls').querySelectorAll('input,select'))el.value=s[el.id];
+  update();
+}
+function update(){
+  const s=states[mode],data={...s},bad=[];
+  for(const {key,title,min,max} of fields){
+    const raw=String(s[key]).trim().replace(',','.');
+    const x=/^[+-]?(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(raw)?Number(raw):NaN;
+    const valid=x>=min&&x<=max;
+    $(key).setAttribute('aria-invalid',!valid);
+    if(!valid)bad.push(title+' ('+n(min)+' … '+n(max)+')');
+    data[key]=x;
+  }
+  let sec;
+  if(!bad.length && mode!=='tension' && mode!=='circle'){
+    try{sec=section(data)}catch(error){
+      bad.push(({diameters:tr('Choose a positive inner diameter smaller than the outer diameter.','Der Innendurchmesser muss positiv und kleiner als der Außendurchmesser sein.'),wall:tr('Two walls must fit inside both dimensions.','Die doppelte Wandstärke muss kleiner als beide Außenmaße sein.'),flange:tr('Both flanges must fit within the depth. The web must be narrower than the flange.','Beide Flansche müssen in die Höhe passen. Der Steg muss schmaler als der Flansch sein.')})[error.message]||tr('Check section dimensions.','Querschnitt prüfen.'));
+    }
+  }
+  $('print').disabled=!!bad.length;
+  $('live').hidden=!!bad.length;
+  if(bad.length){
+    $('readout').innerHTML='<section class="panel" role="alert"><h2>'+tr('Check inputs','Eingaben prüfen')+'</h2>'+hint(bad.join(' · ')+tr(' Use up to six decimal places.',' Maximal sechs Nachkommastellen.'),true)+'</section>';
+    $('learn').hidden=true;return;
+  }
+  $('learn').hidden=false;
+  if(mode==='tension')drawTension(s);else if(captions[mode])drawExtra(data,sec);else drawBeam(data,sec);
+  $('live').innerHTML=Array.from(document.querySelectorAll('.metric'),el=>'<div><span>'+el.querySelector('span').textContent+'</span><strong>'+el.querySelector('strong').textContent+'</strong></div>').join('')+'<button data-command="view">'+tr('Plot ↓','Grafik ↓')+'</button>';
+}
+const teal='var(--teal)',hot='var(--hot)',cool='var(--cool)',muted='var(--muted)',grid='var(--grid)';
+function line(d,c=muted,w=1.6,dash=''){
+  return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'" fill="none"/>';
+}
+function dot(x,y,c=teal,r=4){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="var(--card)" stroke-width="1.5"/>';
+}
+function txt(x,y,text,c=muted,anchor='middle',size=15){
+  return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="570">'+text+'</text>';
+}
+const svg=(h,body)=>'<svg viewBox="0 0 600 '+h+'" aria-hidden="true">'+body+'</svg>';
+const coords=pts=>pts.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join('');
+function beamArt(x,z){
+  const px=t=>61+478*t;
+  const mag=Math.abs(z.displacement.d);
+  const a=px(x.a),H=99;
+  let pic='';
+  const wall=p=>line('M'+p+' 78V129M'+p+' 80l-9 10m9 0-9 10m9 0-9 10m9 0-9 10m9 0-9 10',muted,2.4);
+  if(x.support==='simple')pic+=line('M44 125L61 100L78 125Z M522 125L539 100L556 125Z M521 133H557',muted,2.6);
+  else pic+=wall(61)+(x.support==='fixed'?wall(539):'');
+  if(x.q+x.r>0){
+    const top=t=>86-39*(x.q+x.r*t)/(x.q+x.r);
+    pic+=line('M61 '+top(0)+'L539 '+top(1),cool,2);
+    for(let i=0;i<=16;i++){
+      const t=i/16,p=px(t);
+      if(x.q+x.r*t===0)continue;
+      pic+=line('M'+p+' '+top(t)+'V92m-4-5 4 5 4-5',cool,1.8);
+    }
+  }
+  pic+=line('M61 99H539',muted,5,'8 5');
+  const trace=Array.from({length:121},(_,i)=>[px(i/120),H+(mag?54*z.at(i/120).d/mag:0)]);
+  pic+=line(coords(trace),teal,5);
+  if(x.P){
+    pic+=line('M'+a+' 28V91m-8-11 8 11 8-11',hot,4)+txt(a,19,n(x.P)+' N',hot,a<110?'start':a>490?'end':'middle',17);
+  }
+  pic+=line('M61 173H539M61 167v12M539 167v12')+txt(300,195,'L = '+n(x.L)+' mm');
+  if(mag)pic+=dot(px(z.displacement.t),153,teal,6);
+  return svg(203,pic);
+}
+function diagram(x,z){
+  const k=x.plot,ts=new Set([...z.candidates.map(p=>p.t),...Array.from({length:121},(_,i)=>i/120)]);
+  const pts=[];
+  for(const t of [...ts].sort((a,b)=>a-b)){
+    if(t===x.a&&t>0&&t<1&&k==='V')pts.push(z.at(t,-1));
+    pts.push(z.at(t));
+  }
+  const min=Math.min(0,...pts.map(p=>p[k])),max=Math.max(0,...pts.map(p=>p[k]));
+  const px=t=>91+t*471,py=v=>k==='d'?31+119*v/(max||1):150-119*(v-min)/(max-min||1);
+  let body='';
+  for(const v of new Set([0,min,max])){
+    const y=py(v);
+    body+=line('M91 '+y+'H562',v===0?muted:grid,1.3)+txt(84,y+5,n(v),muted,'end',15);
+  }
+  const color=k==='d'?teal:k==='V'?cool:hot;
+  const arr=pts.map(p=>[px(p.t),py(p[k])]);
+  body+='<path d="'+coords([[91,py(0)],...arr,[562,py(0)]])+'Z" fill="'+color+'" opacity=".10"/>'+line(coords(arr),color,3.3);
+  body+=txt(91,179,'0',muted,'start')+txt(326,179,'x  [mm]')+txt(562,179,n(x.L),muted,'end');
+  body+=txt(91,18,({d:'δ [mm] ↓',V:'V [N]',M:'M [N·m]'})[k],muted,'start');
+  body+='<g id="cursor"></g>';
+  return {html:svg(188,body),cursor:t=>line('M'+px(t)+' 25V157',muted,1.7,'4 4')+dot(px(t),py(z.at(t)[k]),color,6)};
+}
+let probeUpdate;
+function drawBeam(d,sec){
+  const advanced=mode==='beam',s=states[mode],m=advanced?metals[d.metal]:null;
+  const x={...d,E:m?m.E:d.E,a:advanced?d.pos/100:d.support==='cant'?1:.5,q:d.q||0,r:d.r||0};
+  const z=solve(x),y=z.displacement,peak=z.moment;
+  if(advanced)$('posVal').textContent=n(d.pos)+'% · '+n(x.a*x.L)+' mm';
+  if(advanced)$('pos').setAttribute('aria-valuetext',$('posVal').textContent);
+  const position=t=>'x = '+n(t*x.L)+' mm';
+  let html='<div class="panel"><div class="duo" aria-live="polite">'+metric(tr('Peak bending stress','Max. Biegespannung'),n(z.stress)+' MPa',z.stress?position(peak.t):'—')+metric(tr('Maximum deflection','Max. Durchbiegung'),n(Math.abs(y.d))+' mm',y.d?position(y.t):'—')+'</div>';
+  if(m&&z.stress>=m.Y)html+=hint(tr('<b>Elastic limit reached.</b> The calculated stress reaches or exceeds the model yield. The elastic prediction is outside its reliable range.','<b>Fließgrenze erreicht.</b> Die berechnete Spannung erreicht oder überschreitet die Modellgrenze. Das elastische Ergebnis ist nicht mehr zuverlässig.'),true);
+  if(x.L<10*sec.H||Math.abs(y.d)>.02*x.L)html+=hint(tr('Review the model. L/h is below 10 or deflection exceeds 2% of the span. These are teaching flags only.','Modell prüfen. L/h unter 10 oder Durchbiegung über 2 % der Länge. Dies sind didaktische Hinweise.'),true);
+  if(!z.total)html+=hint(tr('No load. Add a force to see bending.','Keine Last. Eine Kraft hinzufügen, um die Biegung zu sehen.'));
+  else if(!z.stress)html+=hint(tr('The point load acts directly on a support. Move the load to 50% to see this beam bend.','Die Einzelkraft wirkt direkt am Lager. Verschiebe die Last auf 50 %, um die Biegung zu sehen.'));
+  html+='<figure class="figure">'+beamArt(x,z)+'<figcaption>'+tr('Dashed line = unloaded beam · Teal = exaggerated deflection','Gestrichelt = unbelastet · Türkis = überhöhte Biegelinie')+'</figcaption></figure>';
+  if(advanced){
+    const plot=diagram(x,z);
+    html+='<div class="actions gap">'+plots.map(([v,a,b])=>button(tr(a,b),'plot',v,v===d.plot)).join('')+'</div><figure>'+plot.html+'</figure>'+
+      range('probe',tr('Inspect section','Schnittposition'),100)+
+      '<div class="hint" id="reading" aria-live="polite"></div><p class="gap">'+tr('At a point load the shear jumps. The marker reads the right side, except at the right end.','An der Einzelkraft springt die Querkraft. Der Marker zeigt den rechten Wert, am rechten Ende den linken.')+'</p>';
+    probeUpdate=()=>{
+      const t=states.beam.probe/100,p=z.at(t);
+      $('cursor').innerHTML=plot.cursor(t);
+      $('probeVal').textContent=position(t);
+      $('probe').setAttribute('aria-valuetext',position(t));
+      $('reading').textContent='V = '+n(p.V)+' N  ·  M = '+n(p.M)+' N·m  ·  δ = '+n(p.d)+' mm';
+    };
+  }
+  html+='</div><div class="panel"><h2>'+tr('What the supports carry','Lagerkräfte und Momente')+'</h2><dl class="gap">'+
+   cell(tr('Left reaction ↑','Lagerkraft links ↑'),n(z.left)+' N')+
+   (x.support==='cant'?cell(tr('Clamp reaction moment ↺','Einspannmoment ↺'),n(-z.at(0).M)+' N·m'):cell(tr('Right reaction ↑','Lagerkraft rechts ↑'),n(z.right)+' N'))+
+   (x.support==='fixed'?cell(tr('Left reaction moment ↺','Lagermoment links ↺'),n(-z.at(0).M)+' N·m')+cell(tr('Right reaction moment ↺','Lagermoment rechts ↺'),n(z.at(1).M)+' N·m'):'')+
+   cell(tr('Largest |moment|','Größter Momentenbetrag'),n(Math.abs(peak.M))+' N·m')+cell(tr('Second moment I','Flächenträgheitsmoment I'),n(z.I)+' mm⁴')+
+   cell(tr('Total load ↓','Gesamtlast ↓'),n(z.total)+' N')+
+   (advanced?cell(tr('E · teaching model','E · Lernmodell'),n(x.E)+' GPa'):cell(tr('Stiffness','Steifigkeit'),n((x.support==='cant'?3:48)*x.E*1000*z.I/x.L**3)+' N/mm'))+'</dl>';
+  if(z.stress){
+    html+=hint(peak.M<0?tr('<b>At the listed peak moment position</b>, the upper surface is in tension and the lower surface is in compression.','<b>Am angegebenen Ort des maximalen Momentenbetrags</b> herrscht oben Zug und unten Druck.'):tr('<b>At the peak moment position</b>, the upper surface is in compression and the lower surface is in tension.','<b>Am angegebenen Ort des maximalen Momentenbetrags</b> herrscht oben Druck und unten Zug.'));
+  }
+  if(advanced)html+=sectionDrawing(x,sec);
+  $('readout').innerHTML=html+'</div>';
+  if(advanced){$('probe').value=s.probe;probeUpdate()}
+  const rectangle=!d.shape||d.shape==='rect';
+  const twice=rectangle?solve({...x,h:2*x.h}):null;
+  const totals='P + qL + rL/2 = '+n(x.P)+' + '+n(x.q*x.L/1000)+' + '+n(x.r*x.L/2000)+' = '+n(z.total)+' N';
+  const ex=!rectangle?null:tr('Keep material, loads, width and span fixed. Increasing the height from ','Werkstoff, Lasten, Breite und Länge bleiben gleich. Erhöhung der Höhe von ')+n(x.h)+' mm '+tr('to ','auf ')+n(x.h*2)+' mm';
+  let note=tr('The beam is stiffer by a factor of eight because I grows with h³. Bending stress is proportional to 1/h².','Die Steifigkeit steigt auf das Achtfache, weil I mit h³ wächst. Die Biegespannung ist proportional zu 1/h².');
+  let steps='<p>'+tr('1. Convert span from millimetres to metres for the line loads. The triangular load acts at two thirds of the span from the left.','1. Für die Streckenlasten die Länge in Meter umrechnen. Die Resultierende der Dreieckslast greift bei zwei Dritteln der Länge von links an.')+'</p><code>'+totals+'</code>'+
+    '<p>'+tr('2. Add the vertical reactions. They must balance all downward loads.','2. Die vertikalen Auflagerkräfte gleichen die Gesamtlast aus.')+'</p><code>'+n(z.left)+' + '+n(z.right)+' ≈ '+n(z.total)+' N</code>'+
+    '<p>'+tr('3. Calculate the section property and outer-fibre stress. Use N·mm for M.','3. Flächenträgheitsmoment und Randspannung berechnen. M in N·mm einsetzen.')+'</p><code>Iₓ = '+n(z.I)+' mm⁴\nσ = |M| H / (2 Iₓ) = '+n(z.stress)+' MPa</code>';
+  if(x.support==='cant')steps+='<code>|M₀| = P a + q L²/2 + r L²/3\nδ(L) = [P a²(3L−a)/6 + qL⁴/8 + 11rL⁴/120] / (EI)</code><p>'+tr('Here a is the point-load distance. Use N, mm, N/mm and MPa consistently.','a bezeichnet den Abstand der Einzellast. Einheitlich N, mm, N/mm und MPa verwenden.')+'</p>';
+  if(x.support!=='cant'&&x.a===.5&&!x.r)steps+='<code>δ(L/2) = '+(x.support==='fixed'?'PL³/(192EI) + qL⁴/(384EI)':'PL³/(48EI) + 5qL⁴/(384EI)')+'</code><p>'+tr('Use mm, N/mm and MPa for this deflection equation.','Für diese Gleichung mm, N/mm und MPa einsetzen.')+'</p>';
+  const sectionFormula={rect:'Iₓ = b h³ / 12',round:'Iₓ = π D⁴ / 64',tube:'Iₓ = π (D⁴ − d⁴) / 64',box:'Iₓ = [b h³ − (b − 2t)(h − 2t)³] / 12',ibeam:'Iₓ = [b h³ − (b − tʷ)(h − 2tᶠ)³] / 12'}[d.shape||'rect'];
+  const lessonTitle=tr('How shape affects bending','Einfluss der Querschnittsform');
+  const compare='<h2>'+lessonTitle+'</h2><p class="gap">'+tr('Material farther from the horizontal centerline contributes more to Iₓ. Compare shapes with the same outer dimensions. The full vertical depth H sets the distance H/2 to the outer fibre.','Material weit entfernt von der horizontalen Mittellinie trägt stärker zu Iₓ bei. Vergleiche Profile mit gleichen Außenmaßen. Der Randfaserabstand beträgt die halbe Gesamthöhe H.')+'</p>';
+  $('learn').innerHTML=(rectangle?'<h2>'+tr('What if the height doubles?','Was bewirkt die doppelte Höhe?')+'</h2><p class="gap">'+ex+'. '+note+'</p><dl class="gap">'+cell(tr('Stress · before → after','Spannung · vorher → nachher'),n(z.stress)+' → '+n(twice.stress)+' MPa')+cell(tr('Deflection · before → after','Durchbiegung · vorher → nachher'),n(y.d)+' → '+n(twice.displacement.d)+' mm')+'</dl>':compare)+'<code>'+sectionFormula+'</code>'+
+    lesson(tr('Work through the calculation','Rechenweg anzeigen'),steps)+
+    lesson(tr('How to read V, M and δ','V, M und δ verstehen'),'<p>'+tr('Shear V is the internal transverse force at a cut. Bending moment M is the internal turning effect. Positive M bends the beam into a smile. Deflection δ is the downward movement. A point force makes V jump, and V is the slope of M between loads. The peak stress and peak deflection need not occur at the same position.','Die Querkraft V wirkt quer zur Balkenachse. Das Biegemoment M ist die innere Momentenwirkung. Positives M bedeutet Zug an der Unterseite. Die Durchbiegung δ zeigt die Bewegung nach unten. Eine Einzelkraft erzeugt einen Sprung in V. Zwischen Lastangriffen ist V die Steigung von M. Maximale Spannung und maximale Durchbiegung können an verschiedenen Stellen liegen.')+'</p>')+
+    lesson(tr('Assumptions and further reading','Annahmen und Literatur'),'<p>'+tr('Static Euler–Bernoulli model with a constant symmetric section, small deflections and ideal supports. The solver integrates the bending moment twice and applies the support constraints. Effects of the loads add in this linear model. It excludes shear deformation, local stresses, self-weight unless entered, buckling, plasticity and fatigue. Arrows are schematic. Positions refer to the left end. Where peaks tie, one position is shown.','Statischer Euler-Bernoulli-Balken mit konstantem symmetrischem Querschnitt, kleinen Verformungen und idealen Lagern. Das Moment wird zweimal integriert und die Randbedingungen werden angewendet. Lastwirkungen werden linear überlagert. Ohne Schubverformung, lokale Spannungen, nicht eingegebenes Eigengewicht, Knicken, Plastizität und Ermüdung. Pfeile sind schematisch. Positionen gelten ab links. Bei mehreren gleichen Maxima erscheint ein Ort.')+'</p><p><a href="https://www.imperial.ac.uk/media/imperial-college/faculty-of-engineering/mechanical-engineering/public/DandF-A4-PRINT-TEXT.pdf#page=72">Imperial College London · Table D.2 ↗</a></p>');
+}
+function drawTension(s){
+  const m=metals[s.metal],other=metals[s.compare],ey=m.Y/(10*m.E),e=s.e;
+  const stress=tensile(m,e);
+  const xMax=s.zoom?1:Math.ceil(Math.max(m.end,other?.end||0)/5)*5;
+  const yMax=Math.ceil(1.09*Math.max(m.U,other?.U||0)/50)*50;
+  const px=v=>70+498*v/xMax,py=v=>287-243*v/yMax;
+  let chart=txt(70,23,tr('Engineering stress σ  [MPa]','Technische Spannung σ  [MPa]'),muted,'start',17);
+  for(let i=0;i<=5;i++){
+    const y=py(yMax*i/5),x=px(xMax*i/5);
+    chart+=line('M70 '+y+'H568',grid)+line('M'+x+' 44V287',grid);
+    chart+=txt(59,y+5,n(yMax*i/5),muted,'end',16)+txt(x,312,n(xMax*i/5),muted,'middle',16);
+  }
+  chart+=txt(319,342,tr('Engineering strain ε  [%]','Technische Dehnung ε  [%]'),muted,'middle',17);
+  function trace(mat,color,dash){
+    const limit=Math.min(xMax,mat.end);
+    const knots=[...new Set([0,mat.Y/(10*mat.E),mat.plateau||0,mat.peak,mat.end,...Array.from({length:201},(_,i)=>limit*i/200)])].filter(v=>v<=limit).sort((a,b)=>a-b);
+    return line(coords(knots.map(t=>[px(t),py(tensile(mat,t))])),color,dash?2.8:3.6,dash);
+  }
+  if(other)chart+=trace(other,hot,'7 5');
+  chart+=trace(m,teal,'');
+  for(const [x,y,t,align] of [[ey,m.Y,'Y','start'],[m.peak,m.U,'U','middle'],[m.end,m.fracture,'F','end']]){
+    if(x>xMax)continue;
+    chart+=dot(px(x),py(y),teal,5)+txt(px(x)+(align==='start'?10:align==='end'?-7:0),py(y)-12,t,teal,align,17);
+  }
+  chart+=line('M70 '+py(stress)+'H'+px(e)+'V287',cool,1.8,'4 4')+dot(px(e),py(stress),cool,6.5);
+  const label=tr('Engineering strain','Technische Dehnung');
+  $('eVal').textContent=n(e)+' %';
+  $('e').setAttribute('aria-valuetext',n(e)+' %');
+  const stage=e===m.end?tr('Fracture','Bruch'):e>m.peak?tr('Necking','Einschnürung'):e===m.peak?tr('Ultimate tensile strength','Zugfestigkeit'):e>=ey?e<= (m.plateau||ey)?tr('Yielding','Fließen'):tr('Strain hardening','Verfestigung'):tr('Elastic','Elastisch');
+  const explanation=e===m.end?tr('The final point is the stress just before rupture. The specimen separates here.','Der letzte Punkt zeigt die Spannung unmittelbar vor dem Bruch. Hier trennt sich die Probe.'):e>m.peak?tr('Deformation is concentrating in a narrow region. The load divided by the original area falls, even if the local true stress continues to rise.','Die Verformung konzentriert sich in einer Einschnürung. Kraft geteilt durch den Anfangsquerschnitt sinkt, auch wenn die lokale wahre Spannung weiter steigt.'):e===m.peak?tr('This is the maximum engineering stress. The model begins to neck here.','Hier ist die technische Spannung maximal. Im Modell beginnt die Einschnürung.'):e>=ey?tr('The model has reached yield. Further stretching leaves a permanent change in length after unloading.','Das Modell hat den Fließbeginn erreicht. Weitere Dehnung hinterlässt nach Entlastung eine bleibende Verlängerung.'):tr('Release the force now and the specimen returns to its original length. The initial slope gives Young’s modulus E.','Bei Entlastung kehrt die Probe zur ursprünglichen Länge zurück. Die Anfangssteigung entspricht dem E-Modul.');
+  let html='<div class="panel"><div class="duo" aria-live="polite">'+metric(tr('Engineering stress','Technische Spannung'),n(stress)+' MPa',matName(s.metal))+metric(label,n(e)+' %',stage)+'</div><figure class="gap"><div class="legend"><b>━━ '+matName(s.metal)+'</b>'+(other?'<b class="compare">┄┄ '+matName(s.compare)+'</b>':'')+'</div>'+svg(354,chart)+'<figcaption>'+tr('Y · model yield onset   U · ultimate strength   F · fracture','Y · Fließbeginn   U · Zugfestigkeit   F · Bruch')+'</figcaption></figure>'+hint('<b>'+stage+'.</b> '+explanation);
+  if(other)html+='<p class="gap">'+tr('At the same strain','Bei gleicher Dehnung')+' · '+matName(s.compare)+' '+(e>other.end?tr('has already fractured in this model.','ist im Modell bereits gebrochen.'):n(tensile(other,e))+' MPa'+(e===other.end?tr(' at fracture',' beim Bruch'):''))+'</p>';
+  html+='</div><div class="panel"><h2>'+tr('Read the curve','Kennwerte der Kurve')+'</h2><dl class="gap">'+cell(tr('Young’s modulus E','E-Modul'),n(m.E)+' GPa')+cell(tr('Model yield onset','Fließbeginn im Modell'),n(m.Y)+' MPa · '+n(ey)+' %')+cell(tr('Ultimate strength','Zugfestigkeit'),n(m.U)+' MPa · '+n(m.peak)+' %')+cell(tr('Fracture strain','Bruchdehnung'),n(m.end)+' %')+'</dl><p class="gap">'+tr('Use First 1% to see the initial slope. The steeper curve is the stiffer material. The higher peak indicates greater tensile strength.','Unter „Erstes Prozent“ wird die Anfangssteigung sichtbar. Eine steilere Anfangsgerade bedeutet höhere Steifigkeit, ein höheres Maximum größere Zugfestigkeit.')+'</p></div>';
+  $('readout').innerHTML=html;
+  $('learn').innerHTML='<h2>'+tr('From a tensile test to a curve','Vom Zugversuch zur Kurve')+'</h2><p class="gap">'+tr('Imagine a specimen with an initial gauge length of 50 mm and an initial cross-section of 20 mm². The selected point corresponds to these readings.','Stell dir eine Probe mit 50 mm Anfangsmesslänge und 20 mm² Anfangsquerschnitt vor. Zum gewählten Punkt gehören diese Messwerte.')+'</p><dl class="gap">'+cell(tr('Extension ΔL','Verlängerung ΔL'),n(50*e/100)+' mm')+cell(tr('Force F','Kraft F'),n(stress*20)+' N')+'</dl><code>σ = F / A₀ = '+n(stress*20)+' N / 20 mm² = '+n(stress)+' MPa\nε = ΔL / L₀ = '+n(50*e/100)+' / 50 = '+n(e/100)+' = '+n(e)+' %</code>'+
+    lesson(tr('Stiffness, strength and ductility','Steifigkeit, Festigkeit und Duktilität'),'<p>'+tr('E describes the initial slope when strain is expressed as a ratio. The yield point marks the onset of permanent strain in this idealization. UTS is the highest engineering stress. Elongation at fracture gives one measure of ductility. On a beam, changing E alters elastic deflection. For these constant-section, force-loaded examples it leaves the bending moment and stress unchanged.','E ist die Anfangssteigung bei dimensionsloser Dehnung. Die Modellfließgrenze markiert den Beginn bleibender Verformung. Die Zugfestigkeit ist das Maximum der technischen Spannung. Die Bruchdehnung ist ein Maß für Duktilität. E beeinflusst die elastische Durchbiegung. Bei den hier gezeigten kraftbelasteten Balken mit konstantem Querschnitt bleiben Biegemoment und Spannung gleich.')+'</p>')+
+    lesson(tr('How these curves were made','Entstehung der Kurven'),'<p>'+tr('The curves are synthetic, with a linear elastic segment, an optional yield plateau, a smooth hardening branch and an idealized decrease in engineering stress to fracture. Y is the chosen model knee. A measured 0.2% proof stress uses a different construction, a parallel line offset by 0.2% strain. Do not use these presets as grade data or allowable stresses.','Synthetische Kurven mit linearer Elastizität, optionalem Fließplateau, Verfestigung und idealisiertem Abfall bis zum Bruch. Y ist der gewählte Modellknick. Die gemessene 0,2-%-Dehngrenze wird über eine um 0,2 % verschobene Parallele zur Anfangsgeraden bestimmt. Keine Werkstoffkennwerte oder zulässigen Spannungen für die Auslegung.')+'</p><p><a href="https://mechanics.ju.se/SolidMechanics/MaterialProperties.html">Jönköping University · Material properties and the tensile test ↗</a></p>');
+}
+$('controls').addEventListener('input',event=>{
+  const el=event.target;
+  if(el.tagName!=='INPUT')return;
+  states[mode][el.id]=el.type==='range'?Number(el.value):el.value;
+  update();
+});
+$('controls').addEventListener('change',event=>{
+  const el=event.target;
+  if(el.tagName!=='SELECT')return;
+  const s=states[mode];
+  if(['support','shape','ends'].includes(el.id)){
+    s[el.id]=el.value;
+
+  }else if(el.id==='metal'){
+    const old=s.metal;
+    s.metal=Number(el.value);
+    if(mode==='tension'){
+      if(s.compare===s.metal)s.compare=old;
+      s.e=Math.min(s.e,metals[s.metal].end);
+    }
+  }else s.compare=Number(el.value);
+  drawForm();$(el.id).focus({preventScroll:true});
+});
+$('readout').addEventListener('input',event=>{
+  if(event.target.id==='probe'){states.beam.probe=Number(event.target.value);probeUpdate()}
+});
+document.addEventListener('click',event=>{
+  const el=event.target.closest('button[data-command]');
+  if(!el)return;
+  const {command:k,value:v}=el.dataset,s=states[mode];
+  if(k==='view'){$('readout').focus();$('readout').scrollIntoView();return}
+  if(k==='page'){go(v);return}
+  if(k==='plane')Object.assign(s,v==='shear'?{sx:0,sy:0,tau:40,angle:0}:{sx:100,sy:0,tau:0,angle:0});
+  if(k==='answer'&&s.answers[s.index]===undefined)s.answers[s.index]=Number(v);
+  if(k==='question')s.index=Number(v);
+
+  if(k==='preset'){
+    const pos=s.support==='cant'?100:50;
+    Object.assign(s,({point:{P:100,q:0,r:0,pos},uniform:{P:0,q:300,r:0},ramp:{P:0,q:0,r:600},mixed:{P:80,q:200,r:150,pos:65}})[v]);
+  }
+  if(k==='double'){
+    const h=Number(String(s.h).replace(',','.'));
+    if(!Number.isFinite(h)||h<.001||h>5e5){$('h').focus();return}
+    s.h=Number((h*2).toPrecision(12));
+  }
+  if(k==='plot')s.plot=v;
+  if(k==='transfer'){
+    mode=mode==='beam'?'tension':'beam';
+    const target=states[mode];
+    target.metal=s.metal;
+    if(mode==='tension'){
+      target.e=Math.min(target.e,metals[target.metal].end);
+      if(target.compare===target.metal)target.compare=target.metal===0?1:0;
+    }
+  }
+  if(k==='zoom'){s.zoom=Number(v);if(s.zoom)s.e=Math.min(s.e,1)}
+  if(k==='jump'){
+    const m=metals[s.metal],ey=m.Y/(10*m.E);
+    s.e=({elastic:ey/2,yield:ey,peak:m.peak,end:m.end})[v];
+    s.zoom=s.e<=1?1:0;
+  }
+  if(k==='transfer'){go(mode);return}
+  drawForm();
+  if(k==='answer'||k==='question'){$('prompt').focus({preventScroll:true});$('prompt').scrollIntoView({block:'nearest'});return}
+  document.querySelector('button[data-command="'+k+'"][data-value="'+v+'"]')?.focus({preventScroll:true});
+});
+
+function go(topic){
+  location.hash='mechanics/'+topic;
+}
+$('topic').onchange=event=>go(event.target.value);
+return {
+  show(topic){
+    mode=Object.hasOwn(pages,topic)?topic:'beam';
+    drawForm();
+  },
+  reset(){states[mode]=structuredClone(initial[mode]);drawForm()}
+};
+})();
 function route(){
-  const key=location.hash.slice(1);
+  const key=location.hash.slice(1).split('/')[0];
   page=Object.hasOwn(labels,key)?key:'mechanics';
   render();
 }
 $('lang').onclick=()=>{de=!de;render()};
 $('theme').onclick=()=>{dark=!dark;document.documentElement.classList.toggle('dark',dark);render()};
 $('print').onclick=()=>window.print();
-$('reset').onclick=()=>{const {mode}=state[page];state[page]={mode};render()};
+$('reset').onclick=()=>{if(page==='mechanics'){mechanics.reset();return}const {mode}=state[page];state[page]={mode};render()};
 // Save the unmodified page, excluding the visitor's inputs. The direct link is the fallback.
 if (location.protocol==='https:' || location.protocol==='http:') {
   fetch('./Engineering.html',{cache:'force-cache'}).then(response=>{
@@ -307,7 +1018,7 @@ if (location.protocol==='https:' || location.protocol==='http:') {
     $('save').href=URL.createObjectURL(file);
   }).catch(()=>{ /* Keep the same-origin download link. */ });
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 route();
 </script>
 </body>

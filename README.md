@@ -19,6 +19,17 @@ Four open-source tools for engineering students, researchers and designers. Star
 
 **Deutsch** · [Werkzeuge öffnen](https://sarathmeda19.github.io/openlaser-engineering-toolkit/?lang=de) und ein Modul auswählen. Alle Berechnungen laufen lokal im Browser. Vor dem Schließen die Ergebnisse exportieren oder drucken.
 
+## OpenMechanics
+
+Try the [beam explorer](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics). The default cantilever carries 100 N at its free end. Find the peak moment at the wall and maximum deflection at the tip. Choose **Mixed**, then move **Inspect section** to compare shear, bending moment and displacement at any section. On smaller screens the topic selector sits just above the heading.
+
+- [Quick check](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics/quick) keeps the original two rectangular beam cases and an editable elastic modulus.
+- [Stress–strain](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics/tension) compares four synthetic material curves. Select **First 1%** to inspect the slope and **Apply to beam** to transfer a material.
+- [Axial load](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics/axial), [torsion](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics/shaft), [buckling](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics/buckling) and [Mohr’s circle](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics/circle) include diagrams, equations and example inputs.
+- [Practice](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics/practice) gives feedback on ten questions. Your score stays in the current tab while you explore other topics.
+
+These models support learning and preliminary checks. The tensile curves are illustrative and the Euler load is an idealized prediction. Verify material properties, load cases and design requirements independently.
+
 ## OpenLaser
 
 Compare single-track laser deposition experiments in a browser or from the command line. Explore how power and speed change the energy per millimetre, then plot your measured track resistance against it.
@@ -61,7 +72,7 @@ Select **Reset** to return to the initial values. Try the **Power vs. scan speed
 
 Which calculation, measurement or file format would help you most? [Share your experience on GitHub](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new?title=First-use%20feedback%3A%20&body=I%20tried%20the%20example%20%2F%20a%20CSV%20import%20%2F%20the%20CLI%20%28choose%20one%29.%0A%0AWhat%20worked%3A%0A%0AWhere%20I%20got%20stuck%3A%0A%0AOne%20measurement%2C%20unit%20or%20file%20format%20that%20would%20make%20this%20more%20useful%3A%0A%0APlease%20remove%20private%20identifiers%2C%20proprietary%20measurements%20and%20unpublished%20data%20before%20posting.) or [report a reproducible bug](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new). Public feedback is visible to everyone. Use synthetic values and omit any confidential data.
 
-**Version 0.4.0** · [MIT license](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE) · [Calculation notes](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md) · [Example CSV](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/examples/synthetic.csv)
+**Version 0.5.0** · [MIT license](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE) · [Calculation notes](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md) · [Example CSV](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/examples/synthetic.csv)
 
 ## Work with your own data
 
@@ -128,7 +139,7 @@ console.log(result.line_J_mm, result.feed_mg) // 0.6 25
 
 ## Cite this software
 
-Meda, Sarath Chandra (2026). *OpenEngineering Toolkit* (v0.4.0) [Computer software]. [GitHub release](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/tag/v0.4.0).
+Meda, Sarath Chandra (2026). *OpenEngineering Toolkit* (v0.5.0) [Computer software]. [GitHub release](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/tag/v0.5.0).
 
 Use [CITATION.cff](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/CITATION.cff) for machine-readable metadata. Record the version and your measurement protocol with your results. The synthetic example is for software testing.
 

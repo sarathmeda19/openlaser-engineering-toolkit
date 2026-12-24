@@ -280,7 +280,7 @@ input,select{font-size:16px}button{touch-action:manipulation}
 </div>
 <section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
 <p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer>OpenLaser v0.4.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+<footer>OpenLaser v0.5.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
@@ -440,7 +440,7 @@ table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:ta
 td,th{text-align:right;border-bottom:1px solid #d5dfe6;padding:6px;overflow-wrap:anywhere;max-width:130px}tr{break-inside:avoid}
 td:first-child,th:first-child{text-align:left}th{background:#edf5f5}h2{break-after:avoid}
 section{overflow-x:auto}@page{size:A4 landscape;margin:12mm}@media print{body{padding:0;margin:0;font-size:12px}section{overflow:visible}table{font-size:11px}}
-</style><body><b>OpenEngineering Toolkit &nbsp; / &nbsp; OpenLaser v0.4.0</b><h1>${de?'Versuchsbericht zum Laserauftrag':'Deposition experiment report'}</h1>
+</style><body><b>OpenEngineering Toolkit &nbsp; / &nbsp; OpenLaser v0.5.0</b><h1>${de?'Versuchsbericht zum Laserauftrag':'Deposition experiment report'}</h1>
 ${esc(label)} · ${rows.length} ${de?'Versuche · Erstellt am':'runs · Generated'} ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC
 <h2>${de?'Gemessener Widerstand':'Measured resistance'}</h2>
 <p>${de?(s.n?`${s.n} Messwerte · Bereich ${fmt(s.min)}–${fmt(s.max)} Ω · Mittelwert ${fmt(s.mean)} Ω · Standardabweichung ${fmt(s.sd)} Ω`:'Keine Messwerte.'):s.n? `${s.n} ${s.n===1?"reading":"readings"} · Range ${fmt(s.min)}–${fmt(s.max)} Ω · Mean ${fmt(s.mean)} Ω · Sample SD ${fmt(s.sd)} Ω`:'No readings supplied.'}
@@ -472,7 +472,7 @@ const german={
 'Compare two runs':'Zwei Versuche vergleichen','Swap':'Tauschen','Baseline':'Referenz','Comparison':'Vergleich','Power × speed':'Leistung × Tempo','Heatmap metric':'Farbskala','Mean resistance':'Mittlerer Widerstand','Resistance SD':'Standardabweichung R',
 'Select a cell for run IDs and statistics. Blank cells have no value for the selected metric. Check geometry, feed and measurement conditions before comparing.':'Zelle auswählen, um Versuchs-IDs und Statistik anzuzeigen. Leere Felder enthalten keinen Wert. Vor dem Vergleich Geometrie, Pulverstrom und Messbedingungen prüfen.',
 'Experiment log':'Versuchsprotokoll','Load example':'Beispiel laden','Power':'Leistung','Speed':'Tempo','Spot Ø':'Spot-Ø','Track':'Spur','Feed':'Pulverstrom','Actions':'Aktionen','Edit':'Ändern','Remove':'Löschen','Close':'Schließen',
-'OpenLaser v0.4.0 · Single-pass analysis only.':'OpenLaser v0.4.0 · Nur für Einzelspuren.','Runs stay in this tab. Export before closing or reloading.':'Versuche bleiben in diesem Tab. Vor dem Schließen oder Neuladen exportieren.',
+'OpenLaser v0.5.0 · Single-pass analysis only.':'OpenLaser v0.5.0 · Nur für Einzelspuren.','Runs stay in this tab. Export before closing or reloading.':'Versuche bleiben in diesem Tab. Vor dem Schließen oder Neuladen exportieren.',
 'Gaussian beam profile':'Gaußsches Strahlprofil','Ideal TEM₀₀':'Ideales TEM₀₀-Profil','Uses the live power and spot diameter. The diameter must be the full 1/e² width at the sample plane.':'Das Profil nutzt die aktuelle Leistung und den Spotdurchmesser. Der Durchmesser muss der vollen 1/e²-Breite an der Probe entsprechen.',
 'Peak irradiance':'Spitzenbestrahlungsstärke','At cursor':'Am Messpunkt','Distance from center':'Abstand zur Mitte','Enter valid run parameters to see the profile.':'Für das Profil gültige Werte eingeben.',
 'Normalized beam cross-section and radial power circle':'Normiertes Strahlprofil und Kreis mit gewähltem Radius',
