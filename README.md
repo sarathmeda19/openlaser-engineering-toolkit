@@ -6,6 +6,20 @@
 
 Compare single-track laser deposition experiments in a browser or from the command line. Explore how power and speed change the energy per millimetre, then plot your measured track resistance against it. No installation or sign-in is needed to use the browser app.
 
+## Engineering calculators
+
+Open a tool below. Each link opens the same self-contained page at the selected calculator. Choose **Deutsch** for German. Use **Print / PDF** for a record of the current inputs and results. The tools use illustrative values and are intended for learning and preliminary estimates.
+
+| Tool | Try the example |
+| --- | --- |
+| [OpenMechanics](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#mechanics) | Double the beam height from 10 to 20 mm. Deflection drops from 1.8 to 0.225 mm. |
+| [OpenTolerance](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#tolerance) | Change the shaft upper deviation to +9 µm for a transition fit, or select **Three-part stack** to check an assembly gap. |
+| [OpenThermal](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#thermal) | Swap the two fluid temperatures to reverse heat flow through the wall. |
+
+[Methods, checks and limitations](ENGINEERING.md) · [Download all three calculators together](https://github.com/sarathmeda19/openlaser-engineering-toolkit/raw/refs/heads/main/Engineering.html)
+
+For offline use, save `Engineering.html` and `OpenLaser.html` in the same folder. The three companion calculators work independently of the laser app. Input changes are kept while switching calculators and cleared on reload.
+
 ## Explore the beam
 
 Select **Beam profile**. With the default 12 W and 0.8 mm full 1/e² diameter, the ideal circular Gaussian has peak irradiance 47.746 W/mm². Move the slider to **w**. Only 13.53% of peak irradiance remains at that radius, while 86.47% of the power falls inside the circle. This model describes one plane and is separate from energy per length.

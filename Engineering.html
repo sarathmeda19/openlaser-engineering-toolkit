@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering tools · OpenLaser</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13283d;--sub:#4c6479;--line:#d6e1ea;--accent:#007365;--soft:#ddf4ef;--bg:#f3f6f9;--card:white;--warn:#a24016;--alt:#ac4a1e;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+:root.dark{color-scheme:dark;--ink:#eff7ff;--sub:#b0c4d4;--line:#344e62;--accent:#60dec7;--soft:#183e41;--bg:#0e1b28;--card:#152738;--warn:#ffb080;--alt:#ffb277}
+body,h1,h2,p,dl,dd,figure{margin:0}
+header{background:#10283c;color:white}
+.wrap{width:min(1120px,93%);margin:auto}
+.bar,nav,.tools,.lead,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.lead,.row,footer{justify-content:space-between}
+.bar{padding:14px 0}
+.brand{font-size:19px;font-weight:720;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+nav{gap:4px}nav a{font-size:15px;text-decoration:none;padding:12px 16px;color:#cadcea;border-bottom:3px solid transparent;font-weight:580}
+nav a:hover,nav a[aria-current]{background:#1b394f;color:white;border-color:#64e3c9}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 11px}
+button,select{cursor:pointer}button:disabled{opacity:.5;cursor:default}button{font-size:14px;font-weight:620}button:hover{border-color:var(--accent);color:var(--accent)}
+header button{background:#1c384e;border-color:#476174}header button:hover{color:#70e1c8}
+.primary{background:#007365;color:white;border-color:#007365}.primary:hover{color:white;background:#00584f}
+:focus-visible{outline:3px solid #269eeb;outline-offset:3px}
+.lead{margin:26px 0 20px}.lead p{color:var(--sub);margin-top:5px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.16;letter-spacing:-1.3px}h2{font-size:18px;letter-spacing:-.3px}
+.layout{display:grid;grid-template-columns: minmax(330px, .84fr) minmax(0,1.42fr);gap:20px;align-items:start}
+.panel{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 3px 8px #13283d04;min-width:0}
+.fields,dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+label,dt,figcaption,.note,footer,summary{font-size:14px;color:var(--sub)}
+label{font-weight:550;display:flex;flex-direction:column;justify-content:end;gap:5px}
+input,select{display:block;width:100%;min-width:0;color:var(--ink);font-size:16px;font-weight:500}
+input[aria-invalid=true]{border-color:var(--warn)}
+.full{grid-column:1/-1}.note{margin-top:16px}#summary{background:var(--soft);color:var(--accent);padding:15px 18px;border-radius:10px;overflow-wrap:anywhere}
+#summary strong{display:block;font-size:clamp(23px,3vw,30px);letter-spacing:-.6px}
+#summary span{font-size:14px;font-weight:650}
+dd{font-size:18px;font-weight:650;overflow-wrap:anywhere}
+dl>div{border-bottom:1px solid var(--line);padding-bottom:10px}
+svg{display:block;width:100%;height:auto;color:var(--ink)}
+figure{margin:12px 0 0}figcaption{text-align:center}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:var(--accent);font-weight:650}
+code{display:block;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.warn{color:var(--warn);font-weight:600;margin-top:10px}
+footer{padding:22px 0 40px;font-size:13px}a{color:var(--accent)}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:14px}.panel{padding:16px}.tools{gap:6px}.lead{margin:18px 0 14px}.fields,dl{gap:12px}.bar{gap:8px}nav{display:grid;grid-template-columns:1fr 1fr}nav a{text-align:center;font-size:14px;padding:9px 3px}.brand{font-size:16px}.tools button{padding:7px 9px}dd{font-size:16px}.wrap{max-width:620px}}
+@media print{header,button,footer a,details{display:none!important}:root,:root.dark{color-scheme:light;--bg:white;--card:white;--ink:#111;--sub:#222;--accent:#006253;--soft:#eee;--line:#ccc;--warn:#922;--alt:#932}.layout{grid-template-columns:40% 58%;gap:2%}.wrap{width:100%}.panel{padding:10px}.fields{gap:9px}input,select{font-size:13px;padding:2px;min-height:24px;appearance:none}dd{font-size:14px}figure{break-inside:avoid}.note,dt,label,figcaption{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="bar"><div class="brand"><svg width="30" height="30" style="width:30px" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10 16 3 30 10 16 17Z M2 16 16 23 30 16 M2 22 16 29 30 22" fill="none" stroke="#64e3c9" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="brandName">Engineering tools</span></div>
+<div class="tools"><button id="lang">Deutsch</button><button id="theme">Dark mode</button></div></div>
+<nav><a href="#mechanics">OpenMechanics</a><a href="#tolerance">OpenTolerance</a><a href="#thermal">OpenThermal</a><a href="./OpenLaser.html">OpenLaser ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="lead"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="tools"><button id="reset"></button><button id="print" class="primary"></button></div></div>
+<div class="layout">
+<section class="panel"><h2 id="inputs"></h2><div class="fields" id="fields"></div><p class="note" id="hint"></p></section>
+<section class="panel" aria-live="polite" aria-atomic="true" id="results"></section>
+</div>
+<details id="math"><summary id="mathTitle"></summary><code id="formula"></code><p id="model"></p></details>
+<footer><span id="scope"></span><a href="https://github.com/sarathmeda19/openlaser-engineering-toolkit">GitHub ↗</a></footer>
+<noscript>Enable JavaScript to calculate results. Bitte JavaScript aktivieren.</noscript>
+</main>
+<script id="calculations">
+'use strict';
+const engineering = (() => {
+  function beam({mode,F,L,b,h,E}) {
+    const simple = mode === 'simple';
+    const I = b*h**3/12;
+    const M = F*L/(simple ? 4 : 1);
+    const stress = M*h/(2*I);
+    const displacement = F*L**3/((simple ? 48 : 3)*E*1000*I);
+    return {I, M, stress, displacement, reaction: F/(simple ? 2 : 1), stiffness: (simple ? 48 : 3)*E*1000*I/L**3};
+  }
+  function fit({D,hl,hu,sl,su}) {
+    if (hl>hu || sl>su) throw Error('order');
+    if (D+Math.min(hl,sl)/1000<=0) throw Error('size');
+    const min=hl-su, max=hu-sl;
+    const type = min===0 && max===0 ? 'line' : min>=0 ? 'clearance' : max<=0 ? 'interference' : 'transition';
+    return {min,max,type,hole:[D+hl/1000,D+hu/1000],shaft:[D+sl/1000,D+su/1000]};
+  }
+  function stack({a,b,c,ta,tb,tc,opB,opC}) {
+    if (a<ta || b<tb || c<tc) throw Error('size');
+    // Integer nanometres avoid subtractive noise for up to six decimal places in mm.
+    const nm=x=>Math.round(x*1e6);
+    const center=nm(a)+Number(opB)*nm(b)+Number(opC)*nm(c);
+    const spread=nm(ta)+nm(tb)+nm(tc);
+    return {nominal:center/1e6,half:spread/1e6,min:(center-spread)/1e6,max:(center+spread)/1e6};
+  }
+  function thermal({t1,t2,h1,h2,A,d1,d2,k1,k2}) {
+    const resistances=[1/(h1*A),d1/(1000*k1*A),d2/(1000*k2*A),1/(h2*A)];
+    const R=resistances.reduce((x,y)=>x+y);
+    const Q=(t1-t2)/R;
+    const left=t1-Q*resistances[0],right=t2+Q*resistances[3];
+    return {R,Q,flux:Q/A,left,joint:left-Q*resistances[1],right};
+  }
+  function parse(value,low=0,allowEqual=false) {
+    const s=String(value).trim().replace(',','.');
+    if (!/^[+-]?(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(s)) return NaN;
+    const n=Number(s);
+    return (n>low || (allowEqual && n===low)) && n<=1e8 ? n : NaN;
+  }
+  return {beam,fit,stack,thermal,parse};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let de=false, dark=false, page;
+const tr=(en,ger)=>de?ger:en;
+const state={mechanics:{mode:'cantilever'},tolerance:{mode:'fit'},thermal:{}};
+const labels={
+  mechanics:['OpenMechanics','Rectangular beam under a point load','Rechteckbalken unter einer Einzellast'],
+  tolerance:['OpenTolerance','Shaft fits and worst-case tolerance stacks','Passungen und Maßketten im ungünstigsten Fall'],
+  thermal:['OpenThermal','Steady heat flow through a two-layer wall','Stationärer Wärmestrom durch eine zweischichtige Wand']
+};
+const types={
+  mechanics:[['cantilever','Cantilever · tip load','Kragarm · Endlast'],['simple','Simple supports · center load','Zwei Auflager · Mittellast']],
+  tolerance:[['fit','Hole and shaft','Bohrung und Welle'],['stack','Three-part stack','Dreiteilige Maßkette']]
+};
+const signs=[['-1','− Subtract','− Abziehen'],['1','+ Add','+ Addieren']];
+function config(){
+  const m=state[page].mode;
+  if(page==='mechanics') return {
+    fields:[['F','Force','Kraft','N',100,0],['L','Span','Länge','mm',300],['b','Width b','Breite b','mm',30],['h','Height h','Höhe h','mm',10],['E','Young’s modulus','E-Modul','GPa',200]],
+    hint:tr('Try doubling the height from 10 to 20 mm. Watch how stiffness and peak stress change.','Verdopple die Höhe von 10 auf 20 mm und vergleiche Steifigkeit und maximale Spannung.'),
+    formula:'I = b h³ / 12     σ = M h / (2 I)\n'+(m==='simple'?'M = F L / 4     δ = F L³ / (48 E I)':'M = F L     δ = F L³ / (3 E I)')+'\n1 GPa = 1000 N/mm²',
+    model:tr('Euler–Bernoulli beam, uniform rectangular section, linear elasticity, small deflections and ideal supports. Self-weight, shear deformation, yielding and stress concentrations are excluded. Results are magnitudes.','Euler-Bernoulli-Balken mit konstantem Rechteckquerschnitt, linear elastischem Verhalten, kleiner Durchbiegung und idealen Lagern. Ohne Eigengewicht, Schubverformung, Fließen oder Kerbwirkung. Angezeigt werden Beträge.')
+  };
+  if(page==='thermal')return {
+    fields:[['t1','Fluid A','Fluid A','°C',80,-273.15],['t2','Fluid B','Fluid B','°C',20,-273.15],['h1','Film h₁','Übergang h₁','W/(m² K)',10],['h2','Film h₂','Übergang h₂','W/(m² K)',20],['d1','Layer 1','Schicht 1','mm',100],['k1','Conductivity k₁','Leitfähigkeit k₁','W/(m K)',0.5],['d2','Layer 2','Schicht 2','mm',20,0],['k2','Conductivity k₂','Leitfähigkeit k₂','W/(m K)',0.04],['A','Area','Fläche','m²',1]],
+    hint:tr('Set layer 2 thickness to zero for a single wall. Reverse the two fluid temperatures to reverse the heat flow.','Setze die Dicke der zweiten Schicht für eine einfache Wand auf null. Tausche die Fluidtemperaturen, um den Wärmestrom umzukehren.'),
+    formula:'R = 1/(h₁ A) + d₁/(k₁ A) + d₂/(k₂ A) + 1/(h₂ A)\nQ̇ = (T₁ − T₂) / R     q = Q̇ / A     ΔTᵢ = Q̇ Rᵢ',
+    model:tr('Thickness is converted to metres. One-dimensional steady flow with constant properties, uniform area and perfect contact. Radiation and heat generation are excluded. Positive flow runs from A to B.','Dicken werden in Meter umgerechnet. Eindimensionaler stationärer Wärmetransport mit konstanten Stoffwerten, gleichbleibender Fläche und idealem Kontakt. Ohne Strahlung und Wärmequellen. Positiv von A nach B.')
+  };
+  if(m==='stack')return {
+    fields:[['a','A','A','mm',50],['ta','± A','± A','mm',0.1,0],['opB','Direction B','Richtung B',signs,'-1'],['b','B','B','mm',30],['tb','± B','± B','mm',0.05,0],['opC','Direction C','Richtung C',signs,'-1'],['c','C','C','mm',19.8],['tc','± C','± C','mm',0.03,0]],
+    hint:tr('For a gap, enter the available space as A and subtract both parts. A negative lower limit means overlap is possible.','Für einen Spalt den Bauraum als A eingeben und beide Teile abziehen. Ein negatives Mindestmaß bedeutet eine mögliche Überdeckung.'),
+    formula:'G = A ± B ± C     t = tA + tB + tC\nGmin = G − t     Gmax = G + t',
+    model:tr('Linear chain with symmetric bilateral tolerances. Worst case assumes every extreme can occur at once. No process distribution or geometric error is modeled.','Lineare Maßkette mit symmetrischen Toleranzen. Alle Grenzwerte können gleichzeitig auftreten. Keine statistische Verteilung oder Formabweichung berücksichtigt.')
+  };
+  return {
+    fields:[['D','Basic diameter','Nenndurchmesser','mm',25],['hl','Hole lower','Bohrung unten','µm',0,-1e8],['hu','Hole upper','Bohrung oben','µm',21,-1e8],['sl','Shaft lower','Welle unten','µm',-20,-1e8],['su','Shaft upper','Welle oben','µm',-7,-1e8]],
+    hint:tr('Enter signed deviations from the same basic diameter. Use the limits on your drawing. The example is illustrative, with no ISO grade assigned.','Vorzeichenbehaftete Abmaße zum selben Nennmaß aus der Zeichnung eintragen. Das Beispiel hat keine zugewiesene ISO-Klasse.'),
+    formula:'Cmin = EI − es     Cmax = ES − ei\n1 µm = 0.001 mm',
+    model:tr('Subtract shaft diameter from hole diameter. Negative clearance means interference. A zero endpoint allows equal diameters. Form, finish and temperature effects are excluded.','Spiel ist Bohrungsdurchmesser minus Wellendurchmesser. Negatives Spiel bedeutet Übermaß. Ein Grenzwert von null erlaubt gleiche Durchmesser. Ohne Form-, Oberflächen- und Temperatureinflüsse.')
+  };
+}
+function render(){
+  const s=state[page], [title,en,ger]=labels[page],cfg=config();
+  document.documentElement.lang=de?'de':'en';
+  document.title=title+' · Engineering tools';
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('brandName').textContent=tr('Engineering tools','Technische Rechner');
+  $('title').textContent=title;
+  $('subtitle').textContent=tr(en,ger);
+  $('lang').textContent=tr('Deutsch','English');
+  $('theme').textContent=dark?tr('Light mode','Hell'):tr('Dark mode','Dunkel');
+  $('reset').textContent=tr('Reset example','Beispiel laden');
+  $('print').textContent=tr('Print / PDF','Drucken / PDF');
+  $('inputs').textContent=tr('Inputs','Eingaben');
+  $('mathTitle').textContent=tr('Equations and assumptions','Formeln und Annahmen');
+  $('hint').textContent=cfg.hint;
+  $('model').textContent=cfg.model;
+  $('formula').textContent=cfg.formula;
+  $('scope').textContent=tr('For learning and preliminary estimates. Verify independently before manufacture. Inputs stay on this page.','Für Lernzwecke und erste Abschätzungen. Vor der Fertigung unabhängig prüfen. Eingaben bleiben auf dieser Seite.');
+  const box=$('fields');box.replaceChildren();
+  const items=types[page]?[['mode','Model','Modell',types[page],s.mode],...cfg.fields]:cfg.fields;
+  items.forEach(([key,en,ger,unit,initial])=>{
+    const select=Array.isArray(unit),label=document.createElement('label');
+    if(select||key==='D'||key==='E'||key==='A')label.className='full';
+    label.textContent=tr(en,ger)+(select?'':' · '+unit);
+    const el=document.createElement(select?'select':'input');el.id='field-'+key;
+    if(select)unit.forEach(([v,e,g])=>el.add(new Option(tr(e,g),v)));
+    else{el.inputMode=initial<0||['hl','hu','t1','t2','sl','su'].includes(key)?'text':'decimal';el.autocomplete='off'}
+    s[key]??=String(initial);el.value=s[key];
+    el.addEventListener(select?'change':'input',()=>{
+      s[key]=el.value;
+      if(key==='mode'){render();$('field-mode').focus()}else update();
+    });
+    label.append(el);box.append(label);
+  });
+  update();
+}
+const fmt=n=>(Object.is(n,-0)?0:n).toLocaleString(de?'de-DE':'en-US',{maximumSignificantDigits:6,useGrouping:false,...(Math.abs(n)>1e8||Math.abs(n)>0&&Math.abs(n)<1e-5?{notation:'scientific',maximumSignificantDigits:5}:{})});
+function graph(x,r){
+  const A='var(--accent)',B='var(--alt)',C='var(--sub)';
+  const path=(d,c=C,w=2,dash='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" fill="none" stroke-linejoin="round"/>';
+  const label=(x,y,t,c=C)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="19" font-weight="550">'+t+'</text>';
+  const dot=(x,y,c=A)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';
+  let drawing='',caption='';
+  if(page==='mechanics'){
+    const simple=x.mode==='simple',at=simple?260:460;
+    drawing=path('M60 76H460',C,2,'6 5');
+    drawing+=simple?path('M45 95L60 76L75 95Z M445 95L460 76L475 95Z M444 102H476'):path('M60 39V119 M60 44L45 59 M60 64L45 79 M60 84L45 99 M60 104L45 119');
+    drawing+=path('M'+at+' 15v55m-8 -11l8 11 8 -11',B,3)+label(at-26,32,'F',B);
+    let curve='';
+    for(let i=0;i<=80;i++){
+      const u=i/80,v=simple?Math.min(u,1-u):u;
+      const shape=simple?v*(3-4*v*v):v*v*(3-v)/2;
+      curve+=(i?'L':'M')+(60+i*5)+' '+(76+(x.F?50*shape:0));
+    }
+    drawing+=path(curve,A,5)+dot(at,x.F?126:76,B);
+    drawing+=path('M60 148H460M60 141v14M460 141v14')+label(260,175,fmt(x.L)+' mm');
+    caption=tr('Deflection shape, exaggerated. Dashed line shows the unloaded beam.','Überhöhte Biegelinie. Gestrichelt ist der unbelastete Balken.');
+  }else if(page==='thermal'){
+    const ts=[x.t1,r.left,r.joint,r.right,x.t2];
+    const y=t=>x.t1===x.t2?86:135-95*(t-Math.min(x.t1,x.t2))/Math.abs(x.t1-x.t2);
+    const xs=[35,125,260,395,485];
+    drawing='<rect x="125" y="15" width="135" height="135" fill="'+A+'" opacity=".10"/><rect x="260" y="15" width="135" height="135" fill="'+B+'" opacity=".11"/>';
+    drawing+=path(xs.map((p,i)=>(i?'L':'M')+p+' '+y(ts[i])).join(' '),A,4);
+    xs.forEach((p,i)=>{drawing+=dot(p,y(ts[i]),i===2?B:A)+label(p,174,['A','S₁','T₁₂','S₂','B'][i])});
+    caption=tr('Temperature at each boundary, from fluid A to fluid B. Spacing is schematic.','Temperaturen an den Grenzflächen von Fluid A bis Fluid B. Abstände schematisch.');
+  }else{
+    const fit=x.mode==='fit';
+    const ranges=fit?[[x.hl,x.hu,tr('Hole','Bohrung')],[x.sl,x.su,tr('Shaft','Welle')]]:[[r.min,r.max,tr('Stack','Kette')]];
+    const lo=Math.min(0,...ranges.map(v=>v[0])),hi=Math.max(0,...ranges.map(v=>v[1]));
+    const px=v=>hi===lo?300:140+(v-lo)/(hi-lo)*300;
+    drawing=path('M'+px(0)+' 14V139',C,2,'5 4')+label(px(0),168,'0');
+    ranges.forEach(([low,high,name],i)=>{
+      const y=fit?48+60*i:80,c=i?B:A;
+      drawing+=label(65,y+6,name,c)+path('M'+px(low)+' '+y+'H'+px(high),c,12)+dot(px(low),y,c)+dot(px(high),y,c);
+      if(!fit)drawing+=dot(px(r.nominal),y,'var(--card)');
+    });
+    caption=fit?tr('Deviation bands in µm. Zero marks the basic diameter.','Abmaßbereiche in µm. Null markiert das Nennmaß.'):tr('Worst-case interval in mm. The light point marks the nominal result.','Grenzbereich in mm. Der Punkt zeigt das Nennmaß.');
+  }
+  return '<figure><svg aria-hidden="true" viewBox="0 0 520 186">'+drawing+'</svg><figcaption>'+caption+'</figcaption></figure>';
+}
+function update(){
+  const s=state[page],x={mode:s.mode},invalid=[];
+  for(const [key,en,ger,unit,initial,min] of config().fields){
+    if(Array.isArray(unit)){x[key]=s[key];continue}
+    const n=engineering.parse(s[key],min??0,min!==undefined),bad=!Number.isFinite(n);
+    $('field-'+key).setAttribute('aria-invalid',String(bad));
+    if(bad)invalid.push(tr(en,ger)+' '+(min===undefined?'> 0':'≥ '+fmt(min)));
+    x[key]=n;
+  }
+  const out=$('results');
+  $('print').disabled=true;
+  const fail=msg=>{out.innerHTML='<h2>'+tr('Check inputs','Eingaben prüfen')+'</h2><p class="warn">'+msg+'</p>'};
+  if(invalid.length)return fail(invalid.join(' · ')+'. '+tr('Use a decimal point or comma, up to 6 decimal places, maximum 100000000.','Punkt oder Komma verwenden, bis zu 6 Nachkommastellen, maximal 100000000.'));
+  let r,headline,value,warning='',list='';
+  function row(en,ger,n,u=''){list+='<div><dt>'+tr(en,ger)+'</dt><dd>'+(typeof n==='number'?fmt(n):n)+' '+u+'</dd></div>'}
+  const range=arr=>arr.map(n=>(Object.is(n,-0)?0:n).toLocaleString(de?'de-DE':'en-US',{maximumFractionDigits:9,useGrouping:false})).join(' … ');
+  if(page==='mechanics'){
+    r=engineering.beam(x);
+    headline=tr('Maximum deflection','Maximale Durchbiegung');
+    value=fmt(r.displacement)+' mm';
+    row('Peak bending stress','Max. Biegespannung',r.stress,'MPa');
+    row('Peak moment','Max. Biegemoment',r.M/1000,'N·m');
+    row('Second moment I','Flächenträgheitsmoment I',r.I,'mm⁴');
+    row('Stiffness','Steifigkeit',r.stiffness,'N/mm');
+    row('Force per support','Kraft je Lager',r.reaction,'N');
+    row('Peak moment location','Ort des größten Moments',!x.F?'—':s.mode==='simple'?tr('Midspan','Feldmitte'):tr('Fixed end','Einspannung'));
+    if(x.L<10*x.h||r.displacement>0.02*x.L)warning=tr('Review the slender-beam and small-deflection assumptions. This screen flags L/h below 10 or δ/L above 2%.','Schlankheit und kleine Durchbiegung prüfen. Hinweis bei L/h unter 10 oder δ/L über 2 %.');
+  }else if(page==='thermal'){
+    r=engineering.thermal(x);
+    headline=tr('Heat flow','Wärmestrom')+' · '+(r.Q===0?tr('Equilibrium','Gleichgewicht'):r.Q>0?'A → B':'B → A');
+    value=fmt(r.Q)+' W';
+    row('Heat flux','Wärmestromdichte',r.flux,'W/m²');
+    row('Total resistance','Gesamtwiderstand',r.R,'K/W');
+    row('Surface S₁','Oberfläche S₁',r.left,'°C');
+    row('Surface S₂','Oberfläche S₂',r.right,'°C');
+    row('Interface T₁₂','Grenzfläche T₁₂',r.joint,'°C');
+    row('Fluid ΔT (A − B)','Fluid ΔT (A − B)',x.t1-x.t2,'K');
+  }else if(s.mode==='fit'){
+    try{r=engineering.fit(x)}catch(e){return fail(e.message==='order'?tr('Each lower deviation must be at or below its upper deviation.','Das untere Abmaß darf das obere Abmaß nicht überschreiten.'):tr('Minimum diameters must be positive.','Mindestdurchmesser müssen positiv sein.'))}
+    headline=tr('Diametral clearance','Durchmesserspiel');
+    value=range([r.min,r.max])+' µm';
+    const names={clearance:['Clearance','Spielpassung'],interference:['Interference','Übermaßpassung'],transition:['Transition','Übergangspassung'],line:['Exact equality','Maßgleichheit']};
+    row('Fit type','Passung',tr(...names[r.type]));
+    row('Fit tolerance','Passungstoleranz',range([r.max-r.min]),'µm');
+    row('Hole limits','Grenzmaße Bohrung',range(r.hole),'mm');
+    row('Shaft limits','Grenzmaße Welle',range(r.shaft),'mm');
+    if(r.min===0||r.max===0)warning=tr('Equal diameters are possible at a limit.','An einer Grenze sind gleiche Durchmesser möglich.');
+  }else{
+    try{r=engineering.stack(x)}catch{return fail(tr('A tolerance cannot exceed its part dimension.','Eine Toleranz darf das Bauteilmaß nicht überschreiten.'))}
+    headline=tr('Worst case','Grenzbereich')+' · A '+(x.opB==='1'?'+':'−')+' B '+(x.opC==='1'?'+':'−')+' C';
+    value=range([r.min,r.max])+' mm';
+    row('Nominal result','Nennmaß',range([r.nominal]),'mm');
+    row('Half-width','Halbe Toleranzbreite','± '+range([r.half]),'mm');
+    if(r.min<=0)warning=tr('If this chain represents a gap, contact or overlap is possible.','Bei einem Spalt ist Kontakt oder Überdeckung möglich.');
+  }
+  out.innerHTML='<div id="summary"><span>'+headline+'</span><strong>'+value+'</strong></div>'+(warning?'<p class="warn">'+warning+'</p>':'')+graph(x,r)+'<dl>'+list+'</dl>';
+  $('print').disabled=false;
+}
+function route(){
+  const key=location.hash.slice(1);
+  page=Object.hasOwn(labels,key)?key:'mechanics';
+  render();
+}
+$('lang').onclick=()=>{de=!de;render()};
+$('theme').onclick=()=>{dark=!dark;document.documentElement.classList.toggle('dark',dark);render()};
+$('print').onclick=()=>window.print();
+$('reset').onclick=()=>{const {mode}=state[page];state[page]={mode};render()};
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
