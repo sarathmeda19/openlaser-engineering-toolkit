@@ -1,6 +1,8 @@
-# OpenLaser Engineering Toolkit
+# <img src="docs/openlaser.svg" alt="" width="42"> OpenLaser Engineering Toolkit
 
-**[Try the live demo](https://sarathmeda19.github.io/openlaser-engineering-toolkit/OpenLaser.html)** · [Download the offline app](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/download/v0.1.0/OpenLaser.html) · [Give feedback](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new?title=First-use%20feedback%3A%20&body=I%20tried%20the%20example%20%2F%20a%20CSV%20import%20%2F%20the%20CLI%20%28choose%20one%29.%0A%0AWhat%20worked%3A%0A%0AWhere%20I%20got%20stuck%3A%0A%0AOne%20measurement%2C%20unit%20or%20file%20format%20that%20would%20make%20this%20more%20useful%3A%0A%0APlease%20remove%20private%20identifiers%2C%20proprietary%20measurements%20and%20unpublished%20data%20before%20posting.)
+[![Build and tests](https://github.com/sarathmeda19/openlaser-engineering-toolkit/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/sarathmeda19/openlaser-engineering-toolkit/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/sarathmeda19/openlaser-engineering-toolkit?color=007769)](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/latest) [![MIT](https://img.shields.io/badge/license-MIT-152c40)](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE)
+
+**[Try the live demo](https://sarathmeda19.github.io/openlaser-engineering-toolkit/OpenLaser.html)** · [Download the offline app](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/latest/download/OpenLaser.html) · [Give feedback](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new?title=First-use%20feedback%3A%20&body=I%20tried%20the%20example%20%2F%20a%20CSV%20import%20%2F%20the%20CLI%20%28choose%20one%29.%0A%0AWhat%20worked%3A%0A%0AWhere%20I%20got%20stuck%3A%0A%0AOne%20measurement%2C%20unit%20or%20file%20format%20that%20would%20make%20this%20more%20useful%3A%0A%0APlease%20remove%20private%20identifiers%2C%20proprietary%20measurements%20and%20unpublished%20data%20before%20posting.)
 
 Compare single-track laser deposition experiments in a browser or from the command line. Explore how power and speed change the energy per millimetre, then plot your measured track resistance against it. No installation or sign-in is needed to use the browser app.
 
@@ -17,15 +19,28 @@ The slower pass takes 25% longer. At constant power and feed, both energy and po
 
 Select **Reset** to return to the initial values. Try the **Power vs. scan speed** chart to see the two speed groups in the sample log.
 
-## Help improve the first release
+## Compare runs and check repeatability
+
+<p align="center">
+  <img src="docs/workbench.jpg" width="31%" alt="Line energy and experimental resistance plot">
+  <img src="docs/tour.gif" width="31%" alt="Scrolling tour from inputs through run comparison to the heatmap">
+  <img src="docs/heatmap.jpg" width="31%" alt="Heatmap of synthetic mean resistance grouped by power and speed">
+</p>
+
+1. Choose **Analyze runs** and compare A01 with B01. Check how a 20% drop in speed raises line energy by 25%. Swap the two runs to see the effect of changing the baseline.
+2. On the original 12-run example, select **Reset** and enter **81** in Resistance. Keep the 12 W and 25 mm/s defaults. Choose **Add run**.
+3. Switch the heatmap to **Resistance SD**. Select the 12 W, 25 mm/s cell to see the two synthetic readings summarized as a mean of 80 Ω with a sample standard deviation of 1.414 Ω. Other cells have one reading each and no sample SD.
+4. To check propagated uncertainty, enter **0.36 W**, **1 mm/s** and **0.096 mm** under **Standard uncertainties** at 12 W, 25 mm/s and 0.8 mm. Expect u(line) = 0.024 J/mm and u(area) = 0.078 J/mm². The model assumes independent standard uncertainties. [Review the assumptions](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md).
+
+## Help improve OpenLaser
 
 Which signal or file format would make this useful in your lab? [Share your experience on GitHub](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new?title=First-use%20feedback%3A%20&body=I%20tried%20the%20example%20%2F%20a%20CSV%20import%20%2F%20the%20CLI%20%28choose%20one%29.%0A%0AWhat%20worked%3A%0A%0AWhere%20I%20got%20stuck%3A%0A%0AOne%20measurement%2C%20unit%20or%20file%20format%20that%20would%20make%20this%20more%20useful%3A%0A%0APlease%20remove%20private%20identifiers%2C%20proprietary%20measurements%20and%20unpublished%20data%20before%20posting.) or [report a reproducible bug](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new). Public feedback is visible to everyone. Use synthetic values and omit any confidential data.
 
-**Version 0.1.0** · [MIT license](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE) · [Calculation notes](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md) · [Example CSV](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/examples/synthetic.csv)
+**Version 0.2.0** · [MIT license](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE) · [Calculation notes](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md) · [Example CSV](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/examples/synthetic.csv)
 
 ## Work with your own data
 
-For offline use, download [OpenLaser.html](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/download/v0.1.0/OpenLaser.html) and open it in a modern browser with JavaScript enabled. The single file includes the example data and calculator.
+For offline use, download [OpenLaser.html](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/latest/download/OpenLaser.html) and open it in a modern browser with JavaScript enabled. The single file includes the example data and calculator.
 
 1. Explore the 12 synthetic trials. Switch the chart between resistance vs. line energy, power vs. scan speed, and powder per length vs. line energy. Select a point to see its run ID and values. Coincident points may overlap. The experiment log shows every run.
 2. Select **New dataset** before entering real observations. Give each run a unique ID, supply four positive inputs and optionally record powder feed and resistance. Choose **Add run**. Use **Edit** in the log to correct a record.
@@ -57,8 +72,11 @@ Test-02,12,25,0.5,100,,
 | length_mm | Length of one pass in mm | Positive |
 | feed_g_min | Feed rate in grams per minute | Optional, zero or higher |
 | resistance_ohm | Measured track resistance in ohms | Optional, zero or higher |
+| u_power_W | Standard uncertainty of power in watts | Optional, zero or higher |
+| u_speed_mm_s | Standard uncertainty of speed in mm/s | Optional, zero or higher |
+| u_diameter_mm | Standard uncertainty of diameter in mm | Optional, zero or higher |
 
-Use UTF-8, comma separators and decimal points, or semicolon separators with decimal commas or points. No thousands separators. Simple quoted values are accepted. IDs may contain letters, digits, spaces, periods, underscores, parentheses and hyphens. Embedded newlines and delimiters are unsupported. The last two columns may be omitted. Other headers must match exactly. Output columns are accepted on reimport and recalculated. Limits are 1,000 runs and 2 MB. Missing measurements stay blank. Use a separate note to document open circuits or instrument range errors.
+Use UTF-8, comma separators and decimal points, or semicolon separators with decimal commas or points. No thousands separators. Simple quoted values are accepted. IDs may contain letters, digits, spaces, periods, underscores, parentheses and hyphens. Embedded newlines and delimiters are unsupported. The five optional columns may be omitted. Version 0.1 CSVs remain readable. Other headers must match exactly. Output columns are accepted on reimport and recalculated. Limits are 1,000 runs and 2 MB. Missing measurements stay blank. Use a separate note to document open circuits or instrument range errors.
 
 ## Command line
 
@@ -70,7 +88,7 @@ node cli.js examples/synthetic.csv json > analysis.json
 node cli.js examples/synthetic.csv html > openlaser-report.html
 ```
 
-JSON contains `summary` and `runs`. The HTML report uses the input basename as its heading label. Errors go to stderr with nonzero exit status.
+JSON contains `summary`, `runs` and `groups` for the observed power and speed pairs. The HTML report uses the input basename as its heading label. Errors go to stderr with nonzero exit status.
 
 ## Reuse the calculation engine
 
@@ -82,6 +100,12 @@ const result = analyze({
 })
 console.log(result.line_J_mm, result.feed_mg) // 0.6 25
 ```
+
+## Cite this software
+
+Meda, Sarath Chandra (2026). *OpenLaser Engineering Toolkit* (v0.2.0) [Computer software]. [GitHub release](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/tag/v0.2.0).
+
+Use [CITATION.cff](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/CITATION.cff) for machine-readable metadata. Record the version and your measurement protocol with your results. The synthetic example is for software testing.
 
 ## Development
 
