@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLaser · Deposition workbench</title>
+<!-- license -->
+<style>/* style */</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-6 6 6-6 6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-6-6 6 6 6-6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-6 5 3 5-8"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#00867a" stroke-width="3.2" stroke-linecap="round"><path d="M18 3v17M6 9l7 10M30 9l-7 10M3 24l15 7 15-7"/></g><circle cx="18" cy="24" r="2.6" fill="#ec6b36"/></svg>OpenLaser</div>
+<span class="tagline">Engineering toolkit</span><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Deposition workbench</h1><div class="meta"><span id="dataset"></span><span id="count"></span><button class="link" id="newTop">New dataset</button></div></div>
+<div class="actions"><button id="import"><svg><use href="#up"/></svg>Import CSV</button><button class="primary" id="export"><svg><use href="#down"/></svg>Export</button></div></div>
+<div class="workspace">
+<section class="panel parameters"><div class="row"><h2><svg><use href="#sliders"/></svg>Run parameters</h2><button class="link" id="reset">Reset</button></div>
+<form id="settings" novalidate><div id="fields"></div>
+<div id="validation" role="alert"></div><button class="primary wide" id="save"><svg><use href="#plus"/></svg>Add run</button></form>
+</section>
+<div class="results">
+<section class="hero"><div class="metrics"><div class="kicker" id="active">Live calculation</div>
+<div class="first"><span>Line energy</span><div><strong id="line"></strong> J/mm</div></div>
+<div class="pair"><div><span>Area energy</span><div><b id="area"></b> J/mm²</div></div><div><span>Scan time</span><div><b id="time"></b> s</div></div></div></div>
+<svg class="machine" viewBox="0 0 400 255" role="img" aria-label="Schematic of a laser spot on a substrate with powder feed">
+<defs>
+<linearGradient id="plate" x2="0.4" y2="1"><stop stop-color="#285469"/><stop offset="1" stop-color="#11364b"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#2e5265"/><stop offset=".18" stop-color="#91b3c2"/><stop offset=".33" stop-color="#d5e8eb"/><stop offset=".55" stop-color="#7894a3"/><stop offset=".72" stop-color="#426477"/><stop offset="1" stop-color="#163144"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ff7c42" stop-opacity=".16"/><stop offset="1" stop-color="#ffa15b"/></linearGradient>
+<radialGradient id="flare"><stop stop-color="white"/><stop offset=".12" stop-color="#ffca7b"/><stop offset=".35" stop-color="#ff6426" stop-opacity=".8"/><stop offset="1" stop-color="#ff6239" stop-opacity="0"/></radialGradient>
+<linearGradient id="trail"><stop stop-color="#ff9d59" stop-opacity="0"/><stop offset="1" stop-color="#ff8941"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.38 1 .38 0 0)"><path d="M32 0H0V32" fill="none" stroke="#7ab4c8" stroke-opacity=".45" stroke-width="1"/></pattern>
+</defs>
+<path d="M0 166 248 73 400 130V143L152 238 0 180Z" fill="#0c2537" stroke="#4a7687"/>
+<path d="M0 166 248 73 400 130 152 225Z" fill="url(#plate)" stroke="#82b3c0"/>
+<path d="M0 166 248 73 400 130 152 225Z" fill="url(#grid)"/>
+<path d="M152 225v13" stroke="#7fa7b7"/>
+<path d="M66 200 209 146" stroke="url(#trail)" stroke-width="10" stroke-linecap="round"/>
+<path d="M72 198 209 146" stroke="#ffc38b" stroke-dasharray="1 4" stroke-width="7" opacity=".8"/>
+<path d="M209 146 326 102" stroke="#8bded9" stroke-dasharray="5 5"/><path d="m315 101 13 0-9 9" fill="#8bded9"/>
+<g transform="translate(209 0)" fill="url(#metal)" stroke="#aac3ce" stroke-width=".8">
+<path d="M-39-5H39V35Q0 49-39 35Z"/><path d="M-32 37Q0 47 32 37V55L18 76Q0 83-18 76L-32 55Z"/>
+<path d="M-32 55Q0 66 32 55M-39 19Q0 33 39 19M-39 25Q0 39 39 25" fill="none"/>
+<ellipse cy="76" rx="18" ry="4" fill="#19384a"/><ellipse cy="76" rx="10" ry="2.8" fill="#ff8758"/>
+</g>
+<g transform="translate(129 89) rotate(-54)" fill="url(#metal)" stroke="#8aabba"><path d="M-13-86H13V-14L6 0H-6L-13-14Z"/><path d="M-14-26H14V-16H-14Z"/></g>
+<g id="particles" fill="#fac78c"></g>
+<path d="M196 76h26l-10 70h-6Z" fill="url(#beam)"/><path d="M209 77v69" stroke="#ff8d43" stroke-width="5"/><path d="M209 77v69" stroke="#fff4c9" stroke-width="1.7"/>
+<circle cx="209" cy="146" r="41" fill="url(#flare)"/><ellipse cx="209" cy="146" rx="13" ry="4" fill="#fff5c3"/>
+<g stroke="#bce3ea" fill="none" stroke-width=".8"><path d="M216 109 267 65h36M208 155 252 192h49"/></g>
+<g fill="#e1f4f6" font-family="monospace" font-size="13"><text x="269" y="58" id="svgPower"></text><text x="253" y="210" id="svgSpeed"></text></g></svg>
+</section>
+<section class="panel submetrics"><div>Track energy<div><b id="energy"></b> J</div></div><div>Powder per length<div><b id="feed"></b> mg/mm</div></div><div>Powder supplied<div><b id="mass"></b> mg</div></div></section>
+<section class="panel plot"><div class="row"><h2><svg><use href="#chart"/></svg>Run comparison</h2>
+<select id="plotType" aria-label="Chart variables"><option>Resistance vs. line energy</option><option>Power vs. scan speed</option><option>Powder vs. line energy</option></select></div>
+<div id="graph"></div><div id="caption"></div></section>
+</div></div>
+<section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
+<p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>OpenLaser v0.1.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script>/* scripts */</script></body></html>
