@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLaser · Deposition workbench</title>
+<!--
+MIT License
+
+Copyright (c) 2026 OpenLaser contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>*{box-sizing:border-box}
+:root{--ink:#13283d;--sub:#52667a;--edge:#dae3e9;--teal:#007769;--bg:#f3f6f9;color:var(--ink);background:var(--bg);font:16px/1.45 "Inter","Segoe UI",Arial,sans-serif}
+body,h1,h2,p{margin:0}body{font-variant-numeric:tabular-nums}
+.wrap{width:min(1216px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--edge)}
+.bar,.brand,.intro,.actions,.meta,.row,h2,button,footer{display:flex;align-items:center}
+.bar{height:68px;gap:18px}.brand{gap:9px;font-weight:750;font-size:23px;letter-spacing:-.9px}
+.tagline{color:var(--sub);padding-left:18px;border-left:1px solid var(--edge);font-size:14px}.bar button{margin-left:auto}
+.intro,.row,footer{justify-content:space-between;gap:12px}.intro{margin:30px 0 24px}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-1.3px}.meta{gap:12px;color:var(--sub);margin-top:10px;font-size:14px}
+#dataset{background:#d9eeeb;color:#086657;border-radius:5px;padding:3px 9px;font-weight:600;font-size:13px}
+h2{font-size:19px;letter-spacing:-.45px;gap:9px}h2 svg,button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}h2 svg{color:var(--teal);width:21px;height:21px}
+.actions{gap:10px}button,input,select{font:inherit;color:inherit}button,select{background:white;border:1px solid #cdd9e0;font-size:14px;font-weight:600;cursor:pointer;border-radius:8px;min-height:42px}
+button{justify-content:center;gap:8px;padding:0 16px;transition:background .15s}
+button:hover,select:hover{background:#e8f2f4}button.primary{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover{background:#005e53}
+button.plain,.link{background:none;border:0;padding:4px;min-height:32px}.link{color:var(--teal)}.link:hover,.plain:hover{color:#054f49;background:#eef8f7}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #48b6ab;outline-offset:2px}
+.workspace{display:grid;grid-template-columns: minmax(320px, .87fr) 2fr;gap:22px;align-items:start}
+.panel,.hero{border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 4px #172f4704;background:white;min-width:0}
+.panel{padding:22px 24px}.parameters .row{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+#fields{display:grid;gap:19px;margin:20px 0;grid-template-columns:1fr 1fr}
+label{display:block;color:#354b5f;font-size:14px;font-weight:550;min-width:0}label:first-child,label:nth-last-child(-n+2){grid-column:span 2}
+label small{color:#647889;float:right;font-weight:400;font-size:13px}.control{display:flex;align-items:center;margin-top:7px;border:1px solid #cdd9e1;border-radius:7px;background:#fbfcfd;padding:0 12px;gap:3px}
+.control:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #c6e8e4}
+input{width:100%;outline:0!important;background:none;min-width:0;padding:11px 0;font-size:16px;font-weight:500;color:var(--ink);border:none}
+.unit{color:var(--sub);font-weight:400;font-size:14px;white-space:nowrap}#validation,.error{font-size:14px;color:#a93a21}
+#validation:not(:empty){margin-bottom:10px}.wide{width:100%;min-height:44px}
+.results{display:grid;gap:15px;min-width:0}.hero{background:radial-gradient(ellipse at 80% 55%,#173d50,#10283c 55%,#102439);border:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;overflow:hidden;color:#e3edf3;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#9cc3db26 1px,transparent 1px);background-size:15px 15px;mask-image:linear-gradient(to right,transparent 30%,black)}
+.machine{align-self:start;width:100%;position:relative;max-height:264px}.metrics{padding:23px 0 23px 26px;z-index:1;min-width:0}
+.kicker{font:600 13px/1.3 monospace;text-transform:uppercase;letter-spacing:1.2px;color:#71e4d1;overflow-wrap:anywhere}
+.first{margin:17px 0 20px}.metrics span{color:#c1d1dc;font-size:14px}.first div{font-size:18px;line-height:1.1;margin-top:3px}
+strong{font-size:clamp(36px,4.2vw,56px);font-weight:600;color:white;letter-spacing:-2px;margin-right:5px}
+.pair{display:flex;gap:12%;font-size:14px;flex-wrap:wrap}.pair b{font-size:21px;font-weight:600;color:white}
+.submetrics{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;padding:16px 0}
+.submetrics>div{color:var(--sub);font-size:14px;padding:0 12px 0 24px}.submetrics>div+div{border-left:1px solid var(--edge)}
+.submetrics b{font-size:21px;color:var(--ink);font-weight:600;letter-spacing:-.5px}
+select{appearance:none;padding:7px 34px 7px 12px;min-height:37px;max-width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%23354b5f' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-size:12px auto;background-repeat:no-repeat;background-position:right 12px center}
+select:hover{background-color:#edf6f6}.plot{padding-bottom:16px}.plot .row,.log .row{flex-wrap:wrap}
+#graph{margin:12px 0 0;min-height:160px}#graph svg{width:100%;display:block;overflow:visible}
+#caption,#summary,footer{font-size:14px;color:var(--sub)}#caption{line-height:1.6}#caption b{color:var(--teal)}
+.log{margin:22px 0 0}.scroll{overflow:auto;max-height:500px;margin:0 -24px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #e6ecf0}th{position:sticky;top:0;background:#f5f8fa;font-weight:550;color:var(--sub);font-size:13px}
+th:first-child,td:first-child{padding-left:24px;text-align:left}th:last-child,td:last-child{padding-right:24px}
+tr:last-child td{border:0}tr.selected{background:#e5f6f2}td .link{min-height:30px}td .remove{color:#984133;margin-left:10px}
+#summary{margin:8px 0 19px}footer{margin:20px 0 32px;flex-wrap:wrap}dialog{border:none;border-radius:16px;width:min(94%,560px);padding:24px;color:inherit;max-height:85dvh}
+dialog::backdrop{background:#10243a73}dialog p,dialog ul{margin:16px 0}dialog button.wide{margin-top:14px}dialog input{outline:1px solid var(--edge)!important;padding:12px;border-radius:8px}
+a{color:var(--teal)}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 20px;border-radius:10px;z-index:2;max-width:90vw;overflow-wrap:anywhere}#toast:empty{display:none}
+@media(max-width:1050px){.wrap{width:94%}.panel{padding:18px}.scroll{margin:0 -18px}.submetrics{padding:14px 0}.submetrics>div{padding-left:15px}.workspace{gap:14px}.hero{grid-template-columns:1.25fr 1fr}.machine{width:125%;margin-left:-17%}.metrics{padding-left:18px}.pair{gap:5%}}
+@media(max-width:850px){.workspace{display:flex;flex-direction:column}.parameters,.results{width:100%}#fields{grid-template-columns:repeat(4,1fr);gap:14px}label:first-child{grid-column:span 4}#fields{margin:14px 0}.hero{grid-template-columns:1fr 1fr}.machine{width:100%;margin:0}.parameters .row{padding-bottom:9px}}
+@media(max-width:620px){.wrap{width:93%}.bar{height:56px}.tagline{display:none}.brand{font-size:20px}.intro{margin:19px 0;align-items:start;flex-direction:column}.intro .actions{width:100%}.intro button{flex:1}
+#fields{grid-template-columns:1fr 1fr;gap:12px}label:first-child{grid-column:span 2}.control{margin-top:4px;padding:0 9px}input{padding:8px 0}.panel{padding:15px}.metrics{padding:17px 0 17px 16px}.machine{width:118%;margin-left:-18%}.hero{grid-template-columns:1.3fr 1fr}
+.pair{gap:12px;flex-wrap:wrap;grid-column:1/-1}.pair b{font-size:17px}.first{margin:12px 0}.first div{font-size:15px}.metrics span,.pair{font-size:13px}
+.submetrics{padding:13px 0;grid-template-columns:1fr 1fr 1fr}.submetrics>div{padding:0 9px;font-size:13px}.submetrics b{font-size:17px;display:block;margin-top:4px}.submetrics>div{display:flex;flex-direction:column;justify-content:space-between}
+.plot select{width:100%}.log .actions{justify-content:space-between;width:100%}.scroll{margin:0 -15px}th:first-child,td:first-child{position:sticky;left:0;padding-left:12px;background:#f5f8fa;max-width:120px;white-space:normal;overflow-wrap:anywhere}th:first-child{z-index:1}footer{gap:5px}.kicker{font-size:12px}.actions{gap:6px}h2{font-size:18px}}
+@media(max-width:370px){.intro button{padding:0 7px}.submetrics>div{padding:0 6px}.control{padding:0 5px}label small{display:none}}
+.meta{flex-wrap:wrap;row-gap:2px}.meta .link{min-height:26px;padding:1px 3px}.results{grid-template-columns:minmax(0,1fr)}.control,.machine{min-width:0}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}@media(max-width:1050px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-6 6 6-6 6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-6-6 6 6 6-6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-6 5 3 5-8"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#00867a" stroke-width="3.2" stroke-linecap="round"><path d="M18 3v17M6 9l7 10M30 9l-7 10M3 24l15 7 15-7"/></g><circle cx="18" cy="24" r="2.6" fill="#ec6b36"/></svg>OpenLaser</div>
+<span class="tagline">Engineering toolkit</span><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Deposition workbench</h1><div class="meta"><span id="dataset"></span><span id="count"></span><button class="link" id="newTop">New dataset</button></div></div>
+<div class="actions"><button id="import"><svg><use href="#up"/></svg>Import CSV</button><button class="primary" id="export"><svg><use href="#down"/></svg>Export</button></div></div>
+<div class="workspace">
+<section class="panel parameters"><div class="row"><h2><svg><use href="#sliders"/></svg>Run parameters</h2><button class="link" id="reset">Reset</button></div>
+<form id="settings" novalidate><div id="fields"></div>
+<div id="validation" role="alert"></div><button class="primary wide" id="save"><svg><use href="#plus"/></svg>Add run</button></form>
+</section>
+<div class="results">
+<section class="hero"><div class="metrics"><div class="kicker" id="active">Live calculation</div>
+<div class="first"><span>Line energy</span><div><strong id="line"></strong> J/mm</div></div>
+<div class="pair"><div><span>Area energy</span><div><b id="area"></b> J/mm²</div></div><div><span>Scan time</span><div><b id="time"></b> s</div></div></div></div>
+<svg class="machine" viewBox="0 0 400 255" role="img" aria-label="Schematic of a laser spot on a substrate with powder feed">
+<defs>
+<linearGradient id="plate" x2="0.4" y2="1"><stop stop-color="#285469"/><stop offset="1" stop-color="#11364b"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#2e5265"/><stop offset=".18" stop-color="#91b3c2"/><stop offset=".33" stop-color="#d5e8eb"/><stop offset=".55" stop-color="#7894a3"/><stop offset=".72" stop-color="#426477"/><stop offset="1" stop-color="#163144"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ff7c42" stop-opacity=".16"/><stop offset="1" stop-color="#ffa15b"/></linearGradient>
+<radialGradient id="flare"><stop stop-color="white"/><stop offset=".12" stop-color="#ffca7b"/><stop offset=".35" stop-color="#ff6426" stop-opacity=".8"/><stop offset="1" stop-color="#ff6239" stop-opacity="0"/></radialGradient>
+<linearGradient id="trail"><stop stop-color="#ff9d59" stop-opacity="0"/><stop offset="1" stop-color="#ff8941"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.38 1 .38 0 0)"><path d="M32 0H0V32" fill="none" stroke="#7ab4c8" stroke-opacity=".45" stroke-width="1"/></pattern>
+</defs>
+<path d="M0 166 248 73 400 130V143L152 238 0 180Z" fill="#0c2537" stroke="#4a7687"/>
+<path d="M0 166 248 73 400 130 152 225Z" fill="url(#plate)" stroke="#82b3c0"/>
+<path d="M0 166 248 73 400 130 152 225Z" fill="url(#grid)"/>
+<path d="M152 225v13" stroke="#7fa7b7"/>
+<path d="M66 200 209 146" stroke="url(#trail)" stroke-width="10" stroke-linecap="round"/>
+<path d="M72 198 209 146" stroke="#ffc38b" stroke-dasharray="1 4" stroke-width="7" opacity=".8"/>
+<path d="M209 146 326 102" stroke="#8bded9" stroke-dasharray="5 5"/><path d="m315 101 13 0-9 9" fill="#8bded9"/>
+<g transform="translate(209 0)" fill="url(#metal)" stroke="#aac3ce" stroke-width=".8">
+<path d="M-39-5H39V35Q0 49-39 35Z"/><path d="M-32 37Q0 47 32 37V55L18 76Q0 83-18 76L-32 55Z"/>
+<path d="M-32 55Q0 66 32 55M-39 19Q0 33 39 19M-39 25Q0 39 39 25" fill="none"/>
+<ellipse cy="76" rx="18" ry="4" fill="#19384a"/><ellipse cy="76" rx="10" ry="2.8" fill="#ff8758"/>
+</g>
+<g transform="translate(129 89) rotate(-54)" fill="url(#metal)" stroke="#8aabba"><path d="M-13-86H13V-14L6 0H-6L-13-14Z"/><path d="M-14-26H14V-16H-14Z"/></g>
+<g id="particles" fill="#fac78c"></g>
+<path d="M196 76h26l-10 70h-6Z" fill="url(#beam)"/><path d="M209 77v69" stroke="#ff8d43" stroke-width="5"/><path d="M209 77v69" stroke="#fff4c9" stroke-width="1.7"/>
+<circle cx="209" cy="146" r="41" fill="url(#flare)"/><ellipse cx="209" cy="146" rx="13" ry="4" fill="#fff5c3"/>
+<g stroke="#bce3ea" fill="none" stroke-width=".8"><path d="M216 109 267 65h36M208 155 252 192h49"/></g>
+<g fill="#e1f4f6" font-family="monospace" font-size="13"><text x="269" y="58" id="svgPower"></text><text x="253" y="210" id="svgSpeed"></text></g></svg>
+</section>
+<section class="panel submetrics"><div>Track energy<div><b id="energy"></b> J</div></div><div>Powder per length<div><b id="feed"></b> mg/mm</div></div><div>Powder supplied<div><b id="mass"></b> mg</div></div></section>
+<section class="panel plot"><div class="row"><h2><svg><use href="#chart"/></svg>Run comparison</h2>
+<select id="plotType" aria-label="Chart variables"><option>Resistance vs. line energy</option><option>Power vs. scan speed</option><option>Powder vs. line energy</option></select></div>
+<div id="graph"></div><div id="caption"></div></section>
+</div></div>
+<section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
+<p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>OpenLaser v0.1.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script>/* OpenLaser | MIT | Shared by the browser and the CLI */
+'use strict';
+const Laser = (() => {
+  const inputs = ['run','power_W','speed_mm_s','diameter_mm','length_mm','feed_g_min','resistance_ohm'];
+  const outputs = ['line_J_mm','area_J_mm2','time_s','energy_J','feed_mg_mm','feed_mg','feed_mg_mm2'];
+  const columns = [...inputs,...outputs];
+  const MAX_RUNS = 1000;
+  function analyze(raw) {
+    const row = {run:String(raw.run ?? '').trim()};
+    if (!/^[\p{L}\p{N}][\p{L}\p{N} ._()-]{0,39}$/u.test(row.run))
+      throw Error('Run ID must start with a letter or digit. Use up to 40 letters, digits, spaces or . _ ( ) -');
+    for (const [i,key] of inputs.entries()) {
+      if (!i) continue;
+      const str = String(raw[key] ?? '').trim();
+      if (i>=5 && str==='') { row[key]=null; continue; }
+      const n = Number(str);
+      if (!/^[+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(str)
+          || !Number.isFinite(n) || n<0 || (n===0 && (i<5 || /[1-9]/.test(str.split(/[eE]/)[0]))))
+        throw Error(key+' must be '+(i<5?'positive.':'zero or positive, or left blank.'));
+      row[key]=n;
+    }
+    const {power_W:p,speed_mm_s:v,diameter_mm:d,length_mm:l,feed_g_min:f}=row;
+    const line = p/v, time = l/v, feed = f==null ? null : f*1000/60/v;
+    Object.assign(row,{line_J_mm:line,area_J_mm2:line/d,time_s:time,energy_J:p*time,
+      feed_mg_mm:feed,feed_mg:feed==null ? null : feed*l,feed_mg_mm2:feed==null ? null : feed/d});
+    for (const key of outputs) {
+      const n=row[key];
+      if(n!==null && (!Number.isFinite(n) || (n===0 && !(key.startsWith('feed_') && f===0))))
+        throw Error('Result outside numeric range. Check units.');
+    }
+    return row;
+  }
+
+  // The format deliberately restricts labels to a safe, single-line subset.
+  function readCSV(data) {
+    if(data.length>2000000) throw Error('Use a CSV smaller than 2 MB.');
+    const lines=data.replace(/^\uFEFF/,'').trim().split(/\r\n|\n|\r/);
+    const sep=lines[0].includes(';')?';':',';
+    const split=line=>line.split(sep).map(s=>s.trim().replace(/^"([^"]*)"$/,'$1').trim());
+    const header=split(lines[0]);
+    if(new Set(header).size!==header.length || !inputs.slice(0,5).every(k=>header.includes(k))
+       || header.some(k=>!columns.includes(k)))
+      throw Error('Check column names. Start with the CSV template.');
+    const ids=new Set(), rows=[];
+    lines.slice(1).forEach((line,i)=>{
+      if(!line.trim()) return;
+      if(rows.length>=MAX_RUNS) throw Error('Limit is '+MAX_RUNS+' runs per dataset.');
+      const fields=split(line);
+      try {
+        if(fields.length!==header.length) throw Error('Unexpected column count.');
+        const raw=Object.fromEntries(header.map((k,j)=>[k,sep===';'&&k!=='run'?fields[j].replace(',','.'):fields[j]]));
+        const row=analyze(raw);
+        if(ids.has(row.run)) throw Error('Duplicate run ID '+row.run);
+        ids.add(row.run);
+        rows.push(row);
+      } catch(err) { throw Error('Line '+(i+2)+': '+err.message); }
+    });
+    if(!rows.length) throw Error('Add at least one data row.');
+    return rows;
+  }
+  function csv(rows) {
+    return [columns.join(','), ...rows.map(row=>{
+      const r=analyze(row);
+      return columns.map(k=>r[k]??'').join(',');
+    })].join('\r\n')+'\r\n';
+  }
+  function fmt(n, digits=3) {
+    if(n==null || !Number.isFinite(n)) return '—';
+    if(n && (Math.abs(n)<10**-digits || Math.abs(n)>=100000)) return n.toExponential(2);
+    return String(+n.toFixed(digits));
+  }
+  function stats(rows) {
+    const obs=rows.map(r=>r.resistance_ohm).filter(n=>n!=null);
+    if(!obs.length) return {n:0,mean:null,min:null,max:null};
+    return {n:obs.length,mean:obs.reduce((m,x,i)=>m+(x-m)/(i+1),0),min:Math.min(...obs),max:Math.max(...obs)};
+  }
+  return {inputs,outputs,columns,analyze,readCSV,csv,fmt,stats,MAX_RUNS};
+})();
+if(typeof module!=='undefined') module.exports=Laser;
+
+'use strict';
+function makeReport(rows, label, api) {
+  const {stats,fmt}=api;
+  const s=stats(rows);
+  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  function table(titles,keys) {
+    return '<table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+
+      rows.map(row=>'<tr>'+keys.map(k=>'<td>'+ (k==='run'?esc(row[k]):fmt(row[k],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  const lengths=new Set(rows.filter(r=>r.resistance_ohm!==null).map(r=>r.length_mm));
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLaser • Experiment report</title><style>
+body{font:16px/1.5 system-ui;color:#11243a;margin:5% auto;padding:0 3%;max-width:1100px}b{color:#007067}
+h1{margin:.25em 0;line-height:1.15}h2{font-size:19px;border-top:2px solid #12978a;padding-top:10px}
+table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #d5dfe6;padding:6px;overflow-wrap:anywhere;max-width:130px}tr{break-inside:avoid}
+td:first-child,th:first-child{text-align:left}th{background:#edf5f5}h2{break-after:avoid}
+section{overflow-x:auto}@page{size:A4 landscape;margin:12mm}@media print{body{padding:0;margin:0;font-size:12px}section{overflow:visible}table{font-size:11px}}
+</style><body><b>OPENLASER &nbsp; / &nbsp; v0.1.0</b><h1>Deposition experiment report</h1>
+${esc(label)} · ${rows.length} runs · Generated ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC
+<h2>Measured resistance</h2>
+<p>${s.n? `${s.n} readings · Range ${fmt(s.min)}–${fmt(s.max)} Ω · Mean ${fmt(s.mean)} Ω`:'No readings supplied.'}
+${lengths.size>1?'Track lengths differ. Compare resistance only for equivalent geometries.':''}
+Blank readings are excluded. The mean describes the dataset across settings.</p>
+<h2>Inputs and measurements</h2><section>
+${table(['Run','Power (W)','Speed (mm/s)','Spot Ø (mm)','Track (mm)','Feed (g/min)','R (Ω)'],api.inputs)}</section>
+<h2>Calculated results</h2><section>
+${table(['Run','Line (J/mm)','Area (J/mm²)','Time (s)','Energy (J)','Feed (mg/mm)','Fed (mg)','Feed (mg/mm²)'],['run',...api.outputs])}</section>
+<h2>Method and limits</h2><p>One constant-speed pass with average incident power P, speed v, spot diameter d, track length L and feed F. Line energy = P/v. Nominal area energy = P/(vd). Time = L/v. Energy = PL/v. Powder supplied per length = 1000F/(60v), multiplied by L for total mass and divided by d for areal feed. Excludes acceleration, pre-feed, losses, overlap and capture efficiency. Resistance is entered, never inferred. Dashes mark missing values. Use the CSV for full precision.</p>
+<p>For offline analysis only. These values do not establish operating limits or predict material outcomes.</p></body></html>`;
+}
+if(typeof module!=='undefined') module.exports=makeReport;
+
+'use strict';
+const sample="run,power_W,speed_mm_s,diameter_mm,length_mm,feed_g_min,resistance_ohm\nA01,8,25,0.8,100,0.3,124\nA02,9,25,0.8,100,0.3,108\nA03,10,25,0.8,100,0.3,93\nA04,11,25,0.8,100,0.3,88\nA05,12,25,0.8,100,0.3,79\nA06,13,25,0.8,100,0.3,82\nB01,8,20,0.8,100,0.3,98\nB02,9,20,0.8,100,0.3,85\nB03,10,20,0.8,100,0.3,76\nB04,11,20,0.8,100,0.3,81\nB05,12,20,0.8,100,0.3,94\nB06,13,20,0.8,100,0.3,116\n";
+const $=id=>document.getElementById(id);
+const {inputs,analyze,readCSV,fmt,stats,csv,MAX_RUNS}=Laser;
+const fields=[
+  ['Run ID',''],['Laser power','W'],['Scan speed','mm/s'],['Spot diameter','mm'],
+  ['Track length','mm'],['Powder feed','g/min'],['Resistance','Ω']
+];
+let unsaved=false;
+window.addEventListener('beforeunload',event=>{
+  if(unsaved||dirty){event.preventDefault();event.returnValue=true}
+});
+let rows=readCSV(sample),dataset='Synthetic example',editing=null,draft=null,dirty=false,notice;
+const dialog=$('modal');
+$('fields').innerHTML=fields.map(([name,unit],i)=>`<label>${name}${i>4?'<small>Optional</small>':''}
+<span class="control"><input id="${inputs[i]}" ${i?'inputmode="decimal"':'maxlength="40"'} autocomplete="off" ${i<5?'required':''}><span class="unit">${unit}</span></span></label>`).join('');
+function show(title,html) {
+  $('modalHeading').textContent=title;
+  $('content').innerHTML=html;
+  if(!dialog.open) dialog.showModal();
+}
+$('close').onclick=()=>dialog.close();
+function confirmAction(title,msg,button,fn) {
+  show(title,'<p>'+msg+'</p><button id="proceed" class="wide primary">'+button+'</button><button id="cancel" class="wide">Cancel</button>');
+  $('proceed').onclick=()=>{dialog.close();fn()};
+  $('cancel').onclick=()=>dialog.close();
+  $('cancel').focus();
+}
+function flash(msg) {
+  $('toast').textContent=msg;clearTimeout(notice);
+  notice=setTimeout(()=>$('toast').textContent='',3200);
+}
+function download(name,data,type) {
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const a=document.createElement('a');a.href=url;a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function nextID(){
+  let i=1;
+  const ids=new Set(rows.map(r=>r.run));
+  while(ids.has('R'+String(i).padStart(2,'0'))) i++;
+  return 'R'+String(i).padStart(2,'0');
+}
+function loadForm(row=null) {
+  editing=row;
+  const base=row||{...((dataset==='Synthetic example'&&rows[4])||rows.at(-1)),run:nextID(),resistance_ohm:null};
+  inputs.forEach(k=>$(k).value=base[k]??'');
+  dirty=false;
+  $('reset').textContent=editing?'Cancel edit':'Reset';
+  $('save').innerHTML=editing?'Update run':'<svg><use href="#plus"/></svg>Add run';
+  update();
+}
+function update() {
+  let message='';
+  draft=null;
+  try {
+    draft=analyze(Object.fromEntries(inputs.map((k,i)=>[k,i?$(k).value.replace(',','.') : $(k).value])));
+    if(rows.some(r=>r!==editing&&r.run===draft.run)) message='That ID is in use. Choose another or edit the existing run.';
+    if(!editing && rows.length>=MAX_RUNS) message='Dataset full. Export before starting a new one.';
+  } catch(e) {message=e.message;fields.forEach(([label],i)=>message=message.replace(inputs[i],label))}
+  $('save').disabled=!!message;
+  $('validation').textContent=dirty?message:'';
+  $('active').textContent=(editing?'Editing':'Live preview')+(draft?' · '+draft.run:'');
+  const metrics={line:'line_J_mm',area:'area_J_mm2',time:'time_s',energy:'energy_J',feed:'feed_mg_mm',mass:'feed_mg'};
+  for(const [el,key] of Object.entries(metrics)) $(el).textContent=fmt(draft?.[key]);
+  $('svgPower').textContent=fmt(draft?.power_W)+' W';
+  $('svgSpeed').textContent=fmt(draft?.speed_mm_s)+' mm/s';
+  $('particles').innerHTML=draft?.feed_g_min?Array.from({length:42},(_,i)=>
+    '<circle cx="'+(131+i*1.78)+'" cy="'+(91+i*1.25+Math.sin(i*37)*(4+i*.12))+'" r="'+(i%3*.45+.65)+'"/>').join(''):'';
+  draw();
+}
+$('settings').oninput=()=>{dirty=true;update()};
+$('settings').onsubmit=e=>{
+  e.preventDefault();update();
+  if(!draft||$('save').disabled) return;
+  const saved=draft;unsaved=true;
+  if(editing) rows[rows.indexOf(editing)]=saved; else rows.push(saved);
+  if(dataset==='Synthetic example') dataset='Edited example';
+  render();loadForm();
+  inputs.forEach((k,i)=>{if(i && i<6) $(k).value=saved[k]??''});
+  update();flash(saved.run+' saved to the experiment log');
+};
+$('reset').onclick=()=>loadForm();
+
+const views=[
+ ['line_J_mm','resistance_ohm','Line energy (J/mm)','Resistance (Ω)'],
+ ['speed_mm_s','power_W','Scan speed (mm/s)','Power (W)'],
+ ['line_J_mm','feed_mg_mm','Line energy (J/mm)','Powder (mg/mm)']
+];
+function draw(){
+  const [x,y,xName,yName]=views[$('plotType').selectedIndex];
+  const points=rows.filter(r=>r[x]!=null&&r[y]!=null);
+  const el=$('graph'),w=Math.max(265,el.clientWidth),h=w<450?225:205;
+  const preview=draft&&draft[y]!=null&&draft[x]!=null&&dirty;
+  const all=preview?points.concat(draft):points;
+  $('caption').textContent=points.length+' saved points'+(preview?' · Orange ring shows unsaved inputs':'')+
+    (points.length<rows.length?' · Missing values omitted':'');
+  if(!all.length) {
+    el.innerHTML='<p>Add a run with '+(y==='resistance_ohm'?'measured resistance':y==='feed_mg_mm'?'a powder feed value':'power and speed')+' to see it here.</p>';return;
+  }
+  const axes=(key,start,end,ticks)=>{
+    const data=all.map(r=>r[key]),low=Math.min(...data),hi=Math.max(...data);
+    const padding=(hi-low)*.06 || Math.abs(low)*.1 || 1;
+    const min=Math.max(0,low-padding),max=Math.min(Number.MAX_VALUE,hi+padding);
+    const map=n=>max===min?(start+end)/2:start+(n-min)/(max-min)*(end-start);
+    const interval=(max-min)/ticks;
+    const base=10**Math.floor(Math.log10(interval));
+    const step=[1,2,2.5,5,10].map(v=>base*v).find(v=>v>=interval) || interval;
+    const labels=[];
+    if(step>0) {
+      const first=Math.ceil(min/step);
+      for(let i=0;i<=ticks+1;i++){
+        const value=(first+i)*step;
+        if(value>max) break;
+        labels.push([map(value),fmt(value,Math.max(0,Math.min(12,1-Math.floor(Math.log10(step)))))]);
+      }
+    }
+    return {map,labels};
+  };
+  const top=15,bottom=h-48,left=w<450?60:76,right=w-28;
+  const X=axes(x,left,right,w<450?3:6),Y=axes(y,bottom,top,4);
+  let marks='';
+  for(const [v,label] of Y.labels) marks+=`<path d="M${left} ${v}H${right}" stroke="#dce5eb" stroke-dasharray="4 4"/><text x="${left-9}" y="${v+4}" text-anchor="end">${label}</text>`;
+  for(const [v,label] of X.labels) marks+=`<text x="${v}" y="${bottom+19}">${label}</text>`;
+  const dot=(r,i)=>`<circle cx="${X.map(r[x])}" cy="${Y.map(r[y])}" r="${i===points.length?8:5.8}" fill="${i===points.length?'none':'#00897c'}" stroke="${i===points.length?'#e46527':'white'}" stroke-width="2" data-point="${i}"><title>${r.run} · ${fmt(r[x])}, ${fmt(r[y])}</title></circle>`;
+  el.innerHTML=`<svg role="img" aria-label="${yName} against ${xName}. Values in the experiment log." viewBox="0 0 ${w} ${h}" font-size="12" fill="#54697c" text-anchor="middle">${marks}
+  <text x="${(left+right)/2}" y="${h-4}" font-size="13">${xName}</text>
+  <text transform="translate(12 ${(top+bottom)/2}) rotate(-90)" font-size="13">${yName}</text>${all.map(dot).join('')}</svg>`;
+  el.querySelectorAll('circle').forEach((circle,i)=>{
+    const r=all[i];
+    circle.style.cursor='pointer';
+    circle.onpointerenter=circle.onclick=()=>{
+      $('caption').textContent=(i===points.length?'Preview · ':'')+r.run+' · '+xName+' '+fmt(r[x])+' · '+yName+' '+fmt(r[y]);
+    };
+  });
+}
+$('plotType').onchange=draw;
+new ResizeObserver(draw).observe($('graph'));
+
+function render() {
+  $('dataset').textContent=dataset;
+  $('count').textContent=rows.length+' saved run'+(rows.length===1?'':'s');
+  const s=stats(rows);
+  $('summary').textContent=s.n?s.n+' resistance readings · Mean '+fmt(s.mean)+' Ω · Range '+fmt(s.min)+'–'+fmt(s.max)+' Ω'+
+    (new Set(rows.filter(r=>r.resistance_ohm!=null).map(r=>r.length_mm)).size>1?' · Track lengths differ. Compare like geometries only.':'')
+    :'No measured resistance values yet.';
+  $('rows').innerHTML=rows.map((r,i)=>`<tr><td><b>${r.run}</b></td>${[...inputs.slice(1,6),'line_J_mm','area_J_mm2','resistance_ohm'].map(k=>'<td>'+fmt(r[k])+'</td>').join('')}
+  <td><button class="link" data-edit="${i}" aria-label="Edit ${r.run}">Edit</button><button class="link remove" data-remove="${i}" aria-label="Remove ${r.run}">Remove</button></td></tr>`).join('');
+  $('export').disabled=!rows.length;
+}
+$('rows').onclick=e=>{
+  const {edit,remove}=e.target.dataset;
+  if(edit!=null) {
+    const start=()=>{loadForm(rows[+edit]);$('settings').scrollIntoView({block:'center'});$('run').focus({preventScroll:true})};
+    if(dirty) confirmAction('Discard draft?','Opening this run will replace the current input values.','Edit run',start);else start();
+  }
+  if(remove!=null) confirmAction('Remove '+rows[+remove].run+'?','This removes the run from the current log.','Remove run',()=>{
+    unsaved=true;const [removed]=rows.splice(+remove,1);
+    if(dataset==='Synthetic example') dataset='Edited example';
+    render();if(removed===editing||!dirty&&!editing) loadForm();else update();
+  });
+};
+function replaceData(newRows,name) {
+  function apply(){unsaved=false;rows=newRows;dataset=name;render();loadForm();flash(name+' loaded')}
+  if(rows.length||dirty) confirmAction('Replace current dataset?', 'This will replace all saved runs and the current draft. Export first if you need to keep them.', 'Replace dataset', apply);
+  else {dialog.close();apply()}
+}
+$('newTop').onclick=$('clear').onclick=()=>replaceData([],'My experiments');
+$('example').onclick=()=>replaceData(readCSV(sample),'Synthetic example');
+$('import').onclick=()=>{
+  show('Import CSV','<p>Import up to 1,000 runs (2 MB). Use the template headers. Feed and resistance can be blank. Semicolons with decimal commas are supported.</p><button class="wide" id="template">Download CSV template</button><p><label>Choose a CSV file<input id="file" type="file" accept=".csv,text/csv"></label></p><p class="error" role="alert" id="issue"></p>');
+  $('template').onclick=()=>download('openlaser-template.csv',inputs.join(',')+'\r\n','text/csv');
+  const file=$('file');
+  file.onchange=async()=>{
+    const f=file.files[0];if(!f) return;
+    try {
+      if(f.size>2000000) throw Error('File exceeds 2 MB.');
+      const imported=readCSV(await f.text());
+      if(dialog.open && $('file')===file) replaceData(imported,'Imported data');
+    }catch(e){if($('file')===file){$('issue').textContent=e.message;file.value=''}}
+  };
+};
+$('export').onclick=()=>{
+  show('Export results','<p>Includes all '+rows.length+' saved runs. '+(dirty?'Unsaved inputs are excluded. ':'')+'Open the HTML report and choose Print → Save as PDF for a PDF copy.</p><button id="outCSV" class="primary wide">Download results CSV</button><button id="outReport" class="wide">Download HTML report</button>');
+  $('outCSV').onclick=()=>{download('openlaser-results.csv',csv(rows),'text/csv');unsaved=false};
+  $('outReport').onclick=()=>download('openlaser-report.html',makeReport(rows,dataset,Laser),'text/html');
+};
+$('methods').onclick=()=>{
+  show('Calculation methods',`<p>OpenLaser models one constant-speed pass. Use average incident power P (W), speed v (mm/s), spot diameter d at the work surface (mm), track length L (mm) and powder flow F (g/min).</p>
+  <ul><li>Line energy = P / v</li><li>Nominal area energy = P / (v × d)</li><li>Scan time = L / v</li><li>Track energy = P × L / v</li><li>Powder per length = 1000 × F / (60 × v)</li><li>Powder supplied = powder per length × L</li></ul>
+  <p>Energy values exclude absorption and beam profile. Supplied mass excludes pre-feed and does not measure captured mass. Resistance is a measurement in ohms. Compare tracks of matching geometry and measurement conditions.</p>
+  <p>Example values are synthetic. Select <b>New dataset</b> before entering real data. The diagram is schematic. Never use these results as operating limits.</p>
+  <p><a href="https://doi.org/10.3791/56966" rel="noopener noreferrer" target="_blank">Reference for area energy and powder density</a></p>`);
+};
+render();loadForm();
+</script></body></html>
