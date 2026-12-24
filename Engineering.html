@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Engineering tools · OpenLaser</title>
+<title>OpenEngineering Toolkit</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#13283d;--sub:#4c6479;--line:#d6e1ea;--accent:#007365;--soft:#ddf4ef;--bg:#f3f6f9;--card:white;--warn:#a24016;--alt:#ac4a1e;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
@@ -14,7 +14,7 @@ header{background:#10283c;color:white}
 .bar,nav,.tools,.lead,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .bar,.lead,.row,footer{justify-content:space-between}
 .bar{padding:14px 0}
-.brand{font-size:19px;font-weight:720;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.brand{color:white;text-decoration:none;font-size:19px;font-weight:720;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
 nav{gap:4px}nav a{font-size:15px;text-decoration:none;padding:12px 16px;color:#cadcea;border-bottom:3px solid transparent;font-weight:580}
 nav a:hover,nav a[aria-current]{background:#1b394f;color:white;border-color:#64e3c9}
 button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 11px}
@@ -49,9 +49,9 @@ footer{padding:22px 0 40px;font-size:13px}a{color:var(--accent)}
 </head>
 <body>
 <header><div class="wrap">
-<div class="bar"><div class="brand"><svg width="30" height="30" style="width:30px" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10 16 3 30 10 16 17Z M2 16 16 23 30 16 M2 22 16 29 30 22" fill="none" stroke="#64e3c9" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="brandName">Engineering tools</span></div>
+<div class="bar"><a class="brand" id="suite" href="index.html" target="_blank" rel="noopener"><svg width="30" height="30" style="width:30px" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10 16 3 30 10 16 17Z M2 16 16 23 30 16 M2 22 16 29 30 22" fill="none" stroke="#64e3c9" stroke-width="2.4" stroke-linejoin="round"/></svg><span>OpenEngineering Toolkit ↗</span></a>
 <div class="tools"><button id="lang">Deutsch</button><button id="theme">Dark mode</button></div></div>
-<nav><a href="#mechanics">OpenMechanics</a><a href="#tolerance">OpenTolerance</a><a href="#thermal">OpenThermal</a><a href="./OpenLaser.html">OpenLaser ↗</a></nav>
+<nav><a href="#mechanics">OpenMechanics</a><a href="#tolerance">OpenTolerance</a><a href="#thermal">OpenThermal</a><a id="laser" href="./OpenLaser.html" target="_blank" rel="noopener">OpenLaser ↗</a></nav>
 </div></header>
 <main class="wrap">
 <div class="lead"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="tools"><a class="save" id="save" href="./Engineering.html" download="Engineering.html">Download all three</a><button id="reset"></button><button id="print" class="primary"></button></div></div>
@@ -60,7 +60,7 @@ footer{padding:22px 0 40px;font-size:13px}a{color:var(--accent)}
 <section class="panel" aria-live="polite" aria-atomic="true" id="results"></section>
 </div>
 <details id="math"><summary id="mathTitle"></summary><code id="formula"></code><p id="model"></p></details>
-<footer><span id="scope"></span><a href="https://github.com/sarathmeda19/openlaser-engineering-toolkit">GitHub ↗</a></footer>
+<footer><span>OpenEngineering Toolkit · v0.4.0</span><span id="scope"></span><a href="https://github.com/sarathmeda19/openlaser-engineering-toolkit">GitHub ↗</a></footer>
 <noscript>Enable JavaScript to calculate results. Bitte JavaScript aktivieren.</noscript>
 </main>
 <script id="calculations">
@@ -108,7 +108,7 @@ const engineering = (() => {
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-let de=false, dark=false, page;
+let de=new URLSearchParams(location.search).get('lang')==='de', dark=false, page;
 const tr=(en,ger)=>de?ger:en;
 const state={mechanics:{mode:'cantilever'},tolerance:{mode:'fit'},thermal:{}};
 const labels={
@@ -151,9 +151,10 @@ function config(){
 function render(){
   const s=state[page], [title,en,ger]=labels[page],cfg=config();
   document.documentElement.lang=de?'de':'en';
-  document.title=title+' · Engineering tools';
+  document.title=title+' · OpenEngineering Toolkit';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('brandName').textContent=tr('Engineering tools','Technische Rechner');
+  $('suite').href='index.html'+(de?'?lang=de':'');
+  $('laser').href='./OpenLaser.html'+(de?'?lang=de':'');
   $('title').textContent=title;
   $('subtitle').textContent=tr(en,ger);
   $('lang').textContent=tr('Deutsch','English');

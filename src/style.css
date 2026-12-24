@@ -153,3 +153,11 @@ html[lang=de] .submetrics>div{overflow-wrap:anywhere}
 input,select{font-size:16px}button{touch-action:manipulation}
 }
 @media(max-width:390px){.bar .brand svg{display:none}.bar .brand{font-size:16px}.bar .mode{font-size:13px}.bar .plain{font-size:12px}.bar{gap:4px}.meta{column-gap:8px}.submetrics{grid-template-columns:1fr 1fr 1fr}}
+
+/* Keep the toolkit link visible without crowding the laser controls. */
+.bar .tagline{font-weight:600;color:var(--teal);text-decoration:none}
+.bar .tagline:hover{text-decoration:underline}
+@media(max-width:1120px){
+  header .bar{flex-wrap:wrap;height:auto;padding:10px 0}
+  header .bar .tagline{display:block;order:-1;width:100%;border:0;padding:0;font-size:13px}
+}

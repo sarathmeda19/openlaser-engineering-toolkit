@@ -1,5 +1,11 @@
 # Release history
 
+## 0.4.0 · 24 December 2026
+
+- OpenEngineering Toolkit brings OpenLaser, OpenMechanics, OpenTolerance and OpenThermal together with one bilingual home page. Existing OpenLaser links continue to work.
+- Compare two beam support cases, check hole and shaft limits or a three-part stack, and model steady heat flow through a layered wall.
+- Download all three HTML files into the same folder for offline navigation. The individual tools still run on their own.
+
 ## 0.3.0 · 24 December 2026
 
 - Inspect the normalized spot and radial cross-section of an ideal circular Gaussian. Move the radius to compare local irradiance and enclosed power.

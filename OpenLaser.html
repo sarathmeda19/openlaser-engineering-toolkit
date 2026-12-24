@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenLaser · Deposition workbench</title>
+<title>OpenLaser · OpenEngineering Toolkit</title>
 <!--
 MIT License
 
@@ -180,6 +180,14 @@ html[lang=de] .submetrics>div{overflow-wrap:anywhere}
 input,select{font-size:16px}button{touch-action:manipulation}
 }
 @media(max-width:390px){.bar .brand svg{display:none}.bar .brand{font-size:16px}.bar .mode{font-size:13px}.bar .plain{font-size:12px}.bar{gap:4px}.meta{column-gap:8px}.submetrics{grid-template-columns:1fr 1fr 1fr}}
+
+/* Keep the toolkit link visible without crowding the laser controls. */
+.bar .tagline{font-weight:600;color:var(--teal);text-decoration:none}
+.bar .tagline:hover{text-decoration:underline}
+@media(max-width:1120px){
+  header .bar{flex-wrap:wrap;height:auto;padding:10px 0}
+  header .bar .tagline{display:block;order:-1;width:100%;border:0;padding:0;font-size:13px}
+}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -193,7 +201,7 @@ input,select{font-size:16px}button{touch-action:manipulation}
 </defs></svg>
 <header><div class="wrap bar">
 <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#00867a" stroke-width="3.2" stroke-linecap="round"><path d="M18 3v17M6 9l7 10M30 9l-7 10M3 24l15 7 15-7"/></g><circle cx="18" cy="24" r="2.6" fill="#ec6b36"/></svg>OpenLaser</div>
-<span class="tagline">Engineering toolkit</span><div class="shortcuts"><a class="jump" href="#beam">Beam profile</a><a class="jump" href="#analysis">Analyze runs</a></div>
+<a class="tagline" id="suite" href="index.html" target="_blank" rel="noopener">OpenEngineering Toolkit ↗</a><div class="shortcuts"><a class="jump" href="#beam">Beam profile</a><a class="jump" href="#analysis">Analyze runs</a></div>
 <button id="lang" lang="de" class="mode">Deutsch</button><button id="theme" class="mode" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
 </div></header>
 <main class="wrap">
@@ -272,7 +280,7 @@ input,select{font-size:16px}button{touch-action:manipulation}
 </div>
 <section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
 <p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer>OpenLaser v0.3.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+<footer>OpenLaser v0.4.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
@@ -432,7 +440,7 @@ table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:ta
 td,th{text-align:right;border-bottom:1px solid #d5dfe6;padding:6px;overflow-wrap:anywhere;max-width:130px}tr{break-inside:avoid}
 td:first-child,th:first-child{text-align:left}th{background:#edf5f5}h2{break-after:avoid}
 section{overflow-x:auto}@page{size:A4 landscape;margin:12mm}@media print{body{padding:0;margin:0;font-size:12px}section{overflow:visible}table{font-size:11px}}
-</style><body><b>OPENLASER &nbsp; / &nbsp; v0.3.0</b><h1>${de?'Versuchsbericht zum Laserauftrag':'Deposition experiment report'}</h1>
+</style><body><b>OpenEngineering Toolkit &nbsp; / &nbsp; OpenLaser v0.4.0</b><h1>${de?'Versuchsbericht zum Laserauftrag':'Deposition experiment report'}</h1>
 ${esc(label)} · ${rows.length} ${de?'Versuche · Erstellt am':'runs · Generated'} ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC
 <h2>${de?'Gemessener Widerstand':'Measured resistance'}</h2>
 <p>${de?(s.n?`${s.n} Messwerte · Bereich ${fmt(s.min)}–${fmt(s.max)} Ω · Mittelwert ${fmt(s.mean)} Ω · Standardabweichung ${fmt(s.sd)} Ω`:'Keine Messwerte.'):s.n? `${s.n} ${s.n===1?"reading":"readings"} · Range ${fmt(s.min)}–${fmt(s.max)} Ω · Mean ${fmt(s.mean)} Ω · Sample SD ${fmt(s.sd)} Ω`:'No readings supplied.'}
@@ -454,7 +462,7 @@ if(typeof module!=='undefined') module.exports=makeReport;
 // Only interface strings pass through this catalogue. Run IDs and CSV keys are unchanged.
 let de=false;
 const german={
-'Engineering toolkit':'Ingenieurwerkzeuge','Deposition workbench':'Laserauftrag','Beam profile':'Strahlprofil','Analyze runs':'Auswertung','Methods':'Methoden','Dark mode':'Dunkelmodus',
+'Deposition workbench':'Laserauftrag','Beam profile':'Strahlprofil','Analyze runs':'Auswertung','Methods':'Methoden','Dark mode':'Dunkelmodus',
 'Synthetic example':'Simulationsdaten','My experiments':'Meine Versuche','Edited example':'Bearbeitetes Beispiel','Imported data':'Importierte Daten','New dataset':'Neuer Datensatz','Import CSV':'CSV laden','Export':'Exportieren','Run parameters':'Versuchsparameter','Reset':'Zurücksetzen','Cancel edit':'Abbrechen','Add run':'Versuch hinzufügen','Update run':'Änderungen speichern',
 'Run ID':'Versuchs-ID','Laser power':'Laserleistung','Scan speed':'Scangeschwindigkeit','Spot diameter':'Spotdurchmesser','Track length':'Spurlänge','Powder feed':'Pulverstrom','Resistance':'Widerstand','Optional':'Optional','Power (W)':'Leistung (W)','Speed (mm/s)':'Tempo (mm/s)','Diameter (mm)':'Durchmesser (mm)','Unknown':'Unbekannt',
 'Standard uncertainties':'Standardunsicherheiten','Enter independent standard uncertainties in the indicated units. Leave unknowns blank.':'Unabhängige Standardunsicherheiten in den angegebenen Einheiten eingeben. Unbekannte Werte leer lassen.',
@@ -464,7 +472,7 @@ const german={
 'Compare two runs':'Zwei Versuche vergleichen','Swap':'Tauschen','Baseline':'Referenz','Comparison':'Vergleich','Power × speed':'Leistung × Tempo','Heatmap metric':'Farbskala','Mean resistance':'Mittlerer Widerstand','Resistance SD':'Standardabweichung R',
 'Select a cell for run IDs and statistics. Blank cells have no value for the selected metric. Check geometry, feed and measurement conditions before comparing.':'Zelle auswählen, um Versuchs-IDs und Statistik anzuzeigen. Leere Felder enthalten keinen Wert. Vor dem Vergleich Geometrie, Pulverstrom und Messbedingungen prüfen.',
 'Experiment log':'Versuchsprotokoll','Load example':'Beispiel laden','Power':'Leistung','Speed':'Tempo','Spot Ø':'Spot-Ø','Track':'Spur','Feed':'Pulverstrom','Actions':'Aktionen','Edit':'Ändern','Remove':'Löschen','Close':'Schließen',
-'OpenLaser v0.3.0 · Single-pass analysis only.':'OpenLaser v0.3.0 · Nur für Einzelspuren.','Runs stay in this tab. Export before closing or reloading.':'Versuche bleiben in diesem Tab. Vor dem Schließen oder Neuladen exportieren.',
+'OpenLaser v0.4.0 · Single-pass analysis only.':'OpenLaser v0.4.0 · Nur für Einzelspuren.','Runs stay in this tab. Export before closing or reloading.':'Versuche bleiben in diesem Tab. Vor dem Schließen oder Neuladen exportieren.',
 'Gaussian beam profile':'Gaußsches Strahlprofil','Ideal TEM₀₀':'Ideales TEM₀₀-Profil','Uses the live power and spot diameter. The diameter must be the full 1/e² width at the sample plane.':'Das Profil nutzt die aktuelle Leistung und den Spotdurchmesser. Der Durchmesser muss der vollen 1/e²-Breite an der Probe entsprechen.',
 'Peak irradiance':'Spitzenbestrahlungsstärke','At cursor':'Am Messpunkt','Distance from center':'Abstand zur Mitte','Enter valid run parameters to see the profile.':'Für das Profil gültige Werte eingeben.',
 'Normalized beam cross-section and radial power circle':'Normiertes Strahlprofil und Kreis mit gewähltem Radius',
@@ -877,7 +885,7 @@ document.querySelectorAll('[aria-label],[placeholder]').forEach(node=>{
 function language(next){
   de=next;
   document.documentElement.lang=de?'de':'en';
-  document.title=de?'OpenLaser · Laserauftrag':'OpenLaser · Deposition workbench';
+  $('suite').href='index.html'+(de?'?lang=de':'');
   localized.forEach(apply=>apply());
   $('lang').textContent=de?'English':'Deutsch';
   $('lang').lang=de?'en':'de';
@@ -890,4 +898,5 @@ $('theme').onclick=()=>{
   $('theme').setAttribute('aria-pressed',String(dark));
 };
 render();loadForm();
+if(new URLSearchParams(location.search).get('lang')==='de') language(true);
 </script></body></html>

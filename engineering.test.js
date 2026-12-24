@@ -81,3 +81,34 @@ test('Each tool has a direct link and both inline scripts compile',()=>{
   for(const key of ['mechanics','thermal','tolerance']) assert.ok(html.includes('href="#'+key+'"'));
   for(const [,js] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(js);
 });
+
+const launcher=fs.readFileSync(__dirname+'/index.html','utf8');
+test('Toolkit home links to the four existing destinations in English and German',()=>{
+  const links=Array.from(launcher.matchAll(/class="card" href="([^"]+)"/g),m=>({getAttribute:()=>m[1]}));
+  const targets=['OpenLaser.html','Engineering.html#mechanics','Engineering.html#tolerance','Engineering.html#thermal'];
+  const button={};
+  const document={documentElement:{},getElementById:()=>button,querySelectorAll:s=>s==='.card'?links:[]};
+  const source=launcher.match(/<script>([\s\S]+?)<\/script>/)[1];
+  vm.runInNewContext(source,{document,URLSearchParams,location:{search:''}});
+  assert.deepEqual(links.map(a=>a.href),targets);
+  button.onclick();
+  assert.equal(document.documentElement.lang,'de');
+  assert.deepEqual(links.map(a=>a.href),targets.map(t=>t.replace('.html','.html?lang=de')));
+  button.onclick();
+  assert.deepEqual(links.map(a=>a.href),targets);
+});
+test('Both tools preserve the toolkit name and link to the offline home',()=>{
+  const laser=fs.readFileSync(__dirname+'/OpenLaser.html','utf8');
+  for(const page of [html,laser]){
+    assert.match(page,/id="suite" href="index.html"/);
+    assert.match(page,/OpenEngineering Toolkit/);
+    assert.equal(page.split("new URLSearchParams(location.search)").length,2);
+  }
+});
+test('Release and citation metadata agree across the toolkit',()=>{
+  const version=require('./package.json').version;
+  const cff=fs.readFileSync(__dirname+'/CITATION.cff','utf8');
+  assert.ok(cff.includes('title: "OpenEngineering Toolkit"'));
+  assert.ok(cff.includes('version: "'+version+'"'));
+  for(const page of [launcher,html,fs.readFileSync(__dirname+'/OpenLaser.html','utf8')])assert.ok(page.includes('v'+version));
+});

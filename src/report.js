@@ -18,7 +18,7 @@ table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:ta
 td,th{text-align:right;border-bottom:1px solid #d5dfe6;padding:6px;overflow-wrap:anywhere;max-width:130px}tr{break-inside:avoid}
 td:first-child,th:first-child{text-align:left}th{background:#edf5f5}h2{break-after:avoid}
 section{overflow-x:auto}@page{size:A4 landscape;margin:12mm}@media print{body{padding:0;margin:0;font-size:12px}section{overflow:visible}table{font-size:11px}}
-</style><body><b>OPENLASER &nbsp; / &nbsp; v0.3.0</b><h1>${de?'Versuchsbericht zum Laserauftrag':'Deposition experiment report'}</h1>
+</style><body><b>OpenEngineering Toolkit &nbsp; / &nbsp; OpenLaser v0.4.0</b><h1>${de?'Versuchsbericht zum Laserauftrag':'Deposition experiment report'}</h1>
 ${esc(label)} · ${rows.length} ${de?'Versuche · Erstellt am':'runs · Generated'} ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC
 <h2>${de?'Gemessener Widerstand':'Measured resistance'}</h2>
 <p>${de?(s.n?`${s.n} Messwerte · Bereich ${fmt(s.min)}–${fmt(s.max)} Ω · Mittelwert ${fmt(s.mean)} Ω · Standardabweichung ${fmt(s.sd)} Ω`:'Keine Messwerte.'):s.n? `${s.n} ${s.n===1?"reading":"readings"} · Range ${fmt(s.min)}–${fmt(s.max)} Ω · Mean ${fmt(s.mean)} Ω · Sample SD ${fmt(s.sd)} Ω`:'No readings supplied.'}

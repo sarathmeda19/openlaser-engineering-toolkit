@@ -1,4 +1,4 @@
-# Engineering calculators
+# OpenEngineering Toolkit · Engineering calculators
 
 [Open the tools](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html) or open the single file `Engineering.html` in a browser. Calculations run locally. Decimal commas and decimal points are accepted. Enter at most six digits after the decimal separator and omit thousands separators. The controls accept magnitudes up to 100 million. These input limits describe the software, not the physical validity of the model.
 

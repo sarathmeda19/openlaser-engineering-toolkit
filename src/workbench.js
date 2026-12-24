@@ -370,7 +370,7 @@ document.querySelectorAll('[aria-label],[placeholder]').forEach(node=>{
 function language(next){
   de=next;
   document.documentElement.lang=de?'de':'en';
-  document.title=de?'OpenLaser · Laserauftrag':'OpenLaser · Deposition workbench';
+  $('suite').href='index.html'+(de?'?lang=de':'');
   localized.forEach(apply=>apply());
   $('lang').textContent=de?'English':'Deutsch';
   $('lang').lang=de?'en':'de';
@@ -383,3 +383,4 @@ $('theme').onclick=()=>{
   $('theme').setAttribute('aria-pressed',String(dark));
 };
 render();loadForm();
+if(new URLSearchParams(location.search).get('lang')==='de') language(true);
