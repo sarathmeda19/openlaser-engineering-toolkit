@@ -51,3 +51,11 @@ Reference: [NIST Technical Note 1297, section 5, Combined Standard Uncertainty](
 ## Reproducibility
 
 Archive the original input CSV, exported results, exact release tag and experimental protocol together. Record the beam diameter convention, source of each uncertainty, calibration date, feed measurement method, specimen geometry and probe spacing. State which run IDs you pooled and why. Use the repository citation file for software attribution.
+
+## Ideal circular Gaussian profile
+
+Use the full 1/e² irradiance diameter at the observation plane. This view assumes an ideal circular TEM₀₀ beam with radius w = d/2. For average incident power P in W and radial distance r in mm, irradiance in W/mm² is I(r) = 2P/(πw²) × exp(−2r²/w²). Integrating the profile over the circle of radius r gives the power fraction 1 − exp(−2r²/w²). At r = w the local irradiance is 13.53% of peak and the enclosed power is 86.47% of total. The graph uses normalized axes to show the profile shape.
+
+The visualization is a model of one plane. It does not reconstruct a measured beam, model propagation, predict absorbed heat or supply laser safety limits. Do not equate FWHM diameter to 1/e² diameter. This optional model does not affect the existing strip-average energy metrics.
+
+Reference: [University of Bonn, Photonics lecture notes, section 3.3](https://www.pi.uni-bonn.de/linden/en/media/photonics.pdf/@@download/file/LectureNotes.pdf).
