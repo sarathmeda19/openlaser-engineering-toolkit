@@ -5,11 +5,11 @@ title: "OpenLaser Engineering Toolkit"
 authors:
   - family-names: "Meda"
     given-names: "Sarath Chandra"
-version: "0.2.0"
+version: "0.3.0"
 date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/sarathmeda19/openlaser-engineering-toolkit"
-url: "https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/tag/v0.2.0"
+url: "https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/tag/v0.3.0"
 keywords:
   - laser deposition
   - measurement uncertainty

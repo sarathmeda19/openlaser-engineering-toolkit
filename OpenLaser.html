@@ -111,6 +111,75 @@ summary{font-size:14px;font-weight:600;color:var(--teal);cursor:pointer}
 @media(max-width:980px){.analysis{grid-template-columns:100%;gap:16px}}
 @media(max-width:620px){.bar{gap:9px}.jump,.bar button{font-size:13px}.brand{gap:4px}.analysis{margin:15px 0}.analysis td,.analysis th{font-size:13px;padding:7px 5px}.heatScroll td,.heatScroll th{padding:2px}.heatBox select{width:100%}.analysis td:first-child{white-space:normal;min-width:85px}.picker select{font-size:16px}}
 @media(max-width:370px){.bar button svg{display:none}.brand{font-size:18px}.bar{gap:4px}}
+.shortcuts{display:flex;gap:18px;margin-left:auto;align-items:center}
+.mode{min-height:36px;padding:5px 11px}
+.bar{gap:14px}.bar .mode{margin-left:0}
+#theme[aria-pressed=true]{color:#ffe28c;border-color:#ad935d}
+#beam{margin-top:22px;scroll-margin-top:12px}
+#beam .row{flex-wrap:wrap}
+.model{background:#e2f5f0;color:#006856;font-size:14px;border-radius:6px;padding:4px 10px}
+#beamBody:not([hidden]){display:grid;grid-template-columns:1.32fr 1fr;gap:28px;align-items:center;margin-top:18px}
+#beamGraph{background:#10263b;border-radius:12px;padding:12px;min-width:0}
+#beamGraph svg{display:block;width:100%}
+.beamData{min-width:0}.beamData label{display:inline-block}.beamData output{float:right;color:var(--teal);font-weight:600}
+.beamResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.beamResults div{color:var(--sub);font-size:14px;overflow-wrap:anywhere}
+.beamResults strong{font-size:24px;color:var(--ink);letter-spacing:-.7px;display:block}
+.beamResults span{display:block;margin-bottom:5px}
+#offset{accent-color:var(--teal);cursor:pointer;padding:0;min-height:30px}
+#offset:focus-visible,input:focus-visible:not(.control input){outline:2px solid var(--teal)!important}
+.ticks{display:flex;justify-content:space-between}.ticks button{padding:1px 14px;min-height:34px}
+#beamError:empty{display:none}
+html.dark{color-scheme:dark;--ink:#f0f6fa;--sub:#b5c8d8;--edge:#375163;--teal:#71dfcb;--bg:#091622;--surface:#102434;--raised:#193245}
+.dark :is(header,.panel,dialog,button,select){background-color:var(--surface);color:var(--ink);border-color:var(--edge)}
+.dark :is(label,.control,th,#uInputs input,.picker select,.heatScroll th){color:var(--sub);border-color:var(--edge)}
+.dark :is(.control,th,.picker select,#uInputs input,.scroll tr td:first-child){background-color:var(--raised)}
+.dark :is(.link,.jump,h2 svg,#uPreview){color:var(--teal)}
+.dark :is(.primary,button.primary:hover){background:#067565;color:white}
+.dark :is(.primary:hover,.link:hover,button:hover,select:hover){background-color:#225365;color:white}
+.dark #dataset,.dark #cellDetail:not(:empty),.dark .model{background:#153e41;color:#9cf2df}
+.dark td{border-color:var(--edge)}.dark td .remove,.dark #validation,.dark .error{color:#ffb4a0}
+.dark #graph svg{fill:#c2d5e0}.dark #graph path{stroke:#496578}
+.dark #toast{color:#0d2435}.dark label small{color:#b0c5d5}
+.dark select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%23d1e2ee' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E")}
+:lang(de) label{overflow-wrap:anywhere}
+html[lang=de] #fields label:nth-child(3){font-size:13px}
+html[lang=de] .pair{gap:10px}
+html[lang=de] .submetrics>div{overflow-wrap:anywhere}
+@media(max-width:1050px){.tagline{display:none}.shortcuts{gap:10px}.bar{gap:10px}}
+@media(max-width:850px){
+#beamBody:not([hidden]){grid-template-columns:100%;gap:16px}
+.bar{height:auto;flex-wrap:wrap;padding:9px 0;gap:8px}
+.shortcuts{order:6;width:100%;margin:0;justify-content:space-evenly}
+.shortcuts a{margin:0;padding:4px 10px}
+.brand{margin-right:auto}.bar .mode{font-size:14px}
+#fields{grid-template-columns:repeat(2,minmax(0,1fr))}#fields label:first-child{grid-column:span 2}
+#analysis,#beam{scroll-margin-top:8px}
+#fields input{padding:10px 0}
+#fields label{display:flex;flex-direction:column;justify-content:end;position:relative}
+#fields small{position:absolute;top:0;right:0}
+.log .actions{flex-wrap:wrap}
+#beamGraph{padding:4px}
+#beamGraph svg text{font-size:18px}
+#beam{margin-top:14px}
+.bar .plain svg{display:none}
+}
+@media(max-width:510px){
+.bar .mode{padding:4px 8px}.bar .brand{font-size:18px;gap:3px}
+.bar .brand svg{width:26px;height:26px}
+.bar{gap:5px}.intro h1{font-size:25px}.intro .actions button{padding:0 6px}
+.bar .plain{padding:3px}
+.log .scroll td:first-child,.log .scroll th:first-child{min-width:70px}
+.analysis td:first-child{min-width:82px}
+#fields .control{padding:0 8px}
+#fields label:nth-child(3){hyphens:auto}
+.beamResults strong{font-size:22px}
+.submetrics>div{hyphens:auto}
+.analysis .row{gap:8px}
+.picker label{overflow-wrap:normal}
+input,select{font-size:16px}button{touch-action:manipulation}
+}
+@media(max-width:390px){.bar .brand svg{display:none}.bar .brand{font-size:16px}.bar .mode{font-size:13px}.bar .plain{font-size:12px}.bar{gap:4px}.meta{column-gap:8px}.submetrics{grid-template-columns:1fr 1fr 1fr}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -124,7 +193,8 @@ summary{font-size:14px;font-weight:600;color:var(--teal);cursor:pointer}
 </defs></svg>
 <header><div class="wrap bar">
 <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#00867a" stroke-width="3.2" stroke-linecap="round"><path d="M18 3v17M6 9l7 10M30 9l-7 10M3 24l15 7 15-7"/></g><circle cx="18" cy="24" r="2.6" fill="#ec6b36"/></svg>OpenLaser</div>
-<span class="tagline">Engineering toolkit</span><a class="jump" href="#analysis">Analyze runs</a><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
+<span class="tagline">Engineering toolkit</span><div class="shortcuts"><a class="jump" href="#beam">Beam profile</a><a class="jump" href="#analysis">Analyze runs</a></div>
+<button id="lang" lang="de" class="mode">Deutsch</button><button id="theme" class="mode" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
 </div></header>
 <main class="wrap">
 <div class="intro"><div><h1>Deposition workbench</h1><div class="meta"><span id="dataset"></span><span id="count"></span><button class="link" id="newTop">New dataset</button></div></div>
@@ -145,7 +215,7 @@ summary{font-size:14px;font-weight:600;color:var(--teal);cursor:pointer}
 <defs>
 <linearGradient id="plate" x2="0.4" y2="1"><stop stop-color="#285469"/><stop offset="1" stop-color="#11364b"/></linearGradient>
 <linearGradient id="metal"><stop stop-color="#2e5265"/><stop offset=".18" stop-color="#91b3c2"/><stop offset=".33" stop-color="#d5e8eb"/><stop offset=".55" stop-color="#7894a3"/><stop offset=".72" stop-color="#426477"/><stop offset="1" stop-color="#163144"/></linearGradient>
-<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ff7c42" stop-opacity=".16"/><stop offset="1" stop-color="#ffa15b"/></linearGradient>
+<linearGradient id="beamFill" x2="0" y2="1"><stop stop-color="#ff7c42" stop-opacity=".16"/><stop offset="1" stop-color="#ffa15b"/></linearGradient>
 <radialGradient id="flare"><stop stop-color="white"/><stop offset=".12" stop-color="#ffca7b"/><stop offset=".35" stop-color="#ff6426" stop-opacity=".8"/><stop offset="1" stop-color="#ff6239" stop-opacity="0"/></radialGradient>
 <linearGradient id="trail"><stop stop-color="#ff9d59" stop-opacity="0"/><stop offset="1" stop-color="#ff8941"/></linearGradient>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.38 1 .38 0 0)"><path d="M32 0H0V32" fill="none" stroke="#7ab4c8" stroke-opacity=".45" stroke-width="1"/></pattern>
@@ -164,7 +234,7 @@ summary{font-size:14px;font-weight:600;color:var(--teal);cursor:pointer}
 </g>
 <g transform="translate(129 89) rotate(-54)" fill="url(#metal)" stroke="#8aabba"><path d="M-13-86H13V-14L6 0H-6L-13-14Z"/><path d="M-14-26H14V-16H-14Z"/></g>
 <g id="particles" fill="#fac78c"></g>
-<path d="M196 76h26l-10 70h-6Z" fill="url(#beam)"/><path d="M209 77v69" stroke="#ff8d43" stroke-width="5"/><path d="M209 77v69" stroke="#fff4c9" stroke-width="1.7"/>
+<path d="M196 76h26l-10 70h-6Z" fill="url(#beamFill)"/><path d="M209 77v69" stroke="#ff8d43" stroke-width="5"/><path d="M209 77v69" stroke="#fff4c9" stroke-width="1.7"/>
 <circle cx="209" cy="146" r="41" fill="url(#flare)"/><ellipse cx="209" cy="146" rx="13" ry="4" fill="#fff5c3"/>
 <g stroke="#bce3ea" fill="none" stroke-width=".8"><path d="M216 109 267 65h36M208 155 252 192h49"/></g>
 <g fill="#e1f4f6" font-family="monospace" font-size="13"><text x="269" y="58" id="svgPower"></text><text x="253" y="210" id="svgSpeed"></text></g></svg>
@@ -174,6 +244,19 @@ summary{font-size:14px;font-weight:600;color:var(--teal);cursor:pointer}
 <select id="plotType" aria-label="Chart variables"><option>Resistance vs. line energy</option><option>Power vs. scan speed</option><option>Powder vs. line energy</option></select></div>
 <div id="graph"></div><div id="caption"></div></section>
 </div></div>
+<section id="beam" class="panel">
+<div class="row"><h2><svg><use href="#chart"/></svg>Gaussian beam profile</h2><span class="model">Ideal TEM₀₀</span></div>
+<p class="hint">Uses the live power and spot diameter. The diameter must be the full 1/e² width at the sample plane.</p>
+<div id="beamBody">
+<div id="beamGraph"></div>
+<div class="beamData">
+<div class="beamResults"><div><span>Peak irradiance</span><strong id="peakI"></strong> W/mm²</div><div><span>At cursor</span><strong id="localI"></strong> W/mm²</div></div>
+<label for="offset">Distance from center</label><output id="distance" for="offset"></output>
+<input id="offset" type="range" min="0" max="200" value="100" step="1">
+<div class="ticks"><button data-offset="0">0</button><button data-offset="100">w</button><button data-offset="200">2w</button></div>
+<p id="fraction" class="hint"></p>
+</div></div>
+<p id="beamError" class="hint"></p></section>
 <div id="analysis" class="analysis">
 <section class="panel compareBox">
 <div class="row"><h2>Compare two runs</h2><button id="swap" class="link">Swap</button></div>
@@ -189,7 +272,7 @@ summary{font-size:14px;font-weight:600;color:var(--teal);cursor:pointer}
 </div>
 <section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
 <p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer>OpenLaser v0.2.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+<footer>OpenLaser v0.3.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
@@ -313,14 +396,27 @@ const Laser = (() => {
     }
     return {powers:sorted('power_W'),speeds:sorted('speed_mm_s'),cells};
   }
-  return {inputs,outputs,columns,analyze,readCSV,csv,fmt,stats,MAX_RUNS,
+  // Circular TEM00 profile at a single plane. Diameter is full 1/e² width.
+  function gaussian(power,diameter,offset=0) {
+    if(![power,diameter,offset].every(Number.isFinite)||power<=0||diameter<=0)
+      throw RangeError('Check beam inputs.');
+    const radius=diameter/2;
+    const peak=(power/radius)*(2/Math.PI)/radius;
+    const exponent=-2*(offset/radius)**2;
+    if(!Number.isFinite(peak)||peak<=0||radius===0) throw RangeError('Check beam scale.');
+    const relative=Math.exp(exponent);
+    return {radius,peak,relative,local:peak*relative,contained:-Math.expm1(exponent)};
+  }
+  return {gaussian,inputs,outputs,columns,analyze,readCSV,csv,fmt,stats,MAX_RUNS,
     uncertaintyInputs,uncertaintyOutputs,resistanceStats,compare,heatmap};
 })();
 if(typeof module!=='undefined') module.exports=Laser;
 
 'use strict';
-function makeReport(rows, label, api) {
-  const {fmt}=api;
+function makeReport(rows, label, api, de=false) {
+  const fmt=(n,d=3)=>de?api.fmt(n,d).replace('.',','):api.fmt(n,d);
+  const titleDE=['Versuch','Leistung (W)','Tempo (mm/s)','Spot-Ø (mm)','Spur (mm)','Pulver (g/min)','R (Ω)'];
+  const resultsDE=['Versuch','Strecke (J/mm)','Fläche (J/mm²)','Zeit (s)','Energie (J)','Pulver (mg/mm)','Zufuhr (mg)','Pulver (mg/mm²)'];
   const s=api.resistanceStats(rows);
   const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   function table(titles,keys) {
@@ -328,36 +424,92 @@ function makeReport(rows, label, api) {
       rows.map(row=>'<tr>'+keys.map(k=>'<td>'+ (k==='run'?esc(row[k]):fmt(row[k],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   }
   const lengths=new Set(rows.filter(r=>r.resistance_ohm!==null).map(r=>r.length_mm));
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenLaser • Experiment report</title><style>
+  return `<!doctype html><html lang="${de?'de':'en'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLaser • ${de?'Versuchsbericht':'Experiment report'}</title><style>
 body{font:16px/1.5 system-ui;color:#11243a;margin:5% auto;padding:0 3%;max-width:1100px}b{color:#007067}
 h1{margin:.25em 0;line-height:1.15}h2{font-size:19px;border-top:2px solid #12978a;padding-top:10px}
 table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td,th{text-align:right;border-bottom:1px solid #d5dfe6;padding:6px;overflow-wrap:anywhere;max-width:130px}tr{break-inside:avoid}
 td:first-child,th:first-child{text-align:left}th{background:#edf5f5}h2{break-after:avoid}
 section{overflow-x:auto}@page{size:A4 landscape;margin:12mm}@media print{body{padding:0;margin:0;font-size:12px}section{overflow:visible}table{font-size:11px}}
-</style><body><b>OPENLASER &nbsp; / &nbsp; v0.2.0</b><h1>Deposition experiment report</h1>
-${esc(label)} · ${rows.length} runs · Generated ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC
-<h2>Measured resistance</h2>
-<p>${s.n? `${s.n} ${s.n===1?"reading":"readings"} · Range ${fmt(s.min)}–${fmt(s.max)} Ω · Mean ${fmt(s.mean)} Ω · Sample SD ${fmt(s.sd)} Ω`:'No readings supplied.'}
-${lengths.size>1?'Track lengths differ. Compare resistance only for equivalent geometries.':''}
-Blank readings are excluded. These statistics describe the dataset across settings. Sample SD requires at least two recorded values.</p>
-<h2>Inputs and measurements</h2><section>
-${table(['Run','Power (W)','Speed (mm/s)','Spot Ø (mm)','Track (mm)','Feed (g/min)','R (Ω)'],api.inputs)}</section>
-<h2>Calculated results</h2><section>
-${table(['Run','Line (J/mm)','Area (J/mm²)','Time (s)','Energy (J)','Feed (mg/mm)','Fed (mg)','Feed (mg/mm²)'],['run',...api.outputs])}</section>
-${rows.some(r=>api.uncertaintyInputs.some(k=>r[k]!=null))?`<h2>Standard uncertainties</h2><section>
-${table(['Run','u(P) W','u(v) mm/s','u(d) mm','u(line) J/mm','u(area) J/mm²'],['run',...api.uncertaintyInputs,...api.uncertaintyOutputs])}</section>
-<p>First-order propagation of independent standard uncertainties. Relative line uncertainty is the root sum of squares of u(P)/P and u(v)/v. Area also includes u(d)/d. Blank terms propagate as unknown. These are standard uncertainties, without a coverage multiplier.</p>`:''}
-<h2>Method and limits</h2><p>One constant-speed pass with average incident power P, speed v, spot diameter d, track length L and feed F. Line energy = P/v. Nominal area energy = P/(vd). Time = L/v. Energy = PL/v. Powder supplied per length = 1000F/(60v), multiplied by L for total mass and divided by d for areal feed. Excludes acceleration, pre-feed, losses, overlap and capture efficiency. Resistance is entered, never inferred. Dashes mark missing values. Use the CSV for full precision.</p>
-<p>For offline analysis only. These values do not establish operating limits or predict material outcomes.</p></body></html>`;
+</style><body><b>OPENLASER &nbsp; / &nbsp; v0.3.0</b><h1>${de?'Versuchsbericht zum Laserauftrag':'Deposition experiment report'}</h1>
+${esc(label)} · ${rows.length} ${de?'Versuche · Erstellt am':'runs · Generated'} ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC
+<h2>${de?'Gemessener Widerstand':'Measured resistance'}</h2>
+<p>${de?(s.n?`${s.n} Messwerte · Bereich ${fmt(s.min)}–${fmt(s.max)} Ω · Mittelwert ${fmt(s.mean)} Ω · Standardabweichung ${fmt(s.sd)} Ω`:'Keine Messwerte.'):s.n? `${s.n} ${s.n===1?"reading":"readings"} · Range ${fmt(s.min)}–${fmt(s.max)} Ω · Mean ${fmt(s.mean)} Ω · Sample SD ${fmt(s.sd)} Ω`:'No readings supplied.'}
+${lengths.size>1?de?'Unterschiedliche Spurlängen. Nur gleiche Geometrien vergleichen.':'Track lengths differ. Compare resistance only for equivalent geometries.':''}
+${de?'Leere Messwerte werden ausgelassen. Die Statistik umfasst alle Einstellungen. Eine Stichprobenstandardabweichung setzt mindestens zwei Messungen voraus.':'Blank readings are excluded. These statistics describe the dataset across settings. Sample SD requires at least two recorded values.'}</p>
+<h2>${de?'Eingaben und Messwerte':'Inputs and measurements'}</h2><section>
+${table(de?titleDE:['Run','Power (W)','Speed (mm/s)','Spot Ø (mm)','Track (mm)','Feed (g/min)','R (Ω)'],api.inputs)}</section>
+<h2>${de?'Berechnete Ergebnisse':'Calculated results'}</h2><section>
+${table(de?resultsDE:['Run','Line (J/mm)','Area (J/mm²)','Time (s)','Energy (J)','Feed (mg/mm)','Fed (mg)','Feed (mg/mm²)'],['run',...api.outputs])}</section>
+${rows.some(r=>api.uncertaintyInputs.some(k=>r[k]!=null))?`<h2>${de?'Standardunsicherheiten':'Standard uncertainties'}</h2><section>
+${table(de?['Versuch','u(P) W','u(v) mm/s','u(d) mm','u(Strecke) J/mm','u(Fläche) J/mm²']:['Run','u(P) W','u(v) mm/s','u(d) mm','u(line) J/mm','u(area) J/mm²'],['run',...api.uncertaintyInputs,...api.uncertaintyOutputs])}</section>
+<p>${de?'Linearisierte Fortpflanzung unabhängiger Standardunsicherheiten. Relative Unsicherheit der Streckenenergie aus der Wurzel der Summe der Quadrate von u(P)/P und u(v)/v, bei der Flächenenergie zusätzlich u(d)/d. Fehlende Angaben bleiben unbekannt. Kein Erweiterungsfaktor.':'First-order propagation of independent standard uncertainties. Relative line uncertainty is the root sum of squares of u(P)/P and u(v)/v. Area also includes u(d)/d. Blank terms propagate as unknown. These are standard uncertainties, without a coverage multiplier.'}</p>`:''}
+<h2>${de?'Methode und Grenzen':'Method and limits'}</h2><p>${de?'Eine Spur bei konstanter Geschwindigkeit. P ist die mittlere einfallende Leistung, v die Geschwindigkeit, d der Spotdurchmesser, L die Länge und F der Pulverstrom. Streckenenergie = P/v. Nominelle Flächenenergie = P/(vd). Zeit = L/v. Energie = PL/v. Pulver je Länge = 1000F/(60v). Für die Gesamtmasse mit L multiplizieren, für die Flächendichte durch d teilen. Beschleunigung, Vorlauf, Verluste, Überlappung und Einfangwirkungsgrad bleiben unberücksichtigt. Widerstände sind Messwerte. Striche kennzeichnen fehlende Angaben. Die CSV-Datei enthält die ungerundeten Werte.':'One constant-speed pass with average incident power P, speed v, spot diameter d, track length L and feed F. Line energy = P/v. Nominal area energy = P/(vd). Time = L/v. Energy = PL/v. Powder supplied per length = 1000F/(60v), multiplied by L for total mass and divided by d for areal feed. Excludes acceleration, pre-feed, losses, overlap and capture efficiency. Resistance is entered, never inferred. Dashes mark missing values. Use the CSV for full precision.'}</p>
+<p>${de?'Nur zur Auswertung. Die Werte sind keine Betriebsgrenzwerte und erlauben keine Vorhersage des Materialverhaltens.':'For offline analysis only. These values do not establish operating limits or predict material outcomes.'}</p></body></html>`;
 }
 if(typeof module!=='undefined') module.exports=makeReport;
 
 'use strict';
+// Only interface strings pass through this catalogue. Run IDs and CSV keys are unchanged.
+let de=false;
+const german={
+'Engineering toolkit':'Ingenieurwerkzeuge','Deposition workbench':'Laserauftrag','Beam profile':'Strahlprofil','Analyze runs':'Auswertung','Methods':'Methoden','Dark mode':'Dunkelmodus',
+'Synthetic example':'Simulationsdaten','My experiments':'Meine Versuche','Edited example':'Bearbeitetes Beispiel','Imported data':'Importierte Daten','New dataset':'Neuer Datensatz','Import CSV':'CSV laden','Export':'Exportieren','Run parameters':'Versuchsparameter','Reset':'Zurücksetzen','Cancel edit':'Abbrechen','Add run':'Versuch hinzufügen','Update run':'Änderungen speichern',
+'Run ID':'Versuchs-ID','Laser power':'Laserleistung','Scan speed':'Scangeschwindigkeit','Spot diameter':'Spotdurchmesser','Track length':'Spurlänge','Powder feed':'Pulverstrom','Resistance':'Widerstand','Optional':'Optional','Power (W)':'Leistung (W)','Speed (mm/s)':'Tempo (mm/s)','Diameter (mm)':'Durchmesser (mm)','Unknown':'Unbekannt',
+'Standard uncertainties':'Standardunsicherheiten','Enter independent standard uncertainties in the indicated units. Leave unknowns blank.':'Unabhängige Standardunsicherheiten in den angegebenen Einheiten eingeben. Unbekannte Werte leer lassen.',
+'Live preview':'Vorschau','Editing':'Bearbeiten','Line energy':'Streckenenergie','Area energy':'Flächenenergie','Scan time':'Scandauer','Track energy':'Spurenergie','Powder per length':'Pulver je Länge','Powder supplied':'Pulverzufuhr','Run comparison':'Versuchsvergleich',
+'Resistance vs. line energy':'Widerstand und Streckenenergie','Power vs. scan speed':'Leistung und Scangeschwindigkeit','Powder vs. line energy':'Pulver und Streckenenergie','Chart variables':'Diagrammvariablen',
+'Line energy (J/mm)':'Streckenenergie (J/mm)','Resistance (Ω)':'Widerstand (Ω)','Scan speed (mm/s)':'Scangeschwindigkeit (mm/s)','Powder (mg/mm)':'Pulver (mg/mm)',
+'Compare two runs':'Zwei Versuche vergleichen','Swap':'Tauschen','Baseline':'Referenz','Comparison':'Vergleich','Power × speed':'Leistung × Tempo','Heatmap metric':'Farbskala','Mean resistance':'Mittlerer Widerstand','Resistance SD':'Standardabweichung R',
+'Select a cell for run IDs and statistics. Blank cells have no value for the selected metric. Check geometry, feed and measurement conditions before comparing.':'Zelle auswählen, um Versuchs-IDs und Statistik anzuzeigen. Leere Felder enthalten keinen Wert. Vor dem Vergleich Geometrie, Pulverstrom und Messbedingungen prüfen.',
+'Experiment log':'Versuchsprotokoll','Load example':'Beispiel laden','Power':'Leistung','Speed':'Tempo','Spot Ø':'Spot-Ø','Track':'Spur','Feed':'Pulverstrom','Actions':'Aktionen','Edit':'Ändern','Remove':'Löschen','Close':'Schließen',
+'OpenLaser v0.3.0 · Single-pass analysis only.':'OpenLaser v0.3.0 · Nur für Einzelspuren.','Runs stay in this tab. Export before closing or reloading.':'Versuche bleiben in diesem Tab. Vor dem Schließen oder Neuladen exportieren.',
+'Gaussian beam profile':'Gaußsches Strahlprofil','Ideal TEM₀₀':'Ideales TEM₀₀-Profil','Uses the live power and spot diameter. The diameter must be the full 1/e² width at the sample plane.':'Das Profil nutzt die aktuelle Leistung und den Spotdurchmesser. Der Durchmesser muss der vollen 1/e²-Breite an der Probe entsprechen.',
+'Peak irradiance':'Spitzenbestrahlungsstärke','At cursor':'Am Messpunkt','Distance from center':'Abstand zur Mitte','Enter valid run parameters to see the profile.':'Für das Profil gültige Werte eingeben.',
+'Normalized beam cross-section and radial power circle':'Normiertes Strahlprofil und Kreis mit gewähltem Radius',
+'Schematic of a laser spot on a substrate with powder feed':'Laserfleck auf einem Substrat mit Pulverzufuhr',
+'Save at least two runs to compare them.':'Mindestens zwei Versuche für den Vergleich speichern.','Choose two different runs.':'Zwei unterschiedliche Versuche auswählen.',
+'Spot Ø (mm)':'Spot-Ø (mm)','Track (mm)':'Spur (mm)','Feed (g/min)':'Pulver (g/min)','Line (J/mm)':'Strecke (J/mm)','Area (J/mm²)':'Fläche (J/mm²)','Supplied (mg)':'Zufuhr (mg)','u(line) (J/mm)':'u(Strecke) (J/mm)','u(area) (J/mm²)':'u(Fläche) (J/mm²)',
+'Power (W) down the rows · Scan speed (mm/s) across':'Zeilen: Leistung (W) · Spalten: Scangeschwindigkeit (mm/s)',
+'Save a run to see its power and speed.':'Einen Versuch speichern, um Leistung und Geschwindigkeit zu sehen.',
+'SD needs at least two readings at the same power and speed.':'Die Standardabweichung erfordert zwei Messungen bei gleicher Leistung und Geschwindigkeit.',
+'No resistance readings supplied.':'Keine Widerstandswerte eingegeben.','Sparse dataset · showing recorded pairs only':'Dünn besetzter Datensatz · nur erfasste Kombinationen',
+'Mixed feed, track length or diameter. Interpret the spread with care.':'Pulverstrom, Spurlänge oder Durchmesser variieren. Streuung vorsichtig interpretieren.',
+'No measured resistance values yet.':'Noch keine Widerstandswerte erfasst.',
+'Discard draft?':'Entwurf verwerfen?','Opening this run will replace the current input values.':'Beim Öffnen werden die aktuellen Eingaben ersetzt.','Edit run':'Versuch bearbeiten','Cancel':'Abbrechen',
+'This removes the run from the current log.':'Dieser Versuch wird aus dem Protokoll entfernt.','Remove run':'Versuch löschen',
+'Replace current dataset?':'Aktuellen Datensatz ersetzen?','Replace dataset':'Datensatz ersetzen','This will replace all saved runs and the current draft. Export first if you need to keep them.':'Alle gespeicherten Versuche und der Entwurf werden ersetzt. Zum Aufbewahren zuerst exportieren.',
+'That ID is in use. Choose another or edit the existing run.':'Diese ID ist vergeben. Andere ID wählen oder Versuch bearbeiten.',
+'Dataset full. Export before starting a new one.':'Datensatz voll. Vor einem neuen Datensatz exportieren.',
+'Export results':'Ergebnisse exportieren','Calculation methods':'Berechnungsmethoden',
+'File exceeds 2 MB.':'Die Datei ist größer als 2 MB.','Check column names. Start with the CSV template.':'Spaltennamen anhand der CSV-Vorlage prüfen.',
+'Add at least one data row.':'Mindestens eine Datenzeile ergänzen.','Unexpected column count.':'Unerwartete Spaltenanzahl.',
+'Limit is 1000 runs per dataset.':'Höchstens 1000 Versuche pro Datensatz.',
+'Run ID must start with a letter or digit. Use up to 40 letters, digits, spaces or . _ ( ) -':'ID mit Buchstabe oder Ziffer beginnen. Maximal 40 Buchstaben, Ziffern, Leerzeichen oder . _ ( ) -',
+'Result outside numeric range. Check units.':'Ergebnis außerhalb des Zahlenbereichs. Einheiten prüfen.','Uncertainty outside numeric range.':'Unsicherheit außerhalb des Zahlenbereichs.'
+};
+function tr(text){return de && Object.hasOwn(german,text)?german[text]:text}
+function validationText(message){
+  if(!de) return message;
+  const line=message.match(/^Line (\d+): (.*)$/);
+  if(line) return 'Zeile '+line[1]+': '+validationText(line[2]);
+  if(message.startsWith('Duplicate run ID ')) return 'Doppelte Versuchs-ID '+message.slice(17);
+  return tr(message).replace(' must be positive.',' muss positiv sein.').replace(' must be zero or positive, or left blank.',' muss mindestens null oder leer sein.');
+}
+const methodDE=`<p>Modell einer Einzelspur bei konstanter Geschwindigkeit. P bezeichnet die mittlere einfallende Leistung (W), v die Geschwindigkeit (mm/s), d den Spotdurchmesser an der Probe (mm), L die Spurlänge (mm) und F den Pulverstrom (g/min).</p>
+<ul><li>Streckenenergie = P / v</li><li>Nominelle Flächenenergie = P / (v × d)</li><li>Scandauer = L / v</li><li>Spurenergie = P × L / v</li><li>Pulver je Länge = 1000 × F / (60 × v)</li><li>Zugeführtes Pulver = Pulver je Länge × L</li></ul>
+<p>Absorption, Vorlauf und Einfangwirkungsgrad bleiben unberücksichtigt. Den gemessenen Widerstand nur bei vergleichbarer Geometrie und identischen Messbedingungen vergleichen.</p>
+<p>Für die Stichprobenstandardabweichung wird durch n − 1 geteilt. Das Protokoll fasst alle Einstellungen zusammen. Die Farbkarte gruppiert identische Leistungs- und Geschwindigkeitswerte ohne Interpolation. Für die Streuung sind mindestens zwei Messungen erforderlich.</p>
+<p>Unabhängige Standardunsicherheiten werden linearisiert fortgepflanzt. Die relative Unsicherheit der Streckenenergie ist die Wurzel der Summe der Quadrate von u(P)/P und u(v)/v. Für die Flächenenergie kommt das Quadrat von u(d)/d hinzu. Unbekannte Werte leer lassen. Korrelationen und weitere systematische Effekte werden nicht erfasst.</p>
+<p>Ideales Gaußprofil mit w = d/2 und I(r) = 2P/(πw²) × exp(−2r²/w²). Es gilt nur für einen kreisförmigen Strahl in der Probenebene.</p>
+<p>Alle Beispieldaten sind synthetisch. Vor der Eingabe eigener Daten einen neuen Datensatz anlegen. Die Ergebnisse sind keine Betriebsgrenzwerte.</p><p><a href="https://doi.org/10.3791/56966" rel="noopener noreferrer" target="_blank">Quelle zu Energie- und Pulverdichte</a></p>`;
+
+'use strict';
 const sample="run,power_W,speed_mm_s,diameter_mm,length_mm,feed_g_min,resistance_ohm\nA01,8,25,0.8,100,0.3,124\nA02,9,25,0.8,100,0.3,108\nA03,10,25,0.8,100,0.3,93\nA04,11,25,0.8,100,0.3,88\nA05,12,25,0.8,100,0.3,79\nA06,13,25,0.8,100,0.3,82\nB01,8,20,0.8,100,0.3,98\nB02,9,20,0.8,100,0.3,85\nB03,10,20,0.8,100,0.3,76\nB04,11,20,0.8,100,0.3,81\nB05,12,20,0.8,100,0.3,94\nB06,13,20,0.8,100,0.3,116\n";
 const $=id=>document.getElementById(id);
-const {inputs,uncertaintyInputs,analyze,readCSV,fmt,csv,MAX_RUNS}=Laser;
+const {inputs,uncertaintyInputs,analyze,readCSV,csv,MAX_RUNS}=Laser;
+const fmt=(n,d=3)=>de?Laser.fmt(n,d).replace('.',','):Laser.fmt(n,d);
 const fields=[
   ['Run ID',''],['Laser power','W'],['Scan speed','mm/s'],['Spot diameter','mm'],
   ['Track length','mm'],['Powder feed','g/min'],['Resistance','Ω']
@@ -375,13 +527,13 @@ const entryKeys=[...inputs,...uncertaintyInputs];
 $('uInputs').innerHTML=uncertaintyInputs.map((key,i)=>
   `<label>${uLabels[i]}<input id="${key}" inputmode="decimal" autocomplete="off" placeholder="Unknown"></label>`).join('');
 function show(title,html) {
-  $('modalHeading').textContent=title;
+  $('modalHeading').textContent=tr(title);
   $('content').innerHTML=html;
   if(!dialog.open) dialog.showModal();
 }
 $('close').onclick=()=>dialog.close();
 function confirmAction(title,msg,button,fn) {
-  show(title,'<p>'+msg+'</p><button id="proceed" class="wide primary">'+button+'</button><button id="cancel" class="wide">Cancel</button>');
+  show(title,'<p>'+tr(msg)+'</p><button id="proceed" class="wide primary">'+tr(button)+'</button><button id="cancel" class="wide">'+tr("Cancel")+'</button>');
   $('proceed').onclick=()=>{dialog.close();fn()};
   $('cancel').onclick=()=>dialog.close();
   $('cancel').focus();
@@ -408,9 +560,12 @@ function loadForm(row=null) {
   entryKeys.forEach(k=>$(k).value=base[k]??'');
   $('uncertainties').open=uncertaintyInputs.some(k=>base[k]!=null);
   dirty=false;
-  $('reset').textContent=editing?'Cancel edit':'Reset';
-  $('save').innerHTML=editing?'Update run':'<svg><use href="#plus"/></svg>Add run';
+  formButtons();
   update();
+}
+function formButtons(){
+  $('reset').textContent=tr(editing?'Cancel edit':'Reset');
+  $('save').innerHTML=editing?tr('Update run'):'<svg><use href="#plus"/></svg>'+tr('Add run');
 }
 function update() {
   let message='';
@@ -419,18 +574,18 @@ function update() {
     draft=analyze(Object.fromEntries(entryKeys.map((k,i)=>[k,i?$(k).value.replace(',','.') : $(k).value])));
     if(rows.some(r=>r!==editing&&r.run===draft.run)) message='That ID is in use. Choose another or edit the existing run.';
     if(!editing && rows.length>=MAX_RUNS) message='Dataset full. Export before starting a new one.';
-  } catch(e) {message=e.message;uncertaintyInputs.forEach((k,i)=>message=message.replace(k,uLabels[i]+' uncertainty'));fields.forEach(([label],i)=>message=message.replace(inputs[i],label))}
+  } catch(e) {message=validationText(e.message);uncertaintyInputs.forEach((k,i)=>message=message.replace(k,tr(uLabels[i])+(de?' Unsicherheit':' uncertainty')));fields.forEach(([label],i)=>message=message.replace(inputs[i],tr(label)))}
   $('save').disabled=!!message;
-  $('validation').textContent=dirty?message:'';
-  $('active').textContent=(editing?'Editing':'Live preview')+(draft?' · '+draft.run:'');
+  $('validation').textContent=dirty?tr(message):'';
+  $('active').textContent=tr(editing?'Editing':'Live preview')+(draft?' · '+draft.run:'');
   const metrics={line:'line_J_mm',area:'area_J_mm2',time:'time_s',energy:'energy_J',feed:'feed_mg_mm',mass:'feed_mg'};
   for(const [el,key] of Object.entries(metrics)) $(el).textContent=fmt(draft?.[key]);
-  $('uPreview').textContent='u(line) '+fmt(draft?.u_line_J_mm,5)+' J/mm · u(area) '+fmt(draft?.u_area_J_mm2,5)+' J/mm²';
+  $('uPreview').textContent=(de?'u(Strecke) ':'u(line) ')+fmt(draft?.u_line_J_mm,5)+(de?' J/mm · u(Fläche) ':' J/mm · u(area) ')+fmt(draft?.u_area_J_mm2,5)+' J/mm²';
   $('svgPower').textContent=fmt(draft?.power_W)+' W';
   $('svgSpeed').textContent=fmt(draft?.speed_mm_s)+' mm/s';
   $('particles').innerHTML=draft?.feed_g_min?Array.from({length:42},(_,i)=>
     '<circle cx="'+(131+i*1.78)+'" cy="'+(91+i*1.25+Math.sin(i*37)*(4+i*.12))+'" r="'+(i%3*.45+.65)+'"/>').join(''):'';
-  draw();
+  draw();renderBeam();
 }
 $('settings').oninput=()=>{dirty=true;update()};
 $('settings').onsubmit=e=>{
@@ -441,7 +596,7 @@ $('settings').onsubmit=e=>{
   if(dataset==='Synthetic example') dataset='Edited example';
   render();loadForm();
   entryKeys.forEach((k,i)=>{if(i && i<6) $(k).value=saved[k]??''});
-  update();flash(saved.run+' saved to the experiment log');
+  update();flash(saved.run+(de?' im Protokoll gespeichert':' saved to the experiment log'));
 };
 $('reset').onclick=()=>loadForm();
 
@@ -451,15 +606,15 @@ const views=[
  ['line_J_mm','feed_mg_mm','Line energy (J/mm)','Powder (mg/mm)']
 ];
 function draw(){
-  const [x,y,xName,yName]=views[$('plotType').selectedIndex];
+  const [x,y,xName,yName]=views[$('plotType').selectedIndex].map(tr);
   const points=rows.filter(r=>r[x]!=null&&r[y]!=null);
   const el=$('graph'),w=Math.max(265,el.clientWidth),h=w<450?225:205;
   const preview=draft&&draft[y]!=null&&draft[x]!=null&&dirty;
   const all=preview?points.concat(draft):points;
-  $('caption').textContent=points.length+' saved points'+(preview?' · Orange ring shows unsaved inputs':'')+
-    (points.length<rows.length?' · Missing values omitted':'');
+  $('caption').textContent=points.length+(de?' gespeicherte Punkte':' saved points')+(preview?(de?' · Oranger Ring für ungespeicherte Eingaben':' · Orange ring shows unsaved inputs'):'')+
+    (points.length<rows.length?(de?' · Fehlende Werte ausgelassen':' · Missing values omitted'):'');
   if(!all.length) {
-    el.innerHTML='<p>Add a run with '+(y==='resistance_ohm'?'measured resistance':y==='feed_mg_mm'?'a powder feed value':'power and speed')+' to see it here.</p>';return;
+    el.innerHTML=de?'<p>Für das Diagramm einen Versuch mit den passenden Messwerten speichern.</p>':'<p>Add a run with '+(y==='resistance_ohm'?'measured resistance':y==='feed_mg_mm'?'a powder feed value':'power and speed')+' to see it here.</p>';return;
   }
   const axes=(key,start,end,ticks)=>{
     const data=all.map(r=>r[key]),low=Math.min(...data),hi=Math.max(...data);
@@ -486,14 +641,14 @@ function draw(){
   for(const [v,label] of Y.labels) marks+=`<path d="M${left} ${v}H${right}" stroke="#dce5eb" stroke-dasharray="4 4"/><text x="${left-9}" y="${v+4}" text-anchor="end">${label}</text>`;
   for(const [v,label] of X.labels) marks+=`<text x="${v}" y="${bottom+19}">${label}</text>`;
   const dot=(r,i)=>`<circle cx="${X.map(r[x])}" cy="${Y.map(r[y])}" r="${i===points.length?8:5.8}" fill="${i===points.length?'none':'#00897c'}" stroke="${i===points.length?'#e46527':'white'}" stroke-width="2" data-point="${i}"><title>${r.run} · ${fmt(r[x])}, ${fmt(r[y])}</title></circle>`;
-  el.innerHTML=`<svg role="img" aria-label="${yName} against ${xName}. Values in the experiment log." viewBox="0 0 ${w} ${h}" font-size="12" fill="#54697c" text-anchor="middle">${marks}
+  el.innerHTML=`<svg role="img" aria-label="${yName} / ${xName}. ${de?'Werte im Versuchsprotokoll.':'Values in the experiment log.'}" viewBox="0 0 ${w} ${h}" font-size="12" fill="#54697c" text-anchor="middle">${marks}
   <text x="${(left+right)/2}" y="${h-4}" font-size="13">${xName}</text>
   <text transform="translate(12 ${(top+bottom)/2}) rotate(-90)" font-size="13">${yName}</text>${all.map(dot).join('')}</svg>`;
   el.querySelectorAll('circle').forEach((circle,i)=>{
     const r=all[i];
     circle.style.cursor='pointer';
     circle.onpointerenter=circle.onclick=()=>{
-      $('caption').textContent=(i===points.length?'Preview · ':'')+r.run+' · '+xName+' '+fmt(r[x])+' · '+yName+' '+fmt(r[y]);
+      $('caption').textContent=(i===points.length?(de?'Vorschau · ':'Preview · '):'')+r.run+' · '+xName+' '+fmt(r[x])+' · '+yName+' '+fmt(r[y]);
     };
   });
 }
@@ -502,14 +657,14 @@ new ResizeObserver(draw).observe($('graph'));
 
 function render() {
   refreshAnalysis();
-  $('dataset').textContent=dataset;
-  $('count').textContent=rows.length+' saved run'+(rows.length===1?'':'s');
+  $('dataset').textContent=tr(dataset);
+  $('count').textContent=rows.length+(de?(rows.length===1?' gespeicherter Versuch':' gespeicherte Versuche'):' saved run'+(rows.length===1?'':'s'));
   const s=Laser.resistanceStats(rows);
-  $('summary').textContent=s.n?s.n+(s.n===1?' resistance reading':' resistance readings')+' · Mean '+fmt(s.mean)+' Ω · Sample SD '+fmt(s.sd)+' Ω · Range '+fmt(s.min)+'–'+fmt(s.max)+' Ω'+
+  $('summary').textContent=s.n?de?s.n+' Widerstandsmessung'+(s.n===1?'':'en')+' · Mittelwert '+fmt(s.mean)+' Ω · Standardabweichung '+fmt(s.sd)+' Ω · Bereich '+fmt(s.min)+'–'+fmt(s.max)+' Ω'+(new Set(rows.filter(r=>r.resistance_ohm!=null).map(r=>r.length_mm)).size>1?' · Spurlängen unterschiedlich. Geometrie prüfen.':''):s.n+(s.n===1?' resistance reading':' resistance readings')+' · Mean '+fmt(s.mean)+' Ω · Sample SD '+fmt(s.sd)+' Ω · Range '+fmt(s.min)+'–'+fmt(s.max)+' Ω'+
     (new Set(rows.filter(r=>r.resistance_ohm!=null).map(r=>r.length_mm)).size>1?' · Track lengths differ. Compare like geometries only.':'')
-    :'No measured resistance values yet.';
+    :tr('No measured resistance values yet.');
   $('rows').innerHTML=rows.map((r,i)=>`<tr><td><b>${r.run}</b></td>${[...inputs.slice(1,6),'line_J_mm','area_J_mm2','resistance_ohm'].map(k=>'<td>'+fmt(r[k])+'</td>').join('')}
-  <td><button class="link" data-edit="${i}" aria-label="Edit ${r.run}">Edit</button><button class="link remove" data-remove="${i}" aria-label="Remove ${r.run}">Remove</button></td></tr>`).join('');
+  <td><button class="link" data-edit="${i}" aria-label="${tr('Edit')} ${r.run}">${tr('Edit')}</button><button class="link remove" data-remove="${i}" aria-label="${tr('Remove')} ${r.run}">${tr('Remove')}</button></td></tr>`).join('');
   $('export').disabled=!rows.length;
 }
 $('rows').onclick=e=>{
@@ -518,21 +673,21 @@ $('rows').onclick=e=>{
     const start=()=>{loadForm(rows[+edit]);$('settings').scrollIntoView({block:'center'});$('run').focus({preventScroll:true})};
     if(dirty) confirmAction('Discard draft?','Opening this run will replace the current input values.','Edit run',start);else start();
   }
-  if(remove!=null) confirmAction('Remove '+rows[+remove].run+'?','This removes the run from the current log.','Remove run',()=>{
+  if(remove!=null) confirmAction(de?rows[+remove].run+' löschen?':'Remove '+rows[+remove].run+'?','This removes the run from the current log.','Remove run',()=>{
     unsaved=true;const [removed]=rows.splice(+remove,1);
     if(dataset==='Synthetic example') dataset='Edited example';
     render();if(removed===editing||!dirty&&!editing) loadForm();else update();
   });
 };
 function replaceData(newRows,name) {
-  function apply(){unsaved=false;rows=newRows;dataset=name;render();loadForm();flash(name+' loaded')}
+  function apply(){unsaved=false;rows=newRows;dataset=name;render();loadForm();flash(tr(name)+(de?' geladen':' loaded'))}
   if(rows.length||dirty) confirmAction('Replace current dataset?', 'This will replace all saved runs and the current draft. Export first if you need to keep them.', 'Replace dataset', apply);
   else {dialog.close();apply()}
 }
 $('newTop').onclick=$('clear').onclick=()=>replaceData([],'My experiments');
 $('example').onclick=()=>replaceData(readCSV(sample),'Synthetic example');
 $('import').onclick=()=>{
-  show('Import CSV','<p>Import up to 1,000 runs (2 MB). Use the template headers. Feed and resistance can be blank. Semicolons with decimal commas are supported.</p><button class="wide" id="template">Download CSV template</button><p><label>Choose a CSV file<input id="file" type="file" accept=".csv,text/csv"></label></p><p class="error" role="alert" id="issue"></p>');
+  show('Import CSV',de?'<p>Bis zu 1.000 Versuche (2 MB). Die Kopfzeile der Vorlage verwenden. Pulverstrom und Widerstand dürfen leer bleiben. Semikolon und Dezimalkomma werden unterstützt.</p><button class="wide" id="template">CSV-Vorlage herunterladen</button><p><label>CSV-Datei auswählen<input id="file" type="file" accept=".csv,text/csv"></label></p><p class="error" role="alert" id="issue"></p>':'<p>Import up to 1,000 runs (2 MB). Use the template headers. Feed and resistance can be blank. Semicolons with decimal commas are supported.</p><button class="wide" id="template">Download CSV template</button><p><label>Choose a CSV file<input id="file" type="file" accept=".csv,text/csv"></label></p><p class="error" role="alert" id="issue"></p>');
   $('template').onclick=()=>download('openlaser-template.csv',entryKeys.join(',')+'\r\n','text/csv');
   const file=$('file');
   file.onchange=async()=>{
@@ -541,20 +696,21 @@ $('import').onclick=()=>{
       if(f.size>2000000) throw Error('File exceeds 2 MB.');
       const imported=readCSV(await f.text());
       if(dialog.open && $('file')===file) replaceData(imported,'Imported data');
-    }catch(e){if($('file')===file){$('issue').textContent=e.message;file.value=''}}
+    }catch(e){if($('file')===file){$('issue').textContent=validationText(e.message);file.value=''}}
   };
 };
 $('export').onclick=()=>{
-  show('Export results','<p>Includes all '+rows.length+' saved runs. '+(dirty?'Unsaved inputs are excluded. ':'')+'Open the HTML report and choose Print → Save as PDF for a PDF copy.</p><button id="outCSV" class="primary wide">Download results CSV</button><button id="outReport" class="wide">Download HTML report</button>');
+  show('Export results',de?'<p>Gespeicherte Versuche: '+rows.length+'. Entwürfe werden ausgelassen. Für eine PDF-Datei den HTML-Bericht öffnen und Drucken → Als PDF speichern wählen.</p><button id="outCSV" class="primary wide">Ergebnisse als CSV</button><button id="outReport" class="wide">HTML-Bericht herunterladen</button>':'<p>Includes all '+rows.length+' saved runs. '+(dirty?'Unsaved inputs are excluded. ':'')+'Open the HTML report and choose Print → Save as PDF for a PDF copy.</p><button id="outCSV" class="primary wide">Download results CSV</button><button id="outReport" class="wide">Download HTML report</button>');
   $('outCSV').onclick=()=>{download('openlaser-results.csv',csv(rows),'text/csv');unsaved=false};
-  $('outReport').onclick=()=>download('openlaser-report.html',makeReport(rows,dataset,Laser),'text/html');
+  $('outReport').onclick=()=>download('openlaser-report.html',makeReport(rows,tr(dataset),Laser,de),'text/html');
 };
 $('methods').onclick=()=>{
-  show('Calculation methods',`<p>OpenLaser models one constant-speed pass. Use average incident power P (W), speed v (mm/s), spot diameter d at the work surface (mm), track length L (mm) and powder flow F (g/min).</p>
+  show('Calculation methods',de?methodDE:`<p>OpenLaser models one constant-speed pass. Use average incident power P (W), speed v (mm/s), spot diameter d at the work surface (mm), track length L (mm) and powder flow F (g/min).</p>
   <ul><li>Line energy = P / v</li><li>Nominal area energy = P / (v × d)</li><li>Scan time = L / v</li><li>Track energy = P × L / v</li><li>Powder per length = 1000 × F / (60 × v)</li><li>Powder supplied = powder per length × L</li></ul>
   <p>Energy values exclude absorption and beam profile. Supplied mass excludes pre-feed and does not measure captured mass. Resistance is a measurement in ohms. Compare tracks of matching geometry and measurement conditions.</p>
   <p>Sample SD measures spread using n − 1. The log pools different settings. The map groups exact power and speed pairs, without interpolation. Its SD needs two or more readings per cell. A group can still contain different materials or geometries.</p>
   <p>Energy uncertainties use first-order propagation for independent inputs. Relative line uncertainty is the root sum of squares of u(P)/P and u(v)/v. Area adds u(d)/d in quadrature. Leave missing inputs blank. These estimates omit correlation and systematic effects outside the model.</p>
+  <p>The circular Gaussian uses w = d/2 and I(r) = 2P/(πw²) × exp(−2r²/w²) in the sample plane.</p>
   <p>Example values are synthetic. Select <b>New dataset</b> before entering real data. The diagram is schematic. Never use these results as operating limits.</p>
   <p><a href="https://doi.org/10.3791/56966" rel="noopener noreferrer" target="_blank">Reference for area energy and powder density</a></p>`);
 };
@@ -572,18 +728,18 @@ function renderPair(){
   $('swap').disabled=!valid;
   $('pairNote').textContent='';
   if(!valid) {
-    $('pairTable').textContent=rows.length<2?'Save at least two runs to compare them.':'Choose two different runs.';
+    $('pairTable').textContent=rows.length<2?tr('Save at least two runs to compare them.'):tr('Choose two different runs.');
     return;
   }
   const signed=(n,precision=4)=>(n>0?'+':'')+fmt(n,precision);
   const body=metricsToCompare.map(([key,title])=>{
     const {left,right,delta,percent}=Laser.compare(a,b,key);
     if(key.startsWith('u_')&&left==null&&right==null) return '';
-    return '<tr><td>'+title+'</td><td>'+fmt(left,4)+'</td><td>'+fmt(right,4)+'</td><td>'+
+    return '<tr><td>'+tr(title)+'</td><td>'+fmt(left,4)+'</td><td>'+fmt(right,4)+'</td><td>'+
       signed(delta)+'</td><td>'+(Number.isFinite(percent)?signed(percent,2)+'%':'—')+'</td></tr>';
   }).join('');
-  $('pairTable').innerHTML='<table><thead><tr><th>Quantity</th><th>'+a.run+'</th><th>'+b.run+'</th><th>Δ</th><th>Δ %</th></tr></thead><tbody>'+body+'</tbody></table>';
-  $('pairNote').textContent='Δ is comparison minus baseline. Percent change needs a nonzero baseline.'+
+  $('pairTable').innerHTML='<table><thead><tr><th>'+ (de?'Größe':'Quantity') +'</th><th>'+a.run+'</th><th>'+b.run+'</th><th>Δ</th><th>Δ %</th></tr></thead><tbody>'+body+'</tbody></table>';
+  $('pairNote').textContent=de?'Δ = Vergleich minus Referenz. Für Prozentwerte muss die Referenz ungleich null sein.'+(a.length_mm!==b.length_mm?' Unterschiedliche Spurlängen. Messabstand prüfen.':''):'Δ is comparison minus baseline. Percent change needs a nonzero baseline.'+
     (a.length_mm!==b.length_mm?' Track lengths differ. Check the probe spacing before comparing resistance.':'');
 }
 $('leftRun').onchange=$('rightRun').onchange=renderPair;
@@ -600,13 +756,13 @@ function describeCell(key){
   area.textContent='';
   if(!cell) return;
   const title=document.createElement('b');
-  title.textContent=cell.power+' W · '+cell.speed+' mm/s';
+  title.textContent=fmt(cell.power,8)+' W · '+fmt(cell.speed,8)+' mm/s';
   const readout=document.createElement('div');
-  readout.textContent=cell.n+(cell.n===1?' reading':' readings')+' · Mean '+fmt(cell.mean)+' Ω · Sample SD '+fmt(cell.sd)+' Ω';
+  readout.textContent=de?cell.n+' Messwert'+(cell.n===1?'':'e')+' · Mittelwert '+fmt(cell.mean)+' Ω · Standardabweichung '+fmt(cell.sd)+' Ω':cell.n+(cell.n===1?' reading':' readings')+' · Mean '+fmt(cell.mean)+' Ω · Sample SD '+fmt(cell.sd)+' Ω';
   const ids=document.createElement('div');
   ids.textContent=cell.ids.join(', ');
   area.append(title,readout,ids);
-  if(cell.mixed) area.append('Mixed feed, track length or diameter. Interpret the spread with care.');
+  if(cell.mixed) area.append(tr('Mixed feed, track length or diameter. Interpret the spread with care.'));
   $('heat').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.pair===key)));
 }
 function renderHeat(){
@@ -614,16 +770,16 @@ function renderHeat(){
   const metric=$('colorBy').value;
   const unit=metric==='line'?'J/mm':'Ω';
   const display=$('heat');
-  $('mapLabel').textContent='Power (W) down the rows · Scan speed (mm/s) across';
+  $('mapLabel').textContent=tr('Power (W) down the rows · Scan speed (mm/s) across');
   $('scale').textContent='';
   $('cellDetail').textContent='';
-  if(!cells.size){display.textContent='Save a run to see its power and speed.';return}
+  if(!cells.size){display.textContent=tr('Save a run to see its power and speed.');return}
   const values=[...cells.values()].map(c=>c[metric]).filter(Number.isFinite);
   const lo=Math.min(...values),hi=Math.max(...values);
   if(values.length) {
     $('scale').innerHTML=lo===hi?fmt(lo)+' '+unit:
       fmt(lo)+' '+unit+'<span class="ramp"></span>'+fmt(hi)+' '+unit;
-  } else $('scale').textContent=metric==='sd'?'SD needs at least two readings at the same power and speed.':'No resistance readings supplied.';
+  } else $('scale').textContent=metric==='sd'?tr('SD needs at least two readings at the same power and speed.'):tr('No resistance readings supplied.');
   function tile(p,v) {
     const key=p+'|'+v;
     const c=cells.get(key);
@@ -635,7 +791,7 @@ function renderHeat(){
   }
   // With many distinct settings, avoid allocating up to a million empty cells.
   if(powers.length*speeds.length>2500) {
-    $('mapLabel').textContent='Sparse dataset · showing recorded pairs only';
+    $('mapLabel').textContent=tr('Sparse dataset · showing recorded pairs only');
     display.innerHTML='<table><thead><tr><th>W</th><th>mm/s</th><th>'+unit+'</th></tr></thead><tbody>'+
       [...cells.values()].map(c=>'<tr><td>'+c.power+'</td><td>'+c.speed+'</td>'+tile(c.power,c.speed)+'</tr>').join('')+'</tbody></table>';
   } else {
@@ -662,5 +818,76 @@ function refreshAnalysis(){
   mapData=Laser.heatmap(rows);
   renderHeat();
 }
+function renderBeam(){
+  const slider=$('offset'), ratio=Number(slider.value)/100;
+  let profile;
+  try {
+    if(draft) profile=Laser.gaussian(draft.power_W,draft.diameter_mm,ratio*draft.diameter_mm/2);
+  } catch { /* Display a local error without clearing the experiment. */ }
+  $('beamBody').hidden=!profile;
+  $('beamError').textContent=profile?'':tr('Enter valid run parameters to see the profile.');
+  if(!profile) return;
+  const {radius,peak,relative,local,contained}=profile;
+  const distance=fmt(radius*ratio,4)+' mm';
+  $('distance').textContent=distance;
+  slider.setAttribute('aria-valuetext',distance);
+  $('peakI').textContent=fmt(peak);
+  $('localI').textContent=fmt(local);
+  $('fraction').textContent=de?
+    'Bei diesem Radius beträgt die Bestrahlungsstärke '+fmt(100*relative,2)+' % des Maximums. Innerhalb des Kreises liegen '+fmt(100*contained,2)+' % der Leistung.':
+    'At this radius, irradiance is '+fmt(100*relative,2)+'% of peak. The circle contains '+fmt(100*contained,2)+'% of the power.';
+  const graph=$('beamGraph');
+  const stops=Array.from({length:61},(_,i)=>'<stop offset="'+i/60+'" stop-color="#ff923d" stop-opacity="'+Math.exp(-8*(i/60)**2)+'"/>').join('');
+  const curve=Array.from({length:161},(_,i)=>(i?'L':'M')+(236+i*2)+' '+(184-148*Math.exp(-2*((i-80)/40)**2)).toFixed(3)).join('');
+  const x=396+ratio*80,y=184-148*relative;
+  graph.innerHTML=`<svg role="img" aria-label="${tr('Normalized beam cross-section and radial power circle')}" viewBox="0 0 580 226">
+    <defs><radialGradient id="spot">${stops}</radialGradient></defs>
+    <circle cx="109" cy="111" r="96" fill="url(#spot)"/>
+    <circle cx="109" cy="111" r="48" stroke="#90b5c8" fill="none" stroke-dasharray="3 4"/>
+    <circle cx="109" cy="111" r="${ratio*48}" stroke="#78e4d6" fill="none" stroke-width="2"/>
+    <circle cx="${109+ratio*48}" cy="111" r="4" fill="white"/>
+    <path d="M236 36H556M236 110H556M236 184H556M316 36V184M476 36V184" fill="none" stroke="#52758b" stroke-dasharray="4 5"/>
+    <path d="${curve}L556 184H236Z" fill="#5edbc9" fill-opacity="0.11"/>
+    <path d="${curve}" stroke="#72e4d3" fill="none" stroke-width="3"/>
+    <path d="M${x} 184V${y}H236" stroke="#ffa966" stroke-width="2" fill="none"/>
+    <circle cx="${x}" cy="${y}" r="5" fill="#fff1d2"/>
+    <g fill="#e1eff5" font-size="16" text-anchor="middle">
+    <text x="238" y="24">I/I₀</text><text x="213" y="42">1</text><text x="213" y="189">0</text>
+    <text x="236" y="210">−2w</text><text x="316" y="210">−w</text><text x="396" y="210">0</text>
+    <text x="476" y="210">w</text><text x="556" y="210">2w</text></g></svg>`;
+}
+$('offset').oninput=renderBeam;
+document.querySelectorAll('[data-offset]').forEach(button=>button.onclick=()=>{
+  $('offset').value=button.dataset.offset;renderBeam();
+});
+
+// Capture static interface text once, before inserting any user data.
+const localized=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+  const node=walker.currentNode,text=node.data.trim();
+  if(Object.hasOwn(german,text)) localized.push(()=>{node.data=tr(text)});
+}
+document.querySelectorAll('[aria-label],[placeholder]').forEach(node=>{
+  for(const key of ['aria-label','placeholder']){
+    const value=node.getAttribute(key);
+    if(value) localized.push(()=>node.setAttribute(key,tr(value)));
+  }
+});
+function language(next){
+  de=next;
+  document.documentElement.lang=de?'de':'en';
+  document.title=de?'OpenLaser · Laserauftrag':'OpenLaser · Deposition workbench';
+  localized.forEach(apply=>apply());
+  $('lang').textContent=de?'English':'Deutsch';
+  $('lang').lang=de?'en':'de';
+  formButtons();
+  render();update();
+}
+$('lang').onclick=()=>language(!de);
+$('theme').onclick=()=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  $('theme').setAttribute('aria-pressed',String(dark));
+};
 render();loadForm();
 </script></body></html>

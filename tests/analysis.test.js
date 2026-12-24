@@ -136,3 +136,34 @@ test('report includes standard uncertainties when supplied',()=>{
   const html=report([calc({u_power_W:.36,u_speed_mm_s:.8,u_diameter_mm:.06})],'demo',require('../src/engine.js'));
   assert.match(html,/Standard uncertainties/);assert.match(html,/0.156/);assert.match(html,/Sample SD/);
 });
+const {gaussian}=require('../src/engine.js');
+test('Gaussian center and relative intensity at w',()=>{
+  const center=gaussian(12,.8,0), edge=gaussian(12,.8,.4);
+  close(center.radius,.4);close(center.peak,150/Math.PI);close(center.local,center.peak);
+  close(center.contained,0);close(edge.relative,Math.exp(-2));close(edge.contained,1-Math.exp(-2));
+});
+test('beam symmetry, power and area scaling',()=>{
+  close(gaussian(12,.8,.2).local,gaussian(12,.8,-.2).local);
+  close(gaussian(24,.8).peak,2*gaussian(12,.8).peak);
+  close(gaussian(12,1.6).peak,gaussian(12,.8).peak/4);
+});
+test('Gaussian profile integrates to supplied power',()=>{
+  let integral=0;
+  for(let i=0;i<10000;i++){const r=(i+.5)*.0002;integral+=gaussian(12,.8,r).local*2*Math.PI*r*.0002}
+  assert.ok(Math.abs(integral-12)<.00001);
+});
+test('invalid beam parameters fail explicitly',()=>{
+  for(const args of [[0,1],[1,-1],[1,0],[1,1,Infinity],[NaN,1]]) assert.throws(()=>gaussian(...args));
+});
+test('German report formats numbers and preserves identifiers',()=>{
+  const r=calc({run:'Control.2',u_power_W:.36,u_speed_mm_s:.8,u_diameter_mm:.06});
+  const html=report([r],'Test',require('../src/engine.js'),true);
+  assert.match(html,/lang="de"/);assert.match(html,/Standardunsicherheiten/);
+  assert.match(html,/0,156/);assert.match(html,/Control\.2/);
+});
+test('static navigation and SVG definitions have distinct IDs',()=>{
+  const markup=fs.readFileSync('src/index.html','utf8');
+  const ids=[...markup.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const match of markup.matchAll(/<a [^>]*href="#([^"]+)"/g)) assert.ok(ids.includes(match[1]));
+});
