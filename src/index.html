@@ -16,7 +16,7 @@
 </defs></svg>
 <header><div class="wrap bar">
 <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#00867a" stroke-width="3.2" stroke-linecap="round"><path d="M18 3v17M6 9l7 10M30 9l-7 10M3 24l15 7 15-7"/></g><circle cx="18" cy="24" r="2.6" fill="#ec6b36"/></svg>OpenLaser</div>
-<span class="tagline">Engineering toolkit</span><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
+<span class="tagline">Engineering toolkit</span><a class="jump" href="#analysis">Analyze runs</a><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
 </div></header>
 <main class="wrap">
 <div class="intro"><div><h1>Deposition workbench</h1><div class="meta"><span id="dataset"></span><span id="count"></span><button class="link" id="newTop">New dataset</button></div></div>
@@ -24,6 +24,9 @@
 <div class="workspace">
 <section class="panel parameters"><div class="row"><h2><svg><use href="#sliders"/></svg>Run parameters</h2><button class="link" id="reset">Reset</button></div>
 <form id="settings" novalidate><div id="fields"></div>
+<details id="uncertainties"><summary>Standard uncertainties</summary>
+<p>Enter independent standard uncertainties in the indicated units. Leave unknowns blank.</p>
+<div id="uInputs"></div><div id="uPreview" aria-live="polite"></div></details>
 <div id="validation" role="alert"></div><button class="primary wide" id="save"><svg><use href="#plus"/></svg>Add run</button></form>
 </section>
 <div class="results">
@@ -63,9 +66,22 @@
 <select id="plotType" aria-label="Chart variables"><option>Resistance vs. line energy</option><option>Power vs. scan speed</option><option>Powder vs. line energy</option></select></div>
 <div id="graph"></div><div id="caption"></div></section>
 </div></div>
+<div id="analysis" class="analysis">
+<section class="panel compareBox">
+<div class="row"><h2>Compare two runs</h2><button id="swap" class="link">Swap</button></div>
+<div class="picker"><label>Baseline<select id="leftRun"></select></label><label>Comparison<select id="rightRun"></select></label></div>
+<div id="pairTable" aria-live="polite"></div>
+<p class="hint" id="pairNote"></p></section>
+<section class="panel heatBox"><div class="row"><h2>Power × speed</h2><select id="colorBy" aria-label="Heatmap metric"><option value="mean">Mean resistance</option><option value="line">Line energy</option><option value="sd">Resistance SD</option></select></div>
+<p class="hint" id="mapLabel"></p>
+<div id="heat" class="heatScroll"></div><div id="scale"></div>
+<div id="cellDetail" aria-live="polite"></div>
+<p class="hint">Select a cell for run IDs and statistics. Blank cells have no value for the selected metric. Check geometry, feed and measurement conditions before comparing.</p>
+</section>
+</div>
 <section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
 <p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer>OpenLaser v0.1.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+<footer>OpenLaser v0.2.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>

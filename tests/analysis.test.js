@@ -89,3 +89,50 @@ test('workbench script parses with example embedded',()=>{
   assert.doesNotMatch(html,/__EXAMPLE_CSV__|<script src=/);
   new (require('node:vm').Script)(html.split('<script>')[1].split('</script>')[0]);
 });
+const {compare,resistanceStats,heatmap}=require('../src/engine.js');
+test('sample spread uses n-1 and skips missing readings',()=>{
+  const s=resistanceStats([80,82,84,null].map(resistance_ohm=>calc({resistance_ohm})));
+  close(s.sd,2);assert.equal(s.n,3);close(s.mean,82);
+});
+test('sample spread needs two observations, including zero',()=>{
+  assert.equal(resistanceStats([]).sd,null);
+  assert.equal(resistanceStats([calc()]).sd,null);
+  assert.equal(resistanceStats([calc(),calc()]).sd,0);
+});
+test('uncertainty propagation uses independent standard inputs',()=>{
+  const r=calc({u_power_W:.36,u_speed_mm_s:.8,u_diameter_mm:.06});
+  close(r.u_line_J_mm,.03);close(r.u_area_J_mm2,.156);
+  assert.deepEqual(readCSV(csv([r])),[r]);
+});
+test('absent uncertainty is distinct from known zero',()=>{
+  assert.equal(calc().u_line_J_mm,null);
+  const r=calc({u_power_W:0,u_speed_mm_s:0});
+  assert.equal(r.u_line_J_mm,0);assert.equal(r.u_area_J_mm2,null);
+  assert.equal(calc({u_speed_mm_s:0,u_diameter_mm:.001}).u_area_J_mm2,null);
+});
+test('uncertainty validation rejects negatives and nonfinite numbers',()=>{
+  for(const key of ['u_power_W','u_speed_mm_s','u_diameter_mm']) {
+    for(const n of [-1,Infinity,'abc']) assert.throws(()=>calc({[key]:n}));
+  }
+});
+test('comparison uses the first row as the denominator',()=>{
+  const r=compare(calc({speed_mm_s:25}),calc(),'line_J_mm');
+  close(r.percent,25);close(r.delta,.12);
+  assert.equal(compare(calc({feed_g_min:0}),calc(),'feed_mg').percent,null);
+  assert.equal(compare(calc(),calc({feed_g_min:null}),'feed_mg').delta,null);
+});
+test('heatmap preserves sparse combinations and groups repeated settings',()=>{
+  const grid=heatmap([calc({resistance_ohm:80}),calc({resistance_ohm:84}),calc({speed_mm_s:25,power_W:8})]);
+  assert.deepEqual(grid.powers,[8,12]);assert.deepEqual(grid.speeds,[20,25]);
+  assert.equal(grid.cells.size,2);assert.ok(!grid.cells.has('8|20'));
+  const cell=grid.cells.get('12|20');
+  close(cell.mean,82);close(cell.sd,Math.sqrt(8));assert.equal(cell.mixed,false);
+});
+test('heatmap flags mixed geometry and never imputes missing resistance',()=>{
+  const grid=heatmap([calc({resistance_ohm:null}),calc({resistance_ohm:null,length_mm:150})]);
+  const c=grid.cells.get('12|20');assert.equal(c.mixed,true);assert.equal(c.mean,null);close(c.line,.6);
+});
+test('report includes standard uncertainties when supplied',()=>{
+  const html=report([calc({u_power_W:.36,u_speed_mm_s:.8,u_diameter_mm:.06})],'demo',require('../src/engine.js'));
+  assert.match(html,/Standard uncertainties/);assert.match(html,/0.156/);assert.match(html,/Sample SD/);
+});

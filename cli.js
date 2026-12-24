@@ -12,6 +12,6 @@ if(!file||file==='--help'||!['csv','json','html'].includes(format)||extra.length
     if(fs.statSync(file).size>2000000) throw Error('Input exceeds 2 MB.');
     const rows=api.readCSV(fs.readFileSync(file,'utf8'));
     process.stdout.write(format==='html'?report(rows,file.split(/[\\/]/).pop(),api):
-      format==='json'?JSON.stringify({summary:api.stats(rows),runs:rows},null,2)+'\n':api.csv(rows));
+      format==='json'?JSON.stringify({summary:api.resistanceStats(rows),groups:[...api.heatmap(rows).cells.values()],runs:rows},null,2)+'\n':api.csv(rows));
   } catch(e) {console.error(e.message); process.exitCode=1;}
 }

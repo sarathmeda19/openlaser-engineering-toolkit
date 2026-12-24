@@ -1,0 +1,13 @@
+# Release history
+
+## 0.2.0 · 24 December 2026
+
+- Compare two saved runs with absolute and percentage differences. Swap the baseline without changing either record.
+- Explore observed power and speed combinations with a heatmap of mean resistance, sample standard deviation or line energy. Select a cell to inspect the group.
+- Enter optional standard uncertainties for power, speed and spot diameter. Export propagated standard uncertainties for line and nominal area energy.
+- Import 0.1 datasets unchanged. The new CSV export adds five columns. Older versions require those columns to be removed before importing. JSON adds a groups array and a sample SD field in summary.
+- Added nine regression tests, an academic citation, a visual tour and reproducible examples.
+
+## 0.1.0 · 24 December 2026
+
+Initial offline workbench, CSV import and export, scatter plots, HTML reports and Node.js command line interface.

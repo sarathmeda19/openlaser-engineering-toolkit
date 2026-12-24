@@ -26,3 +26,28 @@ The summary is the arithmetic mean, minimum and maximum of finite recorded readi
 - [Review of laser deposited superalloys using powder as an additive, Chalmers](https://research.chalmers.se/publication/213627/file/213627_Fulltext.pdf). Background on specific energy and line mass.
 
 The references concern metallic deposition. Their material-specific process results and thresholds are outside the scope of this tool. No empirical model is assumed for fabrics or other substrates.
+
+## Comparing experiments
+
+The comparison view reports B − A. The percent change is 100 × (B − A) / A. A missing operand suppresses the difference. A zero baseline also suppresses the percentage.
+
+The power–speed map uses exact numeric power and speed pairs. Each tile shows one quantity selected with the menu. The line energy depends only on power and speed. For resistance the tile shows the arithmetic mean or sample standard deviation of the available readings at the pair. Missing values are excluded. Values are never interpolated. The color scale spans the observed values of the selected metric and can change between datasets. A table replaces a sparse grid above 2,500 possible pairs.
+
+For n recorded resistance measurements, the sample standard deviation s is the square root of the sum of squared deviations from their mean divided by n − 1. At least two measurements are required. The log describes all settings together. Only interpret spread as repeatability when the specimen, geometry, procedure, equipment and conditions justify it. Check the original experiment notes as the app cannot verify those conditions.
+
+## Propagated standard uncertainty
+
+The optional inputs u(P), u(v) and u(d) are absolute standard uncertainties in W, mm/s and mm. Use standard uncertainties, not arbitrary tolerances or expanded uncertainties. For independent inputs and a locally linear response, first-order propagation gives
+
+- u(line) = (P/v) × √[(u(P)/P)² + (u(v)/v)²]
+- u(area) = (P/(vd)) × √[(u(P)/P)² + (u(v)/v)² + (u(d)/d)²]
+
+At 12 W, 25 mm/s and 0.8 mm, inputs of 0.36 W, 1 mm/s and 0.096 mm give u(line) = 0.024 J/mm and u(area) = 0.078 J/mm². This example is synthetic. Values shown are combined standard uncertainties with no expansion factor. They are not confidence intervals. Unknown inputs propagate as missing. Known zero is valid.
+
+The calculation omits covariance, uncertainty in absorption and model errors. For correlated inputs or large nonlinear effects, evaluate a more complete measurement model independently. Neither these quantities nor sample SD estimates uncertainty in resistance without a separate resistance measurement model.
+
+Reference: [NIST Technical Note 1297, section 5, Combined Standard Uncertainty](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty).
+
+## Reproducibility
+
+Archive the original input CSV, exported results, exact release tag and experimental protocol together. Record the beam diameter convention, source of each uncertainty, calibration date, feed measurement method, specimen geometry and probe spacing. State which run IDs you pooled and why. Use the repository citation file for software attribution.
