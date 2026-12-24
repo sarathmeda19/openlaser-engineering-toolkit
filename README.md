@@ -1,12 +1,31 @@
 # OpenLaser Engineering Toolkit
 
-Analyze single-track laser deposition experiments in a browser or from the command line. OpenLaser connects power, travel speed, spot diameter and powder delivery to measured electrical resistance. It runs locally with no dependencies.
+**[Try the live demo](https://sarathmeda19.github.io/openlaser-engineering-toolkit/OpenLaser.html)** · [Download the offline app](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/download/v0.1.0/OpenLaser.html) · [Give feedback](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new?title=First-use%20feedback%3A%20&body=I%20tried%20the%20example%20%2F%20a%20CSV%20import%20%2F%20the%20CLI%20%28choose%20one%29.%0A%0AWhat%20worked%3A%0A%0AWhere%20I%20got%20stuck%3A%0A%0AOne%20measurement%2C%20unit%20or%20file%20format%20that%20would%20make%20this%20more%20useful%3A%0A%0APlease%20remove%20private%20identifiers%2C%20proprietary%20measurements%20and%20unpublished%20data%20before%20posting.)
 
-**Version 0.1.0** · [MIT license](LICENSE) · [Calculation notes](docs/methods.md) · [Example CSV](examples/synthetic.csv)
+Compare single-track laser deposition experiments in a browser or from the command line. Explore how power and speed change the energy per millimetre, then plot your measured track resistance against it. No installation or sign-in is needed to use the browser app.
 
-## Start in your browser
+## Try a 30-second experiment
 
-Download the project, extract it and open **OpenLaser.html** in a modern browser with JavaScript enabled. The file is self-contained and works offline.
+Open the [demo](https://sarathmeda19.github.io/openlaser-engineering-toolkit/OpenLaser.html) and leave laser power at **12 W**. Change **Scan speed** from **25** to **20 mm/s**. Watch the live preview for a 100 mm track with a constant 0.3 g/min powder feed.
+
+| Scan speed | Scan time | Line energy | Powder supplied |
+| --- | --- | --- | --- |
+| 25 mm/s | 4 s | 0.48 J/mm | 20 mg |
+| 20 mm/s | 5 s | 0.60 J/mm | 25 mg |
+
+The slower pass takes 25% longer. At constant power and feed, both energy and powder supplied per millimetre increase by 25%. Resistance remains a measurement. These are synthetic inputs for analysis only.
+
+Select **Reset** to return to the initial values. Try the **Power vs. scan speed** chart to see the two speed groups in the sample log.
+
+## Help improve the first release
+
+Which signal or file format would make this useful in your lab? [Share your experience on GitHub](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new?title=First-use%20feedback%3A%20&body=I%20tried%20the%20example%20%2F%20a%20CSV%20import%20%2F%20the%20CLI%20%28choose%20one%29.%0A%0AWhat%20worked%3A%0A%0AWhere%20I%20got%20stuck%3A%0A%0AOne%20measurement%2C%20unit%20or%20file%20format%20that%20would%20make%20this%20more%20useful%3A%0A%0APlease%20remove%20private%20identifiers%2C%20proprietary%20measurements%20and%20unpublished%20data%20before%20posting.) or [report a reproducible bug](https://github.com/sarathmeda19/openlaser-engineering-toolkit/issues/new). Public feedback is visible to everyone. Use synthetic values and omit any confidential data.
+
+**Version 0.1.0** · [MIT license](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/LICENSE) · [Calculation notes](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/docs/methods.md) · [Example CSV](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/examples/synthetic.csv)
+
+## Work with your own data
+
+For offline use, download [OpenLaser.html](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/download/v0.1.0/OpenLaser.html) and open it in a modern browser with JavaScript enabled. The single file includes the example data and calculator.
 
 1. Explore the 12 synthetic trials. Switch the chart between resistance vs. line energy, power vs. scan speed, and powder per length vs. line energy. Select a point to see its run ID and values. Coincident points may overlap. The experiment log shows every run.
 2. Select **New dataset** before entering real observations. Give each run a unique ID, supply four positive inputs and optionally record powder feed and resistance. Choose **Add run**. Use **Edit** in the log to correct a record.
@@ -66,4 +85,4 @@ console.log(result.line_J_mm, result.feed_mg) // 0.6 25
 
 ## Development
 
-Edit the sources in `src/`, then run `node build.js` and `node --test`. The build inlines the CSS, scripts, example and license into one offline file. See [Contributing](CONTRIBUTING.md) for checks and suggested improvements.
+Edit the sources in `src/`, then run `node build.js` and `node --test`. The build inlines the CSS, scripts, example and license into one offline file. See [Contributing](https://github.com/sarathmeda19/openlaser-engineering-toolkit/blob/main/CONTRIBUTING.md) for checks and suggested improvements.
