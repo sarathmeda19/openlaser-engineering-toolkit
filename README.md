@@ -16,9 +16,9 @@ Open a tool below. Each link opens the same self-contained page at the selected 
 | [OpenTolerance](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#tolerance) | Change the shaft upper deviation to +9 µm for a transition fit, or select **Three-part stack** to check an assembly gap. |
 | [OpenThermal](https://sarathmeda19.github.io/openlaser-engineering-toolkit/Engineering.html#thermal) | Swap the two fluid temperatures to reverse heat flow through the wall. |
 
-[Methods, checks and limitations](ENGINEERING.md) · [Download all three calculators together](https://github.com/sarathmeda19/openlaser-engineering-toolkit/raw/refs/heads/main/Engineering.html)
+[Methods, checks and limitations](ENGINEERING.md)
 
-For offline use, save `Engineering.html` and `OpenLaser.html` in the same folder. The three companion calculators work independently of the laser app. Input changes are kept while switching calculators and cleared on reload.
+For offline use, open any calculator above and select **Download all three**. Save `Engineering.html` and [OpenLaser.html](https://github.com/sarathmeda19/openlaser-engineering-toolkit/releases/latest/download/OpenLaser.html) in the same folder. The three companion calculators work independently of the laser app. Input changes are kept while switching calculators and cleared on reload.
 
 ## Explore the beam
 

@@ -18,7 +18,7 @@ header{background:#10283c;color:white}
 nav{gap:4px}nav a{font-size:15px;text-decoration:none;padding:12px 16px;color:#cadcea;border-bottom:3px solid transparent;font-weight:580}
 nav a:hover,nav a[aria-current]{background:#1b394f;color:white;border-color:#64e3c9}
 button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 11px}
-button,select{cursor:pointer}button:disabled{opacity:.5;cursor:default}button{font-size:14px;font-weight:620}button:hover{border-color:var(--accent);color:var(--accent)}
+.save{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding-right:6px}button,select{cursor:pointer}button:disabled{opacity:.5;cursor:default}button{font-size:14px;font-weight:620}button:hover{border-color:var(--accent);color:var(--accent)}
 header button{background:#1c384e;border-color:#476174}header button:hover{color:#70e1c8}
 .primary{background:#007365;color:white;border-color:#007365}.primary:hover{color:white;background:#00584f}
 :focus-visible{outline:3px solid #269eeb;outline-offset:3px}
@@ -44,7 +44,7 @@ code{display:block;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;fon
 .warn{color:var(--warn);font-weight:600;margin-top:10px}
 footer{padding:22px 0 40px;font-size:13px}a{color:var(--accent)}
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:14px}.panel{padding:16px}.tools{gap:6px}.lead{margin:18px 0 14px}.fields,dl{gap:12px}.bar{gap:8px}nav{display:grid;grid-template-columns:1fr 1fr}nav a{text-align:center;font-size:14px;padding:9px 3px}.brand{font-size:16px}.tools button{padding:7px 9px}dd{font-size:16px}.wrap{max-width:620px}}
-@media print{header,button,footer a,details{display:none!important}:root,:root.dark{color-scheme:light;--bg:white;--card:white;--ink:#111;--sub:#222;--accent:#006253;--soft:#eee;--line:#ccc;--warn:#922;--alt:#932}.layout{grid-template-columns:40% 58%;gap:2%}.wrap{width:100%}.panel{padding:10px}.fields{gap:9px}input,select{font-size:13px;padding:2px;min-height:24px;appearance:none}dd{font-size:14px}figure{break-inside:avoid}.note,dt,label,figcaption{font-size:12px}}
+@media print{header,button,.save,footer a,details{display:none!important}:root,:root.dark{color-scheme:light;--bg:white;--card:white;--ink:#111;--sub:#222;--accent:#006253;--soft:#eee;--line:#ccc;--warn:#922;--alt:#932}.layout{grid-template-columns:40% 58%;gap:2%}.wrap{width:100%}.panel{padding:10px}.fields{gap:9px}input,select{font-size:13px;padding:2px;min-height:24px;appearance:none}dd{font-size:14px}figure{break-inside:avoid}.note,dt,label,figcaption{font-size:12px}}
 </style>
 </head>
 <body>
@@ -54,7 +54,7 @@ footer{padding:22px 0 40px;font-size:13px}a{color:var(--accent)}
 <nav><a href="#mechanics">OpenMechanics</a><a href="#tolerance">OpenTolerance</a><a href="#thermal">OpenThermal</a><a href="./OpenLaser.html">OpenLaser ↗</a></nav>
 </div></header>
 <main class="wrap">
-<div class="lead"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="tools"><button id="reset"></button><button id="print" class="primary"></button></div></div>
+<div class="lead"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="tools"><a class="save" id="save" href="./Engineering.html" download="Engineering.html">Download all three</a><button id="reset"></button><button id="print" class="primary"></button></div></div>
 <div class="layout">
 <section class="panel"><h2 id="inputs"></h2><div class="fields" id="fields"></div><p class="note" id="hint"></p></section>
 <section class="panel" aria-live="polite" aria-atomic="true" id="results"></section>
@@ -158,6 +158,8 @@ function render(){
   $('subtitle').textContent=tr(en,ger);
   $('lang').textContent=tr('Deutsch','English');
   $('theme').textContent=dark?tr('Light mode','Hell'):tr('Dark mode','Dunkel');
+  $('save').textContent=tr('Download all three','Alle drei herunterladen');
+  $('save').style.display=location.protocol==='file:'?'none':'';
   $('reset').textContent=tr('Reset example','Beispiel laden');
   $('print').textContent=tr('Print / PDF','Drucken / PDF');
   $('inputs').textContent=tr('Inputs','Eingaben');
@@ -295,6 +297,15 @@ $('lang').onclick=()=>{de=!de;render()};
 $('theme').onclick=()=>{dark=!dark;document.documentElement.classList.toggle('dark',dark);render()};
 $('print').onclick=()=>window.print();
 $('reset').onclick=()=>{const {mode}=state[page];state[page]={mode};render()};
+// Save the unmodified page, excluding the visitor's inputs. The direct link is the fallback.
+if (location.protocol==='https:' || location.protocol==='http:') {
+  fetch('./Engineering.html',{cache:'force-cache'}).then(response=>{
+    if(!response.ok)throw Error('Offline file unavailable');
+    return response.blob();
+  }).then(file=>{
+    $('save').href=URL.createObjectURL(file);
+  }).catch(()=>{ /* Keep the same-origin download link. */ });
+}
 window.addEventListener('hashchange',route);
 route();
 </script>
