@@ -2,7 +2,7 @@
 // Only interface strings pass through this catalogue. Run IDs and CSV keys are unchanged.
 let de=false;
 const german={
-'Engineering toolkit':'Ingenieurwerkzeuge','Deposition workbench':'Laserauftrag','Beam profile':'Strahlprofil','Analyze runs':'Auswertung','Methods':'Methoden','Dark mode':'Dunkelmodus',
+'Deposition workbench':'Laserauftrag','Beam profile':'Strahlprofil','Analyze runs':'Auswertung','Methods':'Methoden','Dark mode':'Dunkelmodus',
 'Synthetic example':'Simulationsdaten','My experiments':'Meine Versuche','Edited example':'Bearbeitetes Beispiel','Imported data':'Importierte Daten','New dataset':'Neuer Datensatz','Import CSV':'CSV laden','Export':'Exportieren','Run parameters':'Versuchsparameter','Reset':'Zurücksetzen','Cancel edit':'Abbrechen','Add run':'Versuch hinzufügen','Update run':'Änderungen speichern',
 'Run ID':'Versuchs-ID','Laser power':'Laserleistung','Scan speed':'Scangeschwindigkeit','Spot diameter':'Spotdurchmesser','Track length':'Spurlänge','Powder feed':'Pulverstrom','Resistance':'Widerstand','Optional':'Optional','Power (W)':'Leistung (W)','Speed (mm/s)':'Tempo (mm/s)','Diameter (mm)':'Durchmesser (mm)','Unknown':'Unbekannt',
 'Standard uncertainties':'Standardunsicherheiten','Enter independent standard uncertainties in the indicated units. Leave unknowns blank.':'Unabhängige Standardunsicherheiten in den angegebenen Einheiten eingeben. Unbekannte Werte leer lassen.',
@@ -12,7 +12,7 @@ const german={
 'Compare two runs':'Zwei Versuche vergleichen','Swap':'Tauschen','Baseline':'Referenz','Comparison':'Vergleich','Power × speed':'Leistung × Tempo','Heatmap metric':'Farbskala','Mean resistance':'Mittlerer Widerstand','Resistance SD':'Standardabweichung R',
 'Select a cell for run IDs and statistics. Blank cells have no value for the selected metric. Check geometry, feed and measurement conditions before comparing.':'Zelle auswählen, um Versuchs-IDs und Statistik anzuzeigen. Leere Felder enthalten keinen Wert. Vor dem Vergleich Geometrie, Pulverstrom und Messbedingungen prüfen.',
 'Experiment log':'Versuchsprotokoll','Load example':'Beispiel laden','Power':'Leistung','Speed':'Tempo','Spot Ø':'Spot-Ø','Track':'Spur','Feed':'Pulverstrom','Actions':'Aktionen','Edit':'Ändern','Remove':'Löschen','Close':'Schließen',
-'OpenLaser v0.3.0 · Single-pass analysis only.':'OpenLaser v0.3.0 · Nur für Einzelspuren.','Runs stay in this tab. Export before closing or reloading.':'Versuche bleiben in diesem Tab. Vor dem Schließen oder Neuladen exportieren.',
+'OpenLaser v0.4.0 · Single-pass analysis only.':'OpenLaser v0.4.0 · Nur für Einzelspuren.','Runs stay in this tab. Export before closing or reloading.':'Versuche bleiben in diesem Tab. Vor dem Schließen oder Neuladen exportieren.',
 'Gaussian beam profile':'Gaußsches Strahlprofil','Ideal TEM₀₀':'Ideales TEM₀₀-Profil','Uses the live power and spot diameter. The diameter must be the full 1/e² width at the sample plane.':'Das Profil nutzt die aktuelle Leistung und den Spotdurchmesser. Der Durchmesser muss der vollen 1/e²-Breite an der Probe entsprechen.',
 'Peak irradiance':'Spitzenbestrahlungsstärke','At cursor':'Am Messpunkt','Distance from center':'Abstand zur Mitte','Enter valid run parameters to see the profile.':'Für das Profil gültige Werte eingeben.',
 'Normalized beam cross-section and radial power circle':'Normiertes Strahlprofil und Kreis mit gewähltem Radius',

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenLaser · Deposition workbench</title>
+<title>OpenLaser · OpenEngineering Toolkit</title>
 <!-- license -->
 <style>/* style */</style></head>
 <body>
@@ -16,7 +16,7 @@
 </defs></svg>
 <header><div class="wrap bar">
 <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#00867a" stroke-width="3.2" stroke-linecap="round"><path d="M18 3v17M6 9l7 10M30 9l-7 10M3 24l15 7 15-7"/></g><circle cx="18" cy="24" r="2.6" fill="#ec6b36"/></svg>OpenLaser</div>
-<span class="tagline">Engineering toolkit</span><div class="shortcuts"><a class="jump" href="#beam">Beam profile</a><a class="jump" href="#analysis">Analyze runs</a></div>
+<a class="tagline" id="suite" href="index.html" target="_blank" rel="noopener">OpenEngineering Toolkit ↗</a><div class="shortcuts"><a class="jump" href="#beam">Beam profile</a><a class="jump" href="#analysis">Analyze runs</a></div>
 <button id="lang" lang="de" class="mode">Deutsch</button><button id="theme" class="mode" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button class="plain" id="methods"><svg><use href="#book"/></svg>Methods</button>
 </div></header>
 <main class="wrap">
@@ -95,7 +95,7 @@
 </div>
 <section class="panel log"><div class="row"><h2>Experiment log</h2><div class="actions"><button class="link" id="example">Load example</button><button class="link" id="clear">New dataset</button></div></div>
 <p id="summary"></p><div class="scroll"><table><thead><tr><th>Run ID</th><th>Power<br>W</th><th>Speed<br>mm/s</th><th>Spot Ø<br>mm</th><th>Track<br>mm</th><th>Feed<br>g/min</th><th>Line energy<br>J/mm</th><th>Area energy<br>J/mm²</th><th>Resistance<br>Ω</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer>OpenLaser v0.3.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
+<footer>OpenLaser v0.4.0 · Single-pass analysis only. <span>Runs stay in this tab. Export before closing or reloading.</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="plain" aria-label="Close" id="close">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
